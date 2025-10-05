@@ -50,6 +50,12 @@ const router = createRouter({
       meta: { requiresAuth: true, requiresRole: 'customer' },
     },
     {
+      path: '/dashboard/job-requests/:id/edit',
+      name: 'edit-job-request',
+      component: () => import('../pages/customer/EditJobRequestPage.vue'),
+      meta: { requiresAuth: true, requiresRole: 'customer' },
+    },
+    {
       path: '/dashboard/company/profile',
       name: 'company-settings',
       component: () => import('../pages/company/CompanyProfileEditPage.vue'),
@@ -65,6 +71,18 @@ const router = createRouter({
       path: '/dashboard/company/job-requests',
       name: 'browse-job-requests',
       component: () => import('../pages/company/BrowseJobRequestsPage.vue'),
+      meta: { requiresAuth: true, requiresRole: 'company' },
+    },
+    {
+      path: '/dashboard/company/job-requests/:id',
+      name: 'company-job-request-detail',
+      component: () => import('../pages/company/JobRequestDetailPage.vue'),
+      meta: { requiresAuth: true, requiresRole: 'company' },
+    },
+    {
+      path: '/dashboard/company/offers',
+      name: 'company-offers',
+      component: () => import('../pages/company/OffersManagementPage.vue'),
       meta: { requiresAuth: true, requiresRole: 'company' },
     },
   ],

@@ -19,11 +19,13 @@ apiClient.interceptors.response.use(
     // Don't retry if:
     // 1. It's already a retry attempt
     // 2. The failed request was the refresh endpoint itself
-    // 3. Not a 401 error
+    // 3. The failed request was /auth/me (checking login status)
+    // 4. Not a 401 error
     if (
       error.response?.status === 401 &&
       !originalRequest._retry &&
-      !originalRequest.url?.includes('/auth/refresh')
+      !originalRequest.url?.includes('/auth/refresh') &&
+      !originalRequest.url?.includes('/auth/me')
     ) {
       originalRequest._retry = true;
 
@@ -32,10 +34,7 @@ apiClient.interceptors.response.use(
         // Retry original request
         return apiClient.request(originalRequest);
       } catch (refreshError) {
-        // Refresh failed, only redirect if not already on login/register
-        if (!window.location.pathname.match(/^\/(login|register)/)) {
-          window.location.href = '/login';
-        }
+        // Refresh failed - just reject, let the router handle redirects
         return Promise.reject(refreshError);
       }
     }

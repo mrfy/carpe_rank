@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import { offerService } from '../services/offer.service.js';
 import { companyService } from '../services/company.service.js';
-import { createOfferSchema, updateOfferSchema, listOffersSchema, acceptOfferSchema } from '../schemas/offer.schema.js';
+import { createOfferSchema, updateOfferSchema, listOffersSchema, acceptOfferSchema } from '@carpenters-ranking/shared';
 import { authenticate, requireCustomer, requireCompany, type AuthenticatedRequest } from '../middleware/auth.middleware.js';
 import { customers } from '../db/schema.js';
 import { db } from '../db/index.js';

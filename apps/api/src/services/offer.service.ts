@@ -1,7 +1,7 @@
 import { db } from '../db/index.js';
 import { offers, jobRequests } from '../db/schema.js';
 import { eq, and, desc } from 'drizzle-orm';
-import type { CreateOffer, UpdateOffer, ListOffersInput } from '../schemas/offer.schema.js';
+import type { CreateOffer, UpdateOffer, ListOffersInput } from '@carpenters-ranking/shared';
 
 export class OfferService {
   /**

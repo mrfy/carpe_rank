@@ -1,7 +1,7 @@
 import { db } from '../db/index.js';
 import { companies, companySpecializations, specializations, reviews } from '../db/schema.js';
 import { eq, ilike, and, sql, desc, asc } from 'drizzle-orm';
-import type { UpdateCompanyProfile, CompanySearchInput } from '../schemas/company.schema.js';
+import type { UpdateCompanyProfile, CompanySearchInput } from '@carpenters-ranking/shared';
 
 export class CompanyService {
   /**
@@ -157,6 +157,13 @@ export class CompanyService {
     // Execute query with pagination
     const results = await query.limit(limit).offset(offset);
 
+    // Convert avgRating and totalReviews from strings to numbers
+    const formattedResults = results.map(company => ({
+      ...company,
+      avgRating: Number(company.avgRating) || 0,
+      totalReviews: Number(company.totalReviews) || 0,
+    }));
+
     // Get total count
     const countQuery = db
       .select({ count: sql<number>`count(DISTINCT ${companies.id})` })
@@ -178,7 +185,7 @@ export class CompanyService {
     const [{ count: total }] = await countQuery;
 
     return {
-      data: results,
+      data: formattedResults,
       pagination: {
         page,
         limit,

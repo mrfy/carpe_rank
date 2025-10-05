@@ -4,7 +4,7 @@ import {
   updateCompanyProfileSchema,
   companySearchSchema,
   addSpecializationSchema
-} from '../schemas/company.schema.js';
+} from '@carpenters-ranking/shared';
 import { authenticate, requireCompany, optionalAuth, type AuthenticatedRequest } from '../middleware/auth.middleware.js';
 
 export async function companyRoutes(fastify: FastifyInstance) {

@@ -35,84 +35,105 @@ const handleRegister = async () => {
 
 <template>
   <DefaultLayout>
-    <div class="container mx-auto px-4 py-16">
-      <div class="max-w-md mx-auto">
-        <div class="card bg-base-100 shadow-xl">
-          <div class="card-body">
-            <h2 class="card-title text-3xl justify-center mb-6">Sign Up</h2>
+    <div class="min-h-screen bg-base-200 flex items-center justify-center px-4 py-16">
+      <div class="w-full max-w-md">
+        <div class="card bg-base-100 shadow-2xl">
+          <div class="card-body p-8">
+            <h2 class="text-3xl font-bold text-center mb-8">Sign Up</h2>
 
-            <div v-if="authStore.error" class="alert alert-error mb-4">
+            <div v-if="authStore.error" class="alert alert-error mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
               <span>{{ authStore.error }}</span>
             </div>
 
-            <form @submit.prevent="handleRegister">
+            <form @submit.prevent="handleRegister" class="space-y-6">
               <!-- Role Selection -->
-              <div class="form-control mb-4">
+              <div class="form-control w-full">
                 <label class="label">
-                  <span class="label-text">I am a...</span>
+                  <span class="label-text font-medium">I am a...</span>
                 </label>
-                <div class="flex gap-4">
-                  <label class="label cursor-pointer flex-1 border rounded-lg p-4" :class="{ 'border-primary bg-primary-50': role === 'customer' }">
-                    <span class="label-text">Customer</span>
-                    <input v-model="role" type="radio" value="customer" class="radio radio-primary" />
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="cursor-pointer border-2 rounded-lg p-4 transition-all" :class="role === 'customer' ? 'border-primary bg-primary/5' : 'border-base-300 hover:border-primary/50'">
+                    <div class="flex items-center justify-between">
+                      <span class="font-medium">Customer</span>
+                      <input v-model="role" type="radio" value="customer" class="radio radio-primary" />
+                    </div>
                   </label>
-                  <label class="label cursor-pointer flex-1 border rounded-lg p-4" :class="{ 'border-primary bg-primary-50': role === 'company' }">
-                    <span class="label-text">Carpenter</span>
-                    <input v-model="role" type="radio" value="company" class="radio radio-primary" />
+                  <label class="cursor-pointer border-2 rounded-lg p-4 transition-all" :class="role === 'company' ? 'border-primary bg-primary/5' : 'border-base-300 hover:border-primary/50'">
+                    <div class="flex items-center justify-between">
+                      <span class="font-medium">Carpenter</span>
+                      <input v-model="role" type="radio" value="company" class="radio radio-primary" />
+                    </div>
                   </label>
                 </div>
               </div>
 
               <!-- Customer Fields -->
               <template v-if="role === 'customer'">
-                <div class="grid grid-cols-2 gap-4 mb-4">
-                  <div class="form-control">
-                    <label class="label"><span class="label-text">First Name</span></label>
-                    <input v-model="firstName" type="text" class="input input-bordered" />
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="form-control w-full">
+                    <label class="label">
+                      <span class="label-text font-medium">First Name</span>
+                    </label>
+                    <input v-model="firstName" type="text" placeholder="John" class="input input-bordered w-full" />
                   </div>
-                  <div class="form-control">
-                    <label class="label"><span class="label-text">Last Name</span></label>
-                    <input v-model="lastName" type="text" class="input input-bordered" />
+                  <div class="form-control w-full">
+                    <label class="label">
+                      <span class="label-text font-medium">Last Name</span>
+                    </label>
+                    <input v-model="lastName" type="text" placeholder="Doe" class="input input-bordered w-full" />
                   </div>
                 </div>
               </template>
 
               <!-- Company Fields -->
               <template v-if="role === 'company'">
-                <div class="form-control mb-4">
-                  <label class="label"><span class="label-text">Company Name</span></label>
-                  <input v-model="companyName" type="text" class="input input-bordered" required />
+                <div class="form-control w-full">
+                  <label class="label">
+                    <span class="label-text font-medium">Company Name</span>
+                  </label>
+                  <input v-model="companyName" type="text" placeholder="Your Company Name" class="input input-bordered w-full" required />
                 </div>
               </template>
 
               <!-- Common Fields -->
-              <div class="form-control mb-4">
-                <label class="label"><span class="label-text">Email</span></label>
-                <input v-model="email" type="email" class="input input-bordered" required />
+              <div class="form-control w-full">
+                <label class="label">
+                  <span class="label-text font-medium">Email</span>
+                </label>
+                <input v-model="email" type="email" placeholder="your@email.com" class="input input-bordered w-full" required />
               </div>
 
-              <div class="form-control mb-4">
-                <label class="label"><span class="label-text">Password</span></label>
-                <input v-model="password" type="password" class="input input-bordered" required />
-                <label class="label"><span class="label-text-alt">Min. 8 characters with uppercase, lowercase, and number</span></label>
+              <div class="form-control w-full">
+                <label class="label">
+                  <span class="label-text font-medium">Password</span>
+                </label>
+                <input v-model="password" type="password" placeholder="••••••••" class="input input-bordered w-full" required />
+                <label class="label">
+                  <span class="label-text-alt text-base-content/60">Min. 8 characters with uppercase, lowercase, and number</span>
+                </label>
               </div>
 
-              <div class="form-control mb-6">
-                <label class="label"><span class="label-text">Phone (optional)</span></label>
-                <input v-model="phone" type="tel" class="input input-bordered" />
+              <div class="form-control w-full">
+                <label class="label">
+                  <span class="label-text font-medium">Phone <span class="text-base-content/60 font-normal">(optional)</span></span>
+                </label>
+                <input v-model="phone" type="tel" placeholder="+1 (555) 000-0000" class="input input-bordered w-full" />
               </div>
 
-              <button type="submit" class="btn btn-primary w-full" :disabled="authStore.loading">
+              <button type="submit" class="btn btn-primary w-full text-white" :disabled="authStore.loading">
                 <span v-if="authStore.loading" class="loading loading-spinner"></span>
                 <span v-else>Create Account</span>
               </button>
             </form>
 
-            <div class="divider">OR</div>
+            <div class="divider my-6">OR</div>
 
-            <p class="text-center">
+            <p class="text-center text-base-content/70">
               Already have an account?
-              <RouterLink to="/login" class="link link-primary">Login</RouterLink>
+              <RouterLink to="/login" class="link link-primary font-medium">Login</RouterLink>
             </p>
           </div>
         </div>

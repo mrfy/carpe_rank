@@ -1,6 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import { authService } from '../services/auth.service.js';
-import { registerSchema, loginSchema } from '../schemas/auth.schema.js';
+import { registerSchema, loginSchema } from '@carpenters-ranking/shared';
 import { authenticate, type AuthenticatedRequest } from '../middleware/auth.middleware.js';
 import { env } from '../config.js';
 

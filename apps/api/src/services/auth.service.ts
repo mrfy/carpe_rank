@@ -4,7 +4,7 @@ import { env } from '../config.js';
 import { db } from '../db/index.js';
 import { users, customers, companies } from '../db/schema.js';
 import { eq } from 'drizzle-orm';
-import type { RegisterInput, LoginInput } from '../schemas/auth.schema.js';
+import type { RegisterInput, LoginInput } from '@carpenters-ranking/shared';
 
 export interface JWTPayload {
   userId: string;

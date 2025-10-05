@@ -73,8 +73,13 @@ const navigateToCategory = (slug: string) => {
     </section>
 
     <!-- Categories Section -->
-    <section class="py-16 bg-base-100">
-      <div class="container mx-auto px-4">
+    <section class="relative py-16 bg-base-100 overflow-hidden">
+      <!-- Subtle background pattern -->
+      <div class="absolute inset-0 opacity-5">
+        <div class="absolute inset-0" style="background-image: radial-gradient(circle, #0D9488 1px, transparent 1px); background-size: 40px 40px;"></div>
+      </div>
+
+      <div class="container mx-auto px-4 relative z-10">
         <h2 class="text-3xl font-bold text-center mb-12">Popular Categories</h2>
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
@@ -92,8 +97,14 @@ const navigateToCategory = (slug: string) => {
     </section>
 
     <!-- How It Works Section -->
-    <section class="py-16 bg-base-200">
-      <div class="container mx-auto px-4">
+    <section class="relative py-16 bg-base-200 overflow-hidden">
+      <!-- Decorative elements -->
+      <div class="absolute inset-0 opacity-5">
+        <!-- Diagonal lines resembling wood planks -->
+        <div class="absolute top-0 left-0 w-full h-full" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 35px, #0D9488 35px, #0D9488 36px);"></div>
+      </div>
+
+      <div class="container mx-auto px-4 relative z-10">
         <h2 class="text-3xl font-bold text-center mb-12">How It Works</h2>
 
         <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">

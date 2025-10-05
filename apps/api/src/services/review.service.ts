@@ -1,7 +1,7 @@
 import { db } from '../db/index.js';
 import { reviews, offers } from '../db/schema.js';
 import { eq, and, desc, sql } from 'drizzle-orm';
-import type { CreateReview, ListReviewsInput } from '../schemas/review.schema.js';
+import type { CreateReview, ListReviewsInput } from '@carpenters-ranking/shared';
 
 export class ReviewService {
   /**

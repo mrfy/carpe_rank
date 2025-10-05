@@ -1,19 +1,25 @@
 <script setup lang="ts">
+import { onMounted } from 'vue';
+import { useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/auth.store';
-import DefaultLayout from '../layouts/DefaultLayout.vue';
+import CompanyDashboardPage from './company/CompanyDashboardPage.vue';
+import CustomerDashboardPage from './customer/CustomerDashboardPage.vue';
 
+const router = useRouter();
 const authStore = useAuthStore();
+
+// Route to role-specific dashboard if needed
+onMounted(() => {
+  // This component acts as a router - it renders the correct dashboard
+  // based on the user's role
+});
 </script>
 
 <template>
-  <DefaultLayout>
-    <div class="container mx-auto px-4 py-16">
-      <h1 class="text-4xl font-bold mb-8">Dashboard</h1>
-      <div class="alert alert-info">
-        <span>Welcome, {{ authStore.user?.email }}!</span>
-        <span v-if="authStore.isCustomer">You are logged in as a Customer.</span>
-        <span v-if="authStore.isCompany">You are logged in as a Company.</span>
-      </div>
-    </div>
-  </DefaultLayout>
+  <CompanyDashboardPage v-if="authStore.isCompany" />
+  <CustomerDashboardPage v-else-if="authStore.isCustomer" />
+  <div v-else class="container mx-auto px-4 py-16 text-center">
+    <h1 class="text-4xl font-bold mb-8">Dashboard</h1>
+    <p class="text-base-content/70">Loading...</p>
+  </div>
 </template>

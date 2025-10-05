@@ -25,46 +25,49 @@ const handleLogin = async () => {
 
 <template>
   <DefaultLayout>
-    <div class="container mx-auto px-4 py-16">
-      <div class="max-w-md mx-auto">
-        <div class="card bg-base-100 shadow-xl">
-          <div class="card-body">
-            <h2 class="card-title text-3xl justify-center mb-6">Login</h2>
+    <div class="min-h-screen bg-base-200 flex items-center justify-center px-4 py-16">
+      <div class="w-full max-w-md">
+        <div class="card bg-base-100 shadow-2xl">
+          <div class="card-body p-8">
+            <h2 class="text-3xl font-bold text-center mb-8">Login</h2>
 
-            <div v-if="authStore.error" class="alert alert-error mb-4">
+            <div v-if="authStore.error" class="alert alert-error mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
               <span>{{ authStore.error }}</span>
             </div>
 
-            <form @submit.prevent="handleLogin">
-              <div class="form-control mb-4">
+            <form @submit.prevent="handleLogin" class="space-y-6">
+              <div class="form-control w-full">
                 <label class="label">
-                  <span class="label-text">Email</span>
+                  <span class="label-text font-medium">Email</span>
                 </label>
                 <input
                   v-model="email"
                   type="email"
                   placeholder="your@email.com"
-                  class="input input-bordered"
+                  class="input input-bordered w-full"
                   required
                 />
               </div>
 
-              <div class="form-control mb-6">
+              <div class="form-control w-full">
                 <label class="label">
-                  <span class="label-text">Password</span>
+                  <span class="label-text font-medium">Password</span>
                 </label>
                 <input
                   v-model="password"
                   type="password"
                   placeholder="••••••••"
-                  class="input input-bordered"
+                  class="input input-bordered w-full"
                   required
                 />
               </div>
 
               <button
                 type="submit"
-                class="btn btn-primary w-full"
+                class="btn btn-primary w-full text-white"
                 :disabled="authStore.loading"
               >
                 <span v-if="authStore.loading" class="loading loading-spinner"></span>
@@ -72,11 +75,11 @@ const handleLogin = async () => {
               </button>
             </form>
 
-            <div class="divider">OR</div>
+            <div class="divider my-6">OR</div>
 
-            <p class="text-center">
+            <p class="text-center text-base-content/70">
               Don't have an account?
-              <RouterLink to="/register" class="link link-primary">Sign up</RouterLink>
+              <RouterLink to="/register" class="link link-primary font-medium">Sign up</RouterLink>
             </p>
           </div>
         </div>

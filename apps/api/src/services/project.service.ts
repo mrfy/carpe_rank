@@ -1,7 +1,7 @@
 import { db } from '../db/index.js';
 import { projects } from '../db/schema.js';
 import { eq, and, desc } from 'drizzle-orm';
-import type { CreateProject, UpdateProject } from '../schemas/project.schema.js';
+import type { CreateProject, UpdateProject } from '@carpenters-ranking/shared';
 
 export class ProjectService {
   /**

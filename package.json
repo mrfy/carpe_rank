@@ -1,0 +1,20 @@
+{
+  "name": "carpenters-ranking",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@carpenters-ranking/shared & npm run dev --workspace=api & npm run dev --workspace=web",
+    "build": "npm run build --workspace=@carpenters-ranking/shared && npm run build --workspace=api && npm run build --workspace=web",
+    "build:shared": "npm run build --workspace=@carpenters-ranking/shared",
+    "build:api": "npm run build --workspace=api",
+    "build:web": "npm run build --workspace=web"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

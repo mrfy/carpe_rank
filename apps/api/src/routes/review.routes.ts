@@ -1,6 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import { reviewService } from '../services/review.service.js';
-import { createReviewSchema, listReviewsSchema } from '../schemas/review.schema.js';
+import { createReviewSchema, listReviewsSchema } from '@carpenters-ranking/shared';
 import { authenticate, requireCustomer, type AuthenticatedRequest } from '../middleware/auth.middleware.js';
 import { customers } from '../db/schema.js';
 import { db } from '../db/index.js';
