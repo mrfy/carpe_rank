@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/auth.store';
 import CompanyDashboardPage from './company/CompanyDashboardPage.vue';
 import CustomerDashboardPage from './customer/CustomerDashboardPage.vue';
+import AdminDashboardPage from './admin/AdminDashboardPage.vue';
 
 const router = useRouter();
 const authStore = useAuthStore();
@@ -16,7 +17,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <CompanyDashboardPage v-if="authStore.isCompany" />
+  <AdminDashboardPage v-if="authStore.user?.role === 'admin'" />
+  <CompanyDashboardPage v-else-if="authStore.isCompany" />
   <CustomerDashboardPage v-else-if="authStore.isCustomer" />
   <div v-else class="container mx-auto px-4 py-16 text-center">
     <h1 class="text-4xl font-bold mb-8">Dashboard</h1>

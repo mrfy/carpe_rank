@@ -13,6 +13,8 @@ import { projectRoutes } from './routes/project.routes.js';
 import { jobRequestRoutes } from './routes/jobRequest.routes.js';
 import { offerRoutes } from './routes/offer.routes.js';
 import { reviewRoutes } from './routes/review.routes.js';
+import { favoriteRoutes } from './routes/favorite.routes.js';
+import { adminRoutes } from './routes/admin.routes.js';
 
 const fastify = Fastify({
   logger: {
@@ -102,6 +104,8 @@ await fastify.register(projectRoutes, { prefix: '/api/projects' });
 await fastify.register(jobRequestRoutes, { prefix: '/api/job-requests' });
 await fastify.register(offerRoutes, { prefix: '/api/offers' });
 await fastify.register(reviewRoutes, { prefix: '/api/reviews' });
+await fastify.register(favoriteRoutes, { prefix: '/api/favorites' });
+await fastify.register(adminRoutes, { prefix: '/api/admin' });
 
 // Start server
 const start = async () => {

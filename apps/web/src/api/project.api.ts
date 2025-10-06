@@ -1,30 +1,19 @@
+import type {
+  CreateProject,
+  UpdateProject,
+  ProjectResponse,
+} from '@carpenters-ranking/shared';
 import { apiClient } from './client';
 
-export interface Project {
-  id: string;
-  companyId: string;
-  title: string;
-  description: string | null;
-  images: string[];
+// Extended type for frontend display (with serialized dates)
+export interface Project extends Omit<ProjectResponse, 'createdAt' | 'updatedAt'> {
   createdAt: string;
   updatedAt: string;
 }
 
-export interface CreateProjectData {
-  title: string;
-  description?: string;
-  images: string[];
-}
-
-export interface UpdateProjectData {
-  title?: string;
-  description?: string;
-  images?: string[];
-}
-
 export const projectApi = {
   // Create project
-  create(data: CreateProjectData) {
+  create(data: CreateProject) {
     return apiClient.post<{ data: Project }>('/projects', data);
   },
 
@@ -39,7 +28,7 @@ export const projectApi = {
   },
 
   // Update project
-  update(id: string, data: UpdateProjectData) {
+  update(id: string, data: UpdateProject) {
     return apiClient.put<{ data: Project }>(`/projects/${id}`, data);
   },
 

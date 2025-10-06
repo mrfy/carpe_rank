@@ -56,6 +56,18 @@ const router = createRouter({
       meta: { requiresAuth: true, requiresRole: 'customer' },
     },
     {
+      path: '/reviews/new',
+      name: 'create-review',
+      component: () => import('../pages/customer/ReviewFormPage.vue'),
+      meta: { requiresAuth: true, requiresRole: 'customer' },
+    },
+    {
+      path: '/dashboard/saved-companies',
+      name: 'saved-companies',
+      component: () => import('../pages/customer/SavedCompaniesPage.vue'),
+      meta: { requiresAuth: true, requiresRole: 'customer' },
+    },
+    {
       path: '/dashboard/company/profile',
       name: 'company-settings',
       component: () => import('../pages/company/CompanyProfileEditPage.vue'),
@@ -84,6 +96,12 @@ const router = createRouter({
       name: 'company-offers',
       component: () => import('../pages/company/OffersManagementPage.vue'),
       meta: { requiresAuth: true, requiresRole: 'company' },
+    },
+    {
+      path: '/admin/users',
+      name: 'admin-users',
+      component: () => import('../pages/admin/UserManagementPage.vue'),
+      meta: { requiresAuth: true, requiresRole: 'admin' },
     },
   ],
 });

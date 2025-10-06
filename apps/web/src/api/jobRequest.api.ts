@@ -1,15 +1,13 @@
+import type {
+  CreateJobRequest,
+  UpdateJobRequest,
+  ListJobRequestsInput,
+  JobRequestResponse,
+} from '@carpenters-ranking/shared';
 import { apiClient } from './client';
 
-export interface JobRequest {
-  id: string;
-  customerId: string;
-  title: string;
-  description: string | null;
-  location: string | null;
-  zipCode: string | null;
-  budget: number | null;
-  images: string[] | null;
-  status: 'open' | 'in_progress' | 'completed' | 'cancelled';
+// Extended type for frontend display (with serialized dates)
+export interface JobRequest extends Omit<JobRequestResponse, 'createdAt' | 'updatedAt'> {
   createdAt: string;
   updatedAt: string;
 }
@@ -18,41 +16,14 @@ export interface JobRequestWithOfferCount extends JobRequest {
   offerCount: number;
 }
 
-export interface CreateJobRequestData {
-  title: string;
-  description?: string;
-  location?: string;
-  zipCode?: string;
-  budget?: number;
-  images?: string[];
-}
-
-export interface UpdateJobRequestData {
-  title?: string;
-  description?: string;
-  location?: string;
-  zipCode?: string;
-  budget?: number;
-  images?: string[];
-  status?: 'open' | 'in_progress' | 'completed' | 'cancelled';
-}
-
-export interface JobRequestSearchParams {
-  status?: 'open' | 'in_progress' | 'completed' | 'cancelled';
-  location?: string;
-  zipCode?: string;
-  page?: number;
-  limit?: number;
-}
-
 export const jobRequestApi = {
   // Create job request
-  create(data: CreateJobRequestData) {
+  create(data: CreateJobRequest) {
     return apiClient.post<{ message: string; jobRequest: JobRequest }>('/job-requests', data);
   },
 
   // Get all job requests (with filters)
-  getAll(params?: JobRequestSearchParams) {
+  getAll(params?: ListJobRequestsInput) {
     return apiClient.get<{
       data: JobRequestWithOfferCount[];
       pagination: { page: number; limit: number; total: number; totalPages: number };
@@ -65,7 +36,7 @@ export const jobRequestApi = {
   },
 
   // Update job request
-  update(id: string, data: UpdateJobRequestData) {
+  update(id: string, data: UpdateJobRequest) {
     return apiClient.put<{ data: JobRequest }>(`/job-requests/${id}`, data);
   },
 

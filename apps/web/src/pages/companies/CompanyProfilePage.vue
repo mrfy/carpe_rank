@@ -9,11 +9,16 @@ import ReviewCard from '../../components/ReviewCard.vue';
 import { companyApi } from '../../api/company.api';
 import { projectApi } from '../../api/project.api';
 import { reviewApi } from '../../api/review.api';
+import { favoriteApi } from '../../api/favorite.api';
 import type { CompanyWithSpecializations, CompanyStats } from '../../api/company.api';
 import type { Project } from '../../api/project.api';
 import type { Review, ReviewStats } from '../../api/review.api';
+import { useAuthStore } from '../../stores/auth.store';
+import { useRouter } from 'vue-router';
 
 const route = useRoute();
+const router = useRouter();
+const authStore = useAuthStore();
 const companyId = computed(() => route.params.id as string);
 
 const loading = ref(true);
@@ -28,6 +33,51 @@ const reviewStats = ref<ReviewStats | null>(null);
 
 const loadingProjects = ref(false);
 const loadingReviews = ref(false);
+
+// Review sorting
+const reviewSort = ref<'recent' | 'highest_rated' | 'lowest_rated'>('recent');
+
+// Favorites
+const isFavorited = ref(false);
+const favoriteSaving = ref(false);
+
+const checkFavoriteStatus = async () => {
+  if (!authStore.isAuthenticated || authStore.user?.role !== 'customer') {
+    return;
+  }
+  try {
+    const response = await favoriteApi.check(companyId.value);
+    isFavorited.value = response.data.isFavorited;
+  } catch (err: any) {
+    console.error('Failed to check favorite status:', err);
+  }
+};
+
+const toggleFavorite = async () => {
+  if (!authStore.isAuthenticated) {
+    router.push({ name: 'login', query: { redirect: route.fullPath } });
+    return;
+  }
+  if (authStore.user?.role !== 'customer') {
+    alert('Only customers can save companies');
+    return;
+  }
+
+  favoriteSaving.value = true;
+  try {
+    if (isFavorited.value) {
+      await favoriteApi.remove(companyId.value);
+      isFavorited.value = false;
+    } else {
+      await favoriteApi.add(companyId.value);
+      isFavorited.value = true;
+    }
+  } catch (err: any) {
+    alert(err.response?.data?.message || 'Failed to update favorite');
+  } finally {
+    favoriteSaving.value = false;
+  }
+};
 
 const loadCompany = async () => {
   loading.value = true;
@@ -59,12 +109,12 @@ const loadProjects = async () => {
   }
 };
 
-const loadReviews = async () => {
-  if (reviews.value.length > 0) return; // Already loaded
+const loadReviews = async (forceReload = false) => {
+  if (reviews.value.length > 0 && !forceReload) return; // Already loaded
   loadingReviews.value = true;
   try {
     const [reviewsResponse, statsResponse] = await Promise.all([
-      reviewApi.getByCompanyId(companyId.value),
+      reviewApi.getByCompanyId(companyId.value, { sort: reviewSort.value }),
       reviewApi.getStats(companyId.value),
     ]);
     reviews.value = reviewsResponse.data.data;
@@ -74,6 +124,25 @@ const loadReviews = async () => {
   } finally {
     loadingReviews.value = false;
   }
+};
+
+const handleReviewSortChange = () => {
+  loadReviews(true); // Force reload with new sort
+};
+
+const handleWriteReview = () => {
+  if (!authStore.isAuthenticated) {
+    router.push({ name: 'login', query: { redirect: route.fullPath } });
+    return;
+  }
+  if (authStore.user?.role !== 'customer') {
+    alert('Only customers can write reviews');
+    return;
+  }
+  router.push({
+    name: 'create-review',
+    query: { companyId: companyId.value },
+  });
 };
 
 const handleTabChange = (tab: 'overview' | 'projects' | 'reviews') => {
@@ -99,6 +168,7 @@ const closeProjectModal = () => {
 
 onMounted(() => {
   loadCompany();
+  checkFavoriteStatus();
 });
 </script>
 
@@ -156,13 +226,38 @@ onMounted(() => {
               </div>
             </div>
 
-            <!-- Contact Button -->
-            <div>
+            <!-- Action Buttons -->
+            <div class="flex flex-col gap-3">
               <button class="btn btn-accent btn-lg text-white">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
                 Request Quote
+              </button>
+
+              <!-- Save/Unsave Button (Customers Only) -->
+              <button
+                v-if="authStore.user?.role === 'customer'"
+                @click="toggleFavorite"
+                :disabled="favoriteSaving"
+                class="btn btn-outline btn-lg text-white border-white/50 hover:bg-white"
+                :class="isFavorited ? 'hover:text-error' : 'hover:text-primary'"
+              >
+                <span v-if="favoriteSaving" class="loading loading-spinner loading-sm"></span>
+                <svg v-else xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" :fill="isFavorited ? 'currentColor' : 'none'" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+                {{ isFavorited ? 'Saved' : 'Save' }}
+              </button>
+
+              <button
+                @click="handleWriteReview"
+                class="btn btn-outline btn-lg text-white border-white/50 hover:bg-white hover:text-primary"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                </svg>
+                Write a Review
               </button>
             </div>
           </div>
@@ -259,6 +354,20 @@ onMounted(() => {
                     <p class="text-sm text-base-content/70">Projects Completed</p>
                     <p class="text-2xl font-bold mt-1">{{ stats?.projectsCount || 0 }}</p>
                   </div>
+                  <template v-if="company.yearsOfExperience">
+                    <div class="divider my-2"></div>
+                    <div>
+                      <p class="text-sm text-base-content/70">Years of Experience</p>
+                      <p class="text-2xl font-bold mt-1">{{ company.yearsOfExperience }}</p>
+                    </div>
+                  </template>
+                  <template v-if="company.serviceArea">
+                    <div class="divider my-2"></div>
+                    <div>
+                      <p class="text-sm text-base-content/70">Service Area</p>
+                      <p class="text-base mt-1">{{ company.serviceArea }}</p>
+                    </div>
+                  </template>
                 </div>
               </div>
             </div>
@@ -321,6 +430,19 @@ onMounted(() => {
           <div v-else class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <!-- Reviews List -->
             <div class="lg:col-span-2 space-y-4">
+              <!-- Sort Dropdown -->
+              <div v-if="reviews.length > 0" class="flex justify-end mb-4">
+                <select
+                  v-model="reviewSort"
+                  @change="handleReviewSortChange"
+                  class="select select-bordered select-sm"
+                >
+                  <option value="recent">Most Recent</option>
+                  <option value="highest_rated">Highest Rated</option>
+                  <option value="lowest_rated">Lowest Rated</option>
+                </select>
+              </div>
+
               <!-- Empty State -->
               <div v-if="reviews.length === 0" class="text-center py-16">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 mx-auto text-base-content/30" fill="none" viewBox="0 0 24 24" stroke="currentColor">

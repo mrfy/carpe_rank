@@ -1,4 +1,4 @@
-import { pgTable, uuid, varchar, text, timestamp, pgEnum, integer, decimal, index } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, varchar, text, timestamp, pgEnum, integer, decimal, numeric, index } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
 
 // Enums
@@ -26,13 +26,18 @@ export const companies = pgTable('companies', {
   name: varchar('name', { length: 255 }).notNull(),
   address: text('address'),
   city: varchar('city', { length: 100 }),
+  state: varchar('state', { length: 100 }),
   zipCode: varchar('zip_code', { length: 20 }),
   phone: varchar('phone', { length: 50 }),
   description: text('description'),
   logoUrl: text('logo_url'),
   websiteUrl: text('website_url'),
   yearsInBusiness: integer('years_in_business'),
+  yearsOfExperience: integer('years_of_experience'),
+  serviceArea: text('service_area'),
   teamSize: integer('team_size'),
+  avgRating: numeric('avg_rating', { precision: 3, scale: 2 }).default('0'),
+  totalReviews: integer('total_reviews').default(0),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 }, (table) => ({
@@ -145,6 +150,17 @@ export const reviews = pgTable('reviews', {
   ratingIdx: index('reviews_rating_idx').on(table.rating),
 }));
 
+// Favorites table (customers save companies)
+export const favorites = pgTable('favorites', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  customerId: uuid('customer_id').references(() => customers.id, { onDelete: 'cascade' }).notNull(),
+  companyId: uuid('company_id').references(() => companies.id, { onDelete: 'cascade' }).notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+}, (table) => ({
+  customerIdIdx: index('favorites_customer_id_idx').on(table.customerId),
+  companyIdIdx: index('favorites_company_id_idx').on(table.companyId),
+}));
+
 // Relations
 export const usersRelations = relations(users, ({ one }) => ({
   customer: one(customers, {
@@ -164,6 +180,7 @@ export const customersRelations = relations(customers, ({ one, many }) => ({
   }),
   jobRequests: many(jobRequests),
   reviews: many(reviews),
+  favorites: many(favorites),
 }));
 
 export const companiesRelations = relations(companies, ({ one, many }) => ({
@@ -175,6 +192,7 @@ export const companiesRelations = relations(companies, ({ one, many }) => ({
   projects: many(projects),
   offers: many(offers),
   reviews: many(reviews),
+  favorites: many(favorites),
 }));
 
 export const companySpecializationsRelations = relations(companySpecializations, ({ one }) => ({
@@ -227,5 +245,16 @@ export const reviewsRelations = relations(reviews, ({ one }) => ({
   offer: one(offers, {
     fields: [reviews.offerId],
     references: [offers.id],
+  }),
+}));
+
+export const favoritesRelations = relations(favorites, ({ one }) => ({
+  customer: one(customers, {
+    fields: [favorites.customerId],
+    references: [customers.id],
+  }),
+  company: one(companies, {
+    fields: [favorites.companyId],
+    references: [companies.id],
   }),
 }));

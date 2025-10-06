@@ -3,7 +3,7 @@
 
 ---
 
-## **Current Implementation Status (Updated: 2025-10-05)**
+## **Current Implementation Status (Updated: 2025-10-06)**
 
 ### **Backend API (Fastify + PostgreSQL + Drizzle ORM)**
 ✅ **100% Core Features Complete**
@@ -16,7 +16,7 @@
 - Health endpoints (/healthz, /readyz)
 
 ### **Frontend Web App (Vue 3 + TypeScript + TailwindCSS + DaisyUI)**
-✅ **95% MVP Features Complete**
+✅ **100% MVP Features Complete**
 
 **Completed Pages & Features:**
 - ✅ Home page (hero, search bar, categories)
@@ -32,11 +32,9 @@
 - ✅ Browse job requests for companies
 - ✅ Job request detail page with offer submission (companies)
 - ✅ Offers management page (view, filter, withdraw offers)
-
-**Remaining Pages (High Priority):**
-- ✅ Company: Submit offer to job request (JobRequestDetailPage)
-- ✅ Company: Manage submitted offers (OffersManagementPage)
-- 🔄 Customer: Write review for completed jobs
+- ✅ Review system (create, display, sort, statistics)
+- ✅ Saved/Favorite companies feature
+- ✅ Admin panel (statistics dashboard, user management)
 
 **Infrastructure:**
 - ✅ Development environment scripts (PowerShell)
@@ -46,973 +44,518 @@
 - ⏳ Docker configuration (pending)
 - ⏳ Testing setup (pending)
 
-### **Recent Updates (2025-10-05)**
+---
 
-**New Features Added:**
-1. **Company Offer Submission System**
-   - Created JobRequestDetailPage.vue for companies to view job requests and submit offers
-   - Features: Full job request details, offer submission form (price, timeline, message)
-   - Validation: Form validation, duplicate offer prevention
-   - Shows existing company offers on the same job request
-   - Route: `/dashboard/company/job-requests/:id`
+## **Development Roadmap**
 
-2. **Offers Management Page**
-   - Created OffersManagementPage.vue for companies to manage all submitted offers
-   - Features: Tabbed interface (Pending, Accepted, Declined), stats cards, withdraw functionality
-   - Displays offer details with associated job request information
-   - Ability to view job request and withdraw pending offers
-   - Route: `/dashboard/company/offers`
+### **PHASE 1: MVP - Core Marketplace (100% Complete)**
 
-**Bug Fixes:**
-1. **Fixed navigation paths** across dashboard pages
-   - Issue: Dashboard navigation buttons used incorrect routes (missing `/dashboard/` prefix)
-   - Fixed: CompanyDashboardPage.vue, BrowseJobRequestsPage.vue, CustomerDashboardPage.vue
-   - Impact: All navigation (Edit Profile, Manage Projects, Browse Job Requests, etc.) now works correctly
+#### **Must-Have Features**
+1. ✅ **User Registration & Authentication**
+   - Email/password authentication
+   - Role selection (Customer / Company)
+   - JWT with HTTP-only cookies
+   - Route guards and RBAC
 
-2. **Fixed company listing display**
-   - Issue: Companies found but not displayed (avgRating/totalReviews type mismatch)
-   - Root cause: SQL aggregation returned strings, RatingStars component expected numbers
-   - Fixed: Added type conversion in company.service.ts `searchCompanies()` method
-   - Impact: Company cards now display correctly with ratings on /companies page
+2. ✅ **Company Features**
+   - Profile creation and editing (with years of experience, service area)
+   - Specializations management
+   - Project gallery (CRUD with image upload)
+   - Browse job requests
+   - Submit offers to job requests
+   - Manage submitted offers (view, withdraw)
+
+3. ✅ **Customer Features**
+   - Post job requests (multi-step form)
+   - View and manage job requests
+   - Compare offers from companies
+   - Accept offers
+   - Save/favorite companies
+   - View saved companies page
+
+4. ✅ **Reviews & Ratings System**
+   - Create review form for completed jobs
+   - Star rating (1-5) with text review
+   - Optional photo upload for reviews
+   - Display reviews on company profiles
+   - Rating statistics and breakdown (star distribution chart)
+   - Sort reviews (most recent, highest/lowest rating)
+
+5. ✅ **Admin Panel (Basic)**
+   - User management (list, view, filter by role, delete users)
+   - Platform statistics dashboard (user counts, active jobs, total reviews, avg rating)
+
+6. ✅ **Saved/Favorite Companies**
+   - Save companies to favorites list
+   - View saved companies page
+   - Unsave functionality
+
+7. 📋 **Database Seeding** - OPTIONAL (NOT REQUIRED FOR MVP)
+   - Seed specializations data (carpentry categories)
+   - ~~Sample companies~~ (users should register real accounts)
+   - ~~Sample projects~~ (companies add their own projects)
+   - ~~Test job requests~~ (customers create real requests)
+   - ~~Sample offers/reviews~~ (generated organically by platform usage)
+
+#### **MVP Polish (Pre-Deployment)**
+- Loading states for all async operations
+- Toast notifications (success/error messages)
+- Empty states with helpful CTAs
+- Form validation error messages
+- Image lightbox/modal for galleries
+- Responsive design refinements
+
+#### **Infrastructure & Quality**
+- Docker multi-stage builds (API, Web)
+- Docker Compose for local development
+- Nginx configuration for SPA serving
+- Environment variables documentation
+- Production build scripts
+- Basic E2E testing (critical user flows)
+- ESLint + Prettier configuration
 
 ---
 
-## **Next Steps (Priority Order)**
+### **PHASE 2: Enhanced User Experience (Post-MVP)**
 
-### **Immediate (Current Session)**
-1. ✅ **Company Offer Submission Flow** - COMPLETED
-   - ✅ Created `JobRequestDetailPage.vue` for companies (route: `/dashboard/company/job-requests/:id`)
-   - ✅ Displayed full job request details (title, description, budget, location, images)
-   - ✅ Implemented offer submission form (price input, timeline input, message textarea)
-   - ✅ Show existing company offers on the same job request
-   - ✅ Connected to backend API `/api/offers/job-requests/:requestId/offers` (POST)
+**Focus: Improve communication, trust, and discoverability**
 
-2. ✅ **Company Offers Management** - COMPLETED
-   - ✅ Created `OffersManagementPage.vue` (route: `/dashboard/company/offers`)
-   - ✅ Listed all submitted offers grouped by status (tabs: Pending, Accepted, Declined)
-   - ✅ Displayed offer details with associated job request info
-   - ✅ Added "Withdraw" functionality for pending offers
-   - ✅ Connected to backend API `/api/offers` (GET, DELETE)
+#### **Priority 1: Communication & Engagement**
 
-3. **Customer Review System** - NEXT PRIORITY
-   - Create `ReviewFormPage.vue` (route: `/dashboard/reviews/new?jobRequestId=xxx`)
-   - Implement star rating input (1-5 stars)
-   - Add text review textarea
-   - Optional: Photo upload for review
-   - Validation: Only allow reviews for completed jobs
-   - Connect to backend API `/api/reviews/companies/:companyId` (POST)
-   - Display reviews on company profile page
+1. **Messaging System** ⭐ HIGHEST PRIORITY
+   - Built-in chat between customers and companies
+   - Real-time messaging (WebSocket)
+   - Message history and threading
+   - File sharing in messages
+   - Unread message indicators
+   - Email notifications for new messages
 
-### **Short Term (Next 3-5 Sessions)**
-4. **Polish & UX Improvements**
-   - Add loading states to all async operations
-   - Implement toast notifications for success/error messages
-   - Add empty states with helpful CTAs
-   - Improve form validation error messages
-   - Add image lightbox/modal for project and review photos
+2. **Advanced Notifications**
+   - Email notifications (offers, messages, reviews, status changes)
+   - Push notifications (PWA)
+   - Notification preferences/settings
+   - In-app notification center
 
-5. **Data Seeding & Testing**
-   - Create database seed script for specializations
-   - Add sample companies, projects, and reviews for testing
-   - Test complete user flows (customer posting job → company submitting offer → accepting offer → leaving review)
+#### **Priority 2: Authentication & Trust**
 
-### **Medium Term (Next 1-2 Weeks)**
-6. **Infrastructure & Deployment**
-   - Create Docker multi-stage builds (API, Web)
-   - Configure docker-compose for local development
-   - Set up Nginx for SPA serving
-   - Document environment variables
-   - Create production build scripts
+3. **OAuth Integration**
+   - Google OAuth login/signup
+   - Facebook OAuth login/signup
+   - Account linking (merge email + OAuth)
+   - Social profile import
 
-7. **Testing & Quality Assurance**
-   - Set up Vitest for unit/component tests
-   - Write tests for critical services (auth, company search, offers)
-   - Set up Playwright for E2E testing
-   - Test critical user flows end-to-end
-   - Configure ESLint + Prettier with pre-commit hooks
+4. **Profile Verification System**
+   - Upload business documents (NIP/REGON in Poland)
+   - Identity verification process
+   - "Verified Pro" badge display
+   - Verification status in search results
 
-### **Future Enhancements (Post-MVP)**
-- Real-time notifications (WebSocket) for new offers
-- Messaging system between customers and companies
-- Advanced search (radius-based location search)
-- Premium company subscriptions (highlighted profiles)
-- Analytics dashboard for companies
-- Mobile responsive improvements
-- PWA capabilities
+#### **Priority 3: Discovery & Location**
 
----
+5. **Map Integration**
+   - Google Maps or OpenStreetMap integration
+   - Map view for company search results
+   - Distance calculation and filters
+   - Service area visualization
+   - "Near me" search functionality
 
-## **Progress Checklist**
+6. **Enhanced Search & Reviews**
+   - Radius-based location search
+   - Advanced filters (availability, price range, years in business)
+   - Search suggestions and autocomplete
+   - Recently viewed companies
+   - **Review search functionality** (search reviews by keyword)
+   - **Review filtering** (by rating, date range)
+   - **Service tags on reviews** (e.g., "Kitchen cabinets", "Custom furniture")
+   - **"Helpful" voting on reviews** (upvote system)
 
-### **✅ Completed**
-- [x] Project structure created (apps/api, apps/web)
-- [x] Backend: TypeScript + Fastify initialized
-- [x] Backend: Basic server with health endpoints
-- [x] Backend: Environment configuration with Zod validation
-- [x] Backend: Database connection setup (Drizzle ORM + PostgreSQL)
-- [x] Backend: Complete database schema with all tables
-  - [x] Users, Companies, Customers
-  - [x] Specializations, Company Specializations
-  - [x] Projects, Job Requests, Offers, Reviews
-  - [x] Enums for roles, statuses
-  - [x] Indexes for performance
-- [x] Backend: Shared Zod validation schemas
-  - [x] Common schemas (pagination, errors, UUID)
-  - [x] Auth schemas (register, login, password reset)
-  - [x] Company schemas (profile, search, stats)
-  - [x] Project schemas (CRUD)
-  - [x] Job Request schemas
-  - [x] Offer schemas
-  - [x] Review schemas
-- [x] Frontend: Vue 3 + Vite + TypeScript initialized
-- [x] Frontend: TailwindCSS + DaisyUI configured
-- [x] Frontend: PostCSS setup with @tailwindcss/postcss
-- [x] Backend: Authentication system implementation
-  - [x] Auth service (Argon2id password hashing, JWT generation/verification)
-  - [x] Auth middleware (JWT verification, RBAC)
-  - [x] Error handling middleware
-  - [x] Auth routes (register, login, logout, refresh, me)
-  - [x] Database relations for Drizzle ORM
-- [x] Backend: Database migrations applied
-- [x] Backend: API server running on http://localhost:3000
-- [x] Backend: Complete API implementation
-  - [x] Company service & routes (search, profile, stats, specializations)
-  - [x] Project/gallery service & routes with file upload
-  - [x] Job requests service & routes (CRUD, filtering)
-  - [x] Offers service & routes (create, accept, manage)
-  - [x] Reviews service & routes (create, list, stats)
-  - [x] File upload service with validation
-  - [x] All routes registered and tested
-- [x] Frontend: Core infrastructure implementation
-  - [x] Vue Router setup with route guards
-  - [x] Pinia store (auth)
-  - [x] Axios API client with interceptors
-  - [x] DaisyUI custom theme (Angi teal + TaskRabbit coral)
-  - [x] Layout components (Header, Footer, DefaultLayout)
-  - [x] HomePage with hero, search, and categories
-  - [x] Authentication pages (Login, Register)
-  - [x] Dashboard and placeholder pages
-  - [x] Environment configuration
+7. **Enhanced Company Profiles**
+   - **Business hours/operating schedule** display
+   - **Payment methods accepted** (Cash, Card, Check, etc.)
 
-- [x] Frontend: Reusable UI components (9 components)
-  - [x] RatingStars.vue (interactive star ratings)
-  - [x] PillBadge.vue (specialization/status pills)
-  - [x] StatusBadge.vue (color-coded status)
-  - [x] CompanyCard.vue (company preview)
-  - [x] JobRequestCard.vue (job request display)
-  - [x] ProjectCard.vue (portfolio items)
-  - [x] ReviewCard.vue (review display)
-  - [x] OfferCard.vue (offer comparison)
-  - [x] StatsCard.vue (dashboard statistics)
-- [x] Frontend: API client services
-  - [x] company.api.ts (search, profile, stats, specializations)
-  - [x] project.api.ts (CRUD, image upload)
-  - [x] jobRequest.api.ts (CRUD, filtering)
-  - [x] offer.api.ts (create, accept, manage)
-  - [x] review.api.ts (create, list, stats)
-- [x] Frontend: Customer pages
-  - [x] CompanyListPage (search, filters, pagination)
-  - [x] CompanyProfilePage (tabs: overview, projects, reviews)
-  - [x] CreateJobRequestPage (multi-step form: category, details, photos)
-  - [x] JobRequestDetailsPage (offers comparison with sorting)
-- [x] PowerShell development scripts
-  - [x] start-dev.ps1 (start both servers)
-  - [x] stop-dev.ps1 (stop all servers)
-  - [x] install.ps1 (install dependencies)
-- [x] README.md documentation updated
+#### **Priority 4: Platform Features**
 
-- [x] Frontend: Company dashboard and management pages
-  - [x] CompanyDashboardPage (stats, opportunities, offers)
-  - [x] CustomerDashboardPage (stats, job requests grouped by status)
-  - [x] Updated DashboardPage (role-based routing)
-  - [x] BrowseJobRequestsPage (search, filters, pagination)
-  - [x] CompanyProfileEditPage (basic info, specializations)
-  - [x] ProjectManagementPage (CRUD with image upload)
-- [x] Bug fixes and improvements
-  - [x] Fixed navigation paths across all dashboard pages
-  - [x] Fixed avgRating/totalReviews type conversion in company search API
-  - [x] Ensured company cards display correctly on listing page
+8. **PWA Capabilities**
+   - Installable web app (Add to Home Screen)
+   - Offline support (cached data)
+   - App-like navigation
+   - Push notification support
+   - Service worker implementation
 
-### **🚧 In Progress**
-- [ ] Company offer submission workflow
-- [ ] Customer review system
-
-### **📋 To Do - Backend**
-- [x] Auth routes implementation
-  - [x] POST `/api/auth/register`
-  - [x] POST `/api/auth/login`
-  - [x] POST `/api/auth/refresh`
-  - [x] POST `/api/auth/logout`
-  - [x] GET `/api/auth/me`
-  - [ ] Password reset endpoints (future enhancement)
-- [x] Auth middleware
-  - [x] JWT verification middleware
-  - [x] Role-based authorization middleware (requireCustomer, requireCompany, requireAdmin)
-  - [x] Rate limiting configured
-- [x] Auth services
-  - [x] Argon2id password hashing
-  - [x] JWT token generation/validation
-  - [x] Refresh token rotation
-- [x] Company routes
-  - [x] GET `/api/companies` (list/search with filters)
-  - [x] GET `/api/companies/:id` (public profile)
-  - [x] GET `/api/companies/:id/stats`
-  - [x] PUT `/api/companies/me/profile`
-  - [x] POST/DELETE `/api/companies/me/specializations`
-  - [x] GET `/api/companies/specializations/all`
-- [x] Project gallery routes
-  - [x] POST `/api/projects` (create)
-  - [x] GET `/api/projects/company/:companyId` (list by company)
-  - [x] GET/PUT/DELETE `/api/projects/:id`
-  - [x] POST `/api/projects/upload` (file upload)
-  - [x] File upload handling (fastify-multipart)
-  - [x] Image validation and storage
-- [x] Job request routes
-  - [x] POST `/api/job-requests`
-  - [x] GET `/api/job-requests` (with filters)
-  - [x] GET/PUT/DELETE `/api/job-requests/:id`
-- [x] Offer routes
-  - [x] POST `/api/offers/job-requests/:requestId/offers`
-  - [x] GET `/api/offers` (with filters)
-  - [x] GET/PUT/DELETE `/api/offers/:id`
-  - [x] POST `/api/offers/:id/accept`
-- [x] Review routes
-  - [x] POST `/api/reviews/companies/:companyId`
-  - [x] GET `/api/reviews/companies/:companyId`
-  - [x] GET `/api/reviews/companies/:companyId/stats`
-- [x] Database migrations
-  - [x] Schema pushed to database
-  - [ ] Seed specializations data
-- [x] Error handling middleware (global error handler with Zod, JWT, and DB error handling)
-- [x] Request validation middleware (Zod schemas in routes)
-- [ ] API testing (Vitest)
-
-### **📋 To Do - Frontend**
-- [x] Core infrastructure
-  - [x] Install dependencies (vue-router, pinia, axios)
-  - [x] Setup Vue Router with routes
-  - [x] Setup Pinia stores (auth)
-  - [x] Create API client with Axios
-  - [x] Configure API interceptors (auth, error handling)
-- [x] Design system
-  - [x] Custom DaisyUI theme (Angi + TaskRabbit colors)
-  - [x] Typography configuration
-  - [x] Color palette implementation
-- [x] Layout components
-  - [x] AppHeader.vue (navigation)
-  - [x] AppFooter.vue
-  - [x] DefaultLayout.vue
-- [x] Reusable UI components
-  - [x] CompanyCard.vue
-  - [x] ProjectCard.vue
-  - [x] ReviewCard.vue
-  - [x] RatingStars.vue
-  - [x] JobRequestCard.vue
-  - [x] OfferCard.vue
-  - [x] PillBadge.vue
-  - [x] StatusBadge.vue
-  - [x] StatsCard.vue
-  - [ ] SearchBar.vue (standalone component)
-  - [ ] CategoryGrid.vue (standalone component)
-  - [ ] FileUpload.vue (standalone component)
-  - [ ] Form components (InputField, TextareaField, SelectField)
-- [x] Authentication
-  - [x] Login page
-  - [x] Register page (with role selection)
-  - [x] Auth store (Pinia)
-  - [x] Route guards (authGuard, roleGuard, guestGuard)
-- [x] Public pages
-  - [x] Home page (hero, search, categories)
-  - [x] Companies listing page (with search/filters)
-  - [x] Company profile page (with tabs)
-- [x] Customer pages
-  - [x] Customer dashboard (job requests grouped by status: open, in progress, completed)
-  - [x] Create job request (multi-step form with category, details, photos)
-  - [x] View job request with offers (offer comparison, sorting, accept functionality)
-  - [ ] Write review page
-    - **Next Step**: Create ReviewFormPage
-    - Allow customers to review companies after job completion
-    - Star rating (1-5), text review, optional photos
-    - Only available for completed jobs
-    - Display on company profile page
-- [x] Company pages
-  - [x] Company dashboard (with stats, opportunities, recent offers)
-  - [x] Edit company profile (basic info + specializations)
-  - [x] Manage project gallery (CRUD with image upload)
-  - [x] Browse job requests (search, filters, pagination)
-  - [ ] Submit offer page (individual job request view with offer form)
-    - **Next Step**: Create JobRequestDetailPage for companies
-    - View full job request details (title, description, budget, location, images)
-    - Display offer submission form (price, timeline, message)
-    - Show existing offers if any (with status)
-  - [ ] View my offers page (detailed offers management)
-    - **Next Step**: Create OffersManagementPage
-    - List all submitted offers grouped by status (pending, accepted, declined)
-    - Ability to edit pending offers
-    - Ability to withdraw offers
-- [ ] Frontend testing (Vitest, Playwright)
-
-### **📋 To Do - Infrastructure**
-- [ ] Docker configuration
-  - [ ] API Dockerfile (multi-stage)
-  - [ ] Web Dockerfile (multi-stage)
-  - [ ] Nginx configuration for SPA
-- [ ] Docker Compose
-  - [ ] Postgres service
-  - [ ] API service (development)
-  - [ ] Web service (development)
-  - [ ] Volume configuration
-  - [ ] Network setup
-- [ ] Production deployment prep
-  - [ ] Environment variables documentation
-  - [ ] Build scripts
-  - [ ] Health check configuration
-  - [ ] Security headers
-
-### **📋 To Do - Testing & Quality**
-- [ ] Backend tests
-  - [ ] Unit tests for services
-  - [ ] Integration tests for routes
-  - [ ] E2E tests for critical flows
-- [ ] Frontend tests
-  - [ ] Component tests
-  - [ ] Store tests
-  - [ ] E2E tests (Playwright)
-- [ ] Code quality
-  - [ ] ESLint configuration
-  - [ ] Prettier configuration
-  - [ ] Pre-commit hooks
+9. **Saved Professionals Enhancement**
+   - Add notes to saved companies
+   - Organize favorites into folders/lists
+   - Compare saved companies side-by-side
+   - Share favorite lists
 
 ---
 
-## **Phase 1: Backend API Development**
+### **PHASE 3: Business & Premium Features**
 
-### 1.1 Database Schema Expansion
-**New tables to add:**
-- `specializations` - predefined categories (Kitchens, Furniture, Stairs, Custom Work, Outdoor, Repairs)
-- `company_specializations` - many-to-many junction
-- `projects` - company gallery (title, description, images[], createdAt)
-- `job_requests` - customer posts (title, description, location, zipCode, budget, images[], status)
-- `offers` - company proposals (jobRequestId, companyId, price, timeline, message, status)
-- `reviews` - ratings/feedback (companyId, customerId, rating, comment, images[], createdAt)
+**Focus: Monetization, analytics, and advanced scheduling**
 
-**Indexes for performance:**
-- users: email, role
-- companies: userId, location
-- job_requests: status, location, zipCode
-- reviews: companyId, rating
+#### **Trust & Quality Badges**
+1. **Professional Status Badges** (inspired by Thumbtack "Top Pro")
+   - "Top Rated" badge (based on ratings + review count)
+   - "Verified Professional" badge (background check completed)
+   - "Quick Responder" badge (fast response time <24h)
+   - "Great Track Record" indicator (high offer acceptance rate)
+   - "Featured Pro" badge (premium subscription)
+   - Badge criteria and auto-awarding system
 
-### 1.2 Authentication & Authorization
-**Routes:** `/api/auth/*`
-- POST `/register` - dual registration with role selection (customer/company)
-- POST `/login` - JWT with HTTP-only cookies (access + refresh tokens)
-- POST `/refresh` - token rotation
-- POST `/logout` - cookie clearing
-- GET `/me` - current user info
-- POST `/reset-password-request` - password reset flow
-- POST `/reset-password` - complete reset
+2. **Service Guarantee Program** (inspired by Thumbtack Guarantee)
+   - Service quality guarantee for customers
+   - Dispute resolution process
+   - Refund/compensation policy
+   - Guarantee terms and conditions
+   - Claim submission and review process
+   - Badge display for guaranteed services
 
-**Middleware:**
-- `authenticate` - verify JWT
-- `authorize(roles)` - RBAC check
-- Rate limiting (stricter on auth routes)
+#### **Premium Subscription System**
+3. **Premium Company Accounts**
+   - Highlighted profile in search results
+   - Featured listing on homepage
+   - Priority in job request notifications
+   - "Premium" badge display
+   - Enhanced analytics access
+   - Multiple pricing tiers
 
-**Security:**
-- Argon2id password hashing
-- JWT rotation on refresh
-- HTTPS enforcement (production)
+4. **Payment Integration**
+   - Subscription payment processing (Stripe / Przelewy24)
+   - Payment method management
+   - Invoicing for subscriptions
+   - Trial periods and promotions
 
-### 1.3 Company Management Routes
-**`/api/companies`**
-- GET `/` - list/search companies
-  - Query params: `?specialization=kitchens&location=12345&rating=4&page=1&limit=12`
-  - Returns: paginated results with avg rating, review count, price range
-- GET `/:id` - public company profile (full details)
-- GET `/:id/stats` - aggregated stats (avg rating, total reviews, projects count)
-- PUT `/profile` - update company info (auth: company role)
-- POST `/specializations` - add specialization
-- DELETE `/specializations/:id` - remove specialization
+#### **Analytics & Insights**
 
-### 1.4 Project Gallery System
-**`/api/companies/:companyId/projects`**
-- POST `/` - upload project (multipart: images + metadata, auth: company)
-- GET `/` - list company projects (public, paginated)
-- GET `/:projectId` - get single project
-- PUT `/:projectId` - update project (auth: owner)
-- DELETE `/:projectId` - delete project (auth: owner)
+5. **Response Metrics for Companies**
+   - **Response rate calculation** (% of job requests responded to)
+   - **Average response time** (hours/days to first response)
+   - Display on company profiles as trust indicator
 
-**File handling:**
-- `fastify-multipart` for streaming
-- Validate: MIME types (jpeg/png/webp), max 10MB per file
-- Store: local volume with UUID filenames
-- Return: public URLs for frontend display
+6. **Statistics Dashboard (Companies)**
+   - Profile views over time
+   - Offer acceptance rate
+   - Response time metrics
+   - Revenue tracking
+   - Competitor benchmarking
+   - Export reports (PDF/CSV)
 
-### 1.5 Job Request & Offers System
-**`/api/job-requests`**
-- POST `/` - create job request (auth: customer)
-  - Fields: title, description, location, zipCode, budget, images[]
-- GET `/` - list job requests
-  - Public for companies (filter by specialization, location)
-  - Customer sees only their own
-- GET `/:id` - get job request details
-- PUT `/:id` - update (auth: owner, only if status=open)
-- DELETE `/:id` - delete (auth: owner)
+7. **Activity Logs / Audit Trail**
+   - Full history of user actions
+   - Compliance and dispute resolution
+   - Export activity logs
+   - Admin access logs
 
-**`/api/job-requests/:requestId/offers`**
-- POST `/` - submit offer (auth: company)
-  - Fields: price, timeline, message
-- GET `/` - list offers
-  - Company sees their own submitted offers
-  - Customer sees all offers for their request
-- GET `/:offerId` - get offer details
-- PUT `/:offerId` - update offer (auth: company owner)
-- DELETE `/:offerId` - withdraw offer (auth: company owner)
-- POST `/:offerId/accept` - accept offer (auth: customer owner)
+#### **Scheduling & Availability**
 
-### 1.6 Reviews & Ratings System
-**`/api/companies/:companyId/reviews`**
-- POST `/` - create review (auth: customer who accepted offer)
-  - Fields: rating (1-5), comment, images[]
-  - Validation: customer must have completed job with company
-- GET `/` - list company reviews (public, paginated, sorted by date)
-- GET `/stats` - rating breakdown (avg, total, distribution by stars)
+8. **Availability Calendar**
+   - Companies set available/busy dates
+   - Clients see real-time availability
+   - Booking time slots
+   - Calendar integration (Google Calendar, Outlook)
+   - Automatic offer scheduling
 
-### 1.7 Shared Validation (Zod Schemas)
-**Create `/src/schemas/` directory:**
-- `auth.schema.ts` - register, login DTOs
-- `company.schema.ts` - company profile, search params
-- `project.schema.ts` - project creation/update
-- `jobRequest.schema.ts` - job request DTOs
-- `offer.schema.ts` - offer DTOs
-- `review.schema.ts` - review DTOs
-- `common.schema.ts` - shared types (pagination, error response)
+#### **Content & Education**
 
-**Export types for frontend import**
+9. **Knowledge Hub / Blog**
+   - DIY guides and tutorials
+   - Project inspiration gallery
+   - Industry news and trends
+   - SEO-optimized content
+   - User-generated content submissions
+
+#### **Cross-Selling & Discovery**
+
+10. **Related Services & Recommendations** (inspired by Thumbtack)
+   - "Related services in your area" section
+   - Location-based trending services
+   - "You might also like" recommendations
+   - Cross-category service suggestions
+   - Similar professionals based on viewing history
 
 ---
 
-## **Phase 2: Frontend Application (Angi + TaskRabbit UI)**
+### **PHASE 4: Advanced Platform Features**
 
-### 2.1 Design System & Branding
+**Focus: Automation, payments, and ecosystem expansion**
 
-**Color Palette:**
-- Primary: Teal/Green `#0D9488` (TaskRabbit-inspired)
-- Accent: Coral/Red `#E63946` (Angi CTA color)
-- Neutral: Gray scale (#F3F4F6, #9CA3AF, #1F2937)
-- Success: Green `#10B981`
-- Background: White `#FFFFFF`, Light beige `#FEF3E2`
+#### **Financial Features**
 
-**Typography:**
-- Font: Inter or system font stack
-- Headings: Bold, large (32px+)
-- Body: 16px, readable line-height
+1. **Payment Processing & Escrow**
+   - Customer payment for accepted offers
+   - Escrow service (deposit protection)
+   - Milestone-based payments
+   - Automatic payouts to companies
+   - Transaction history and receipts
 
-**Component Library:**
-- DaisyUI base + custom theme
-- Tailwind utilities for spacing/layout
+2. **Invoice Generation**
+   - Automatic PDF invoice creation
+   - Custom invoice templates
+   - Tax calculation and compliance
+   - Invoice tracking and reminders
 
-### 2.2 Core Setup
-**Install dependencies:**
-```bash
-npm install vue-router pinia axios vee-validate zod vue-i18n
-npm install -D @types/node
-```
+#### **Intelligence & Automation**
 
-**Create structure:**
-- `/src/api/` - Axios client with interceptors
-- `/src/stores/` - Pinia stores (auth, companies, jobRequests)
-- `/src/router/` - Vue Router with guards
-- `/src/schemas/` - Import shared Zod schemas from API
-- `/src/components/` - Reusable components
-- `/src/views/` - Page components
-- `/src/composables/` - Vue composables (useAuth, useApi)
+3. **AI Matchmaking Engine**
+   - Smart job-company recommendations
+   - Match score calculation (location, specialization, ratings, availability)
+   - Automatic offer suggestions for companies
+   - Predictive pricing recommendations
 
-**API Client Setup:**
-- Base URL from `VITE_API_BASE_URL`
-- Request interceptor: include credentials
-- Response interceptor: handle 401 (refresh token), format errors
+4. **Advanced Search & Discovery**
+   - ElasticSearch / Meilisearch integration
+   - Fuzzy search and typo tolerance
+   - Faceted search with aggregations
+   - Search analytics and trending queries
 
-### 2.3 Public Pages (Combined Angi + TaskRabbit Pattern)
+#### **Regional & Social Features**
 
-#### **Home Page (`/`)**
+5. **Regional Rankings**
+   - "Top 10 Carpenters" by region/specialization
+   - Monthly/yearly rankings
+   - Awards and badges
+   - Public leaderboard
 
-**Header:**
-- Logo (left)
-- Nav links: Services, Join as a Pro, Log In
-- "Sign Up" button (coral/red accent)
+6. **Social Media Integration**
+   - Import portfolio from Instagram
+   - Import photos from Facebook
+   - Share company profiles on social media
+   - Social proof indicators
 
-**Hero Section:**
-- Background: Full-width professional photo (carpenter at work)
-- Overlay: semi-transparent dark gradient
-- Heading: "Find top-rated carpenters in your area" (white, bold, 48px)
-- **Search Bar** (prominent, white card):
-  - Input 1: "What can we help you with?" (service search)
-  - Input 2: "Zip Code" (location with icon)
-  - Search button (coral/red, icon)
+#### **Platform Expansion**
 
-**Category Navigation:**
-- Icon grid (8 categories):
-  - Icons: Kitchens, Furniture, Stairs, Custom Work, Outdoor, Repairs, Cabinets, Finishing
-  - Layout: horizontal scroll on mobile, grid on desktop
-  - Active state: underline (teal)
+7. **Mobile Native Apps**
+   - iOS native application (Swift/SwiftUI)
+   - Android native application (Kotlin)
+   - Push notifications (native)
+   - Camera integration for photo uploads
+   - Location services
 
-**Popular Projects Near You:**
-- Section heading: "Popular projects near you"
-- Grid of service cards (2x3 on desktop, 1 column mobile):
-  - Icon (colored, matching category)
-  - Service name (e.g., "Kitchen Cabinets")
-  - Rating: stars + review count (e.g., "4.7 (1523)")
-  - Price range: "from $850"
-  - Hover: shadow lift effect
-
-**Featured Company Showcase:**
-- Card with image + description (similar to TaskRabbit)
-- Professional photo, company name, specializations
-- "View Profile" CTA
-
-**Newsletter CTA:**
-- Light beige background section
-- Heading: "Stay informed - get project cost guides"
-- Email + zip code inputs
-- "Sign me up" button (coral/red)
-
-**Footer:**
-- Links, social media, copyright
-
-#### **Companies Listing (`/companies`)**
-
-**Search/Filter Bar (sticky):**
-- Text search input
-- Specialization dropdown (multi-select)
-- Location input (zip code)
-- Rating filter (4+ stars, 3+ stars, etc.)
-- Sort: "Best Match", "Highest Rated", "Most Reviews"
-
-**Results Grid:**
-- Company cards (3 columns desktop, 1 mobile):
-  - Company image/logo
-  - Name, location
-  - Rating stars + count
-  - Specializations (pill badges)
-  - Price indicator: "from $XX/hr" or "$$" scale
-  - "View Profile" button
-
-**Pagination:**
-- Load more button or infinite scroll
-
-#### **Company Profile (`/companies/:id`)**
-
-**Header Section:**
-- Company hero image (full-width)
-- Company info overlay:
-  - Name, location, contact
-  - Rating (large stars + avg + total reviews)
-  - Specializations (pills)
-  - "Request Quote" button (coral/red, large)
-
-**Navigation Tabs:**
-- Overview, Projects, Reviews
-
-**Overview Tab:**
-- About section (description)
-- Service areas (zip codes)
-- Years in business, team size
-
-**Projects Tab:**
-- Masonry grid layout (Pinterest style)
-- Project cards with hover overlay (title)
-- Modal on click (full image + description)
-
-**Reviews Tab:**
-- Rating breakdown (bar chart: 5★ to 1★ distribution)
-- Review cards:
-  - Customer avatar, name, date
-  - Star rating
-  - Comment text
-  - Photos (if any)
-  - Helpful button (optional)
-
-### 2.4 Authentication Pages
-
-#### **Register (`/register`)**
-- Centered card layout
-- Step 1: "Join as..." with role selection:
-  - Customer card (icon: person)
-  - Company card (icon: toolbox)
-- Step 2: Form (email, password, confirm password)
-- "Create Account" button (coral/red)
-- "Already have an account? Log In" link
-
-#### **Login (`/login`)**
-- Centered card
-- Email, password inputs
-- "Log In" button (coral/red)
-- "Forgot password?" link
-- "New here? Sign Up" link
-
-### 2.5 Customer Dashboard
-
-#### **Dashboard (`/customer/dashboard`)**
-
-**Quick Stats Cards:**
-- Total job requests posted
-- Active offers received
-- Completed projects
-
-**My Job Requests:**
-- List/grid of job request cards:
-  - Title, location, date posted
-  - Status badge: "Open", "Received Offers (3)", "In Progress", "Completed"
-  - Offer count indicator
-  - "View Details" link
-
-**Quick Actions:**
-- Large "Post New Job Request" button (coral/red, prominent)
-
-#### **Create Job Request (`/customer/job-requests/new`)**
-
-**Multi-step form (Angi style):**
-- **Step 1:** "What do you need help with?"
-  - Category icon selection (click to select)
-- **Step 2:** "Tell us about your project"
-  - Title input
-  - Description textarea
-  - Location input (address + zip code autocomplete)
-  - Budget range slider or input
-- **Step 3:** "Add photos" (optional)
-  - Drag-drop file uploader
-  - Image preview thumbnails
-- **Progress indicator** (dots or steps)
-- "Back" and "Next"/"Submit" buttons
-
-#### **View Job Request & Offers (`/customer/job-requests/:id`)**
-
-**Job Request Summary Card:**
-- Title, description, location, budget
-- Edit/delete buttons (if status = open)
-
-**Offers Section:**
-- Heading: "You've received X offers"
-- Offer comparison cards (side-by-side):
-  - Company name, logo, rating
-  - Price, timeline
-  - Message from company
-  - "View Company Profile" link
-  - "Accept Offer" button (green)
-- Sort/filter offers (lowest price, highest rated)
-
-### 2.6 Company Dashboard
-
-#### **Dashboard (`/company/dashboard`)**
-
-**Quick Stats:**
-- Profile views this week
-- Active offers
-- Avg rating
-
-**Available Job Requests Feed:**
-- Section: "New opportunities matching your specializations"
-- Job request cards:
-  - Title, location, budget, date posted
-  - Distance from company location
-  - "View & Submit Offer" button
-
-**My Offers:**
-- List of submitted offers with status:
-  - Pending (yellow badge)
-  - Accepted (green badge)
-  - Declined (gray badge)
-- "View Details" link
-
-#### **Profile Management (`/company/profile`)**
-
-**Tabbed Layout:**
-- **Basic Info:** name, address, phone, description
-- **Specializations:** checkbox/pill selection
-- **Service Areas:** zip codes served
-- **Settings:** account settings
-
-**Live Preview:** Right sidebar showing public profile preview
-
-#### **Project Gallery (`/company/projects`)**
-
-**Upload Section:**
-- "Add New Project" button
-- Modal/form:
-  - Title input
-  - Description textarea
-  - Image upload (drag-drop, multi-file)
-  - "Save Project" button
-
-**Gallery Grid:**
-- Masonry layout
-- Project cards with image
-- Edit/delete icons on hover
-
-#### **Submit Offer (`/company/job-requests/:id/offer`)**
-
-**Job Request Details Card:**
-- Full job request info (read-only)
-
-**Offer Form:**
-- Price input
-- Timeline/duration input
-- Message textarea (pitch to customer)
-- "Submit Offer" button (teal/green)
-
-### 2.7 Reusable Components Library
-
-**Layout Components:**
-- `AppHeader.vue` - navigation with auth state
-- `AppFooter.vue` - footer links
-- `PageHero.vue` - hero section with background image
-
-**UI Components:**
-- `SearchBar.vue` - dual input (service + zip) with search button
-- `CategoryGrid.vue` - icon-based category navigation
-- `CompanyCard.vue` - company preview card
-- `ProjectCard.vue` - gallery item card
-- `ReviewCard.vue` - review display with rating
-- `RatingStars.vue` - star rating display (read-only or interactive)
-- `JobRequestCard.vue` - job request preview
-- `OfferCard.vue` - offer comparison card
-- `FileUpload.vue` - drag-drop uploader with preview
-- `PillBadge.vue` - rounded pill (specializations, status)
-- `StatusBadge.vue` - colored status indicator
-- `StatsCard.vue` - dashboard stat display
-- `Button.vue` - themed button component
-
-**Form Components:**
-- `InputField.vue` - text input with validation
-- `TextareaField.vue` - textarea with validation
-- `SelectField.vue` - dropdown with validation
-- `LocationInput.vue` - location autocomplete (optional: Google Places API)
-
-### 2.8 Routing & Navigation Guards
-
-**Route Structure:**
-```
-/ - Home
-/companies - Companies listing
-/companies/:id - Company profile
-/login - Login
-/register - Register
-
-/customer/dashboard - Customer dashboard
-/customer/job-requests/new - Create job request
-/customer/job-requests/:id - View job request + offers
-
-/company/dashboard - Company dashboard
-/company/profile - Edit profile
-/company/projects - Manage projects
-/company/job-requests - Browse job requests
-/company/job-requests/:id/offer - Submit offer
-/company/offers - My offers
-```
-
-**Guards:**
-- `authGuard` - redirect to login if not authenticated
-- `roleGuard(role)` - check user role matches
-- `guestGuard` - redirect authenticated users away from login/register
+8. **API & Integrations**
+   - Public API for third-party integrations
+   - Webhooks for events
+   - Zapier/Make.com integration
+   - Partner program
 
 ---
 
-## **Phase 3: Service Integration & Communication**
+## **MVP Definition & Scope**
 
-### 3.1 API Contract & Type Safety
-- Export Zod schemas from API as shared package
-- Frontend imports schemas for validation
-- TypeScript types derived from Zod schemas
-- Consistent error shape: `{ code, message, details }`
+### **What IS in MVP (Phase 1):**
+✅ User registration & authentication (email/password)
+✅ Role-based access (Customer, Company, Admin)
+✅ Company profiles with specializations (years of experience, service area)
+✅ Project gallery (portfolio)
+✅ Job request posting (customers)
+✅ Offer submission (companies)
+✅ Offer acceptance (customers)
+✅ Reviews and ratings system (sorting, rating statistics)
+✅ Basic admin panel (user management, statistics)
+✅ Saved/favorite companies
+📋 **Specializations seeding** (carpentry categories only)
+📋 **MVP Polish** (loading states, toasts, empty states, form validation)
+📋 **Docker deployment setup**
+📋 **Basic E2E testing**
 
-### 3.2 Authentication Flow
-- **Login:** API sets HTTP-only cookies (access + refresh)
-- **API calls:** Axios includes credentials
-- **401 handling:** Interceptor calls `/refresh`, retries original request
-- **Logout:** Clear cookies on API, clear local state
-
-### 3.3 File Upload Flow
-- **Frontend:** multipart/form-data with FormData API
-- **Progress tracking:** Axios upload progress
-- **API:** Stream to disk, return file URLs
-- **Frontend:** Display uploaded images (responsive srcset)
-
-### 3.4 Real-time Features (Optional Future)
-- WebSocket for live offer notifications
-- Push notifications for new job requests
-
----
-
-## **Phase 4: Infrastructure & DevOps**
-
-### 4.1 Docker Configuration
-
-**API Dockerfile (Multi-stage):**
-```dockerfile
-# Stage 1: Dependencies
-FROM node:22-alpine AS deps
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-
-# Stage 2: Build
-FROM node:22-alpine AS builder
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
-COPY . .
-RUN npm run build
-
-# Stage 3: Runtime
-FROM node:22-alpine AS runner
-WORKDIR /app
-ENV NODE_ENV=production
-COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/node_modules ./node_modules
-COPY package*.json ./
-EXPOSE 3000
-CMD ["node", "dist/index.js"]
-```
-
-**Web Dockerfile (Multi-stage):**
-```dockerfile
-# Stage 1: Dependencies
-FROM node:22-alpine AS deps
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-
-# Stage 2: Build
-FROM node:22-alpine AS builder
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
-COPY . .
-ARG VITE_API_BASE_URL
-ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
-RUN npm run build
-
-# Stage 3: Nginx
-FROM nginx:alpine
-COPY --from=builder /app/dist /usr/share/nginx/html
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
-```
-
-### 4.2 Docker Compose (Local Development)
-
-```yaml
-version: '3.8'
-services:
-  postgres:
-    image: postgres:16-alpine
-    environment:
-      POSTGRES_DB: carpenters_ranking
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-
-  api:
-    build:
-      context: ./apps/api
-      target: deps
-    command: npm run dev
-    volumes:
-      - ./apps/api:/app
-      - /app/node_modules
-    ports:
-      - "3000:3000"
-    env_file:
-      - ./apps/api/.env
-    depends_on:
-      - postgres
-
-  web:
-    build:
-      context: ./apps/web
-    command: npm run dev
-    volumes:
-      - ./apps/web:/app
-      - /app/node_modules
-    ports:
-      - "5173:5173"
-    environment:
-      - VITE_API_BASE_URL=http://localhost:3000
-    depends_on:
-      - api
-
-volumes:
-  postgres_data:
-```
-
-### 4.3 Environment Configuration
-
-**API `.env`:**
-```
-DATABASE_URL=postgresql://postgres:postgres@postgres:5432/carpenters_ranking
-JWT_ACCESS_SECRET=your-secret
-JWT_REFRESH_SECRET=your-refresh-secret
-UPLOAD_DIR=./uploads
-NODE_ENV=development
-```
-
-**Web `.env`:**
-```
-VITE_API_BASE_URL=http://localhost:3000
-```
+### **What is NOT in MVP (Post-MVP):**
+❌ Messaging system (Phase 2)
+❌ OAuth (Google/Facebook) (Phase 2)
+❌ Map integration (Phase 2)
+❌ Push notifications (Phase 2)
+❌ PWA capabilities (Phase 2)
+❌ Profile verification/background checks (Phase 3)
+❌ Professional badges (Top Rated, Quick Responder, etc.) (Phase 3)
+❌ Premium subscriptions (Phase 3)
+❌ Analytics dashboard for companies (Phase 3)
+❌ Availability calendar (Phase 3)
+❌ Service guarantee program (Phase 3)
+❌ Payment processing (Phase 4)
+❌ AI matching (Phase 4)
+❌ Mobile apps (Phase 4)
+❌ Business hours display (Phase 2)
+❌ Payment methods display (Phase 2)
+❌ Response rate/time statistics (Phase 3)
+❌ Review search/filtering (Phase 2)
+❌ Review tags (Phase 2)
+❌ Helpful voting on reviews (Phase 2)
 
 ---
 
-## **Phase 5: Testing & Quality Assurance**
+## **Success Metrics**
 
-### 5.1 Backend Testing
-- **Unit tests** (Vitest): auth service, validation schemas
-- **Integration tests**: API routes with test database
-- **E2E tests** (Playwright): auth flow, job request creation
+### **Phase 1 (MVP) Metrics:**
+- **User Growth:** 50+ registered companies, 100+ customers (first 3 months)
+- **Engagement:** 80% of job requests receive at least 1 offer
+- **Conversion:** 30% of received offers are accepted
+- **Quality:** Average company rating ≥ 4.0 stars
+- **Technical:** <2s page load time, 99.5% uptime
 
-### 5.2 Frontend Testing
-- **Unit tests** (Vitest): Pinia stores, composables
-- **Component tests**: key components (SearchBar, CompanyCard)
-- **E2E tests** (Playwright): user journeys (register, post job, submit offer)
+### **Phase 2 Metrics:**
+- **Communication:** 70% of accepted offers use messaging
+- **Trust:** 40% of companies verified
+- **Discovery:** 50% of searches use map view
+- **Retention:** 60% monthly active user rate
 
-### 5.3 Code Quality
-- ESLint + Prettier (both apps)
-- TypeScript strict mode
-- Husky pre-commit hooks (optional)
+### **Phase 3+ Metrics:**
+- **Revenue:** 20% premium subscription conversion
+- **Efficiency:** Avg. 24h response time to job requests
+- **Platform Growth:** 500+ active companies, 2000+ customers
 
 ---
 
-## **Implementation Order (Recommended)**
+## **Current Sprint Progress**
 
-### Week 1-2: Backend Foundation
-1. Complete database schema ✓
-2. Auth system (register, login, JWT)
-3. User management routes
-4. Shared Zod schemas
+### **✅ Completed (100% Core Features)**
+- [x] Complete backend API with all CRUD operations
+- [x] Authentication system (JWT, RBAC, guards)
+- [x] Company management (profile with experience/service area, specializations, projects)
+- [x] Job request system (create, browse, filter)
+- [x] Offer system (submit, manage, accept)
+- [x] Review system (create, display, sort, statistics)
+- [x] Saved/Favorite companies (save, view, unsave)
+- [x] Admin panel (user management, platform statistics)
+- [x] Frontend infrastructure (Vue, Router, Pinia, Axios)
+- [x] Reusable UI components (10+ components)
+- [x] All user dashboards (customer, company, admin)
+- [x] Development scripts and tooling
 
-### Week 3-4: Backend Features
-5. Company routes + search
-6. Project gallery + file uploads
-7. Job requests CRUD
-8. Offers system
-9. Reviews & ratings
+### **📋 Next Up (Pre-Launch Polish)**
+- [ ] **Specializations seeding** (carpentry categories)
+  - Create seed script for specializations table
+  - Add common carpentry categories (furniture, kitchens, stairs, decks, etc.)
+- [ ] **MVP Polish**
+  - Add loading states (skeletons, spinners)
+  - Implement toast notifications (vue-toastification)
+  - Create empty states for all lists
+  - Improve form validation messages
+  - Add image lightbox for galleries
+- [ ] **Infrastructure & Deployment**
+  - Docker multi-stage builds
+  - Docker Compose configuration
+  - Nginx config for SPA
+  - Environment variables documentation
+  - Production build scripts
+- [ ] **Testing Foundation**
+  - Vitest setup for unit tests
+  - Playwright setup for E2E tests
+  - Critical user flow tests (signup, post job, accept offer)
+  - Component tests for key components
+- [ ] **Code Quality**
+  - ESLint configuration
+  - Prettier configuration
+  - Pre-commit hooks (optional)
 
-### Week 5-6: Frontend Foundation
-10. Design system + component library
-11. Auth pages + flow
-12. Home page (hero, categories, popular projects)
-13. Companies listing + search
+---
 
-### Week 7-8: Frontend Features
-14. Company profile page
-15. Customer dashboard + job request creation
-16. Company dashboard + offer submission
-17. Reviews display
+## **Implementation Timeline**
 
-### Week 9: Integration & Polish
-18. End-to-end testing
-19. Docker setup
-20. UI refinements, accessibility
-21. Performance optimization
+### **✅ Weeks 1-3: MVP Core Development (COMPLETED)**
+- ✅ All backend APIs and services
+- ✅ All frontend pages and features
+- ✅ Customer review system with sorting & statistics
+- ✅ Company profile enhancements (years of experience, service area)
+- ✅ Basic admin panel (user management, statistics)
+- ✅ Saved/favorite companies feature
+
+### **Week 4: Pre-Launch Polish (CURRENT)**
+- Create specializations seed script
+- Add loading states and toast notifications
+- Implement empty states
+- Improve form validation
+- Add image lightbox
+
+### **Week 5: Infrastructure & Testing**
+- Docker configuration
+- Docker Compose setup
+- Basic E2E test suite
+- Code quality tools (ESLint, Prettier)
+
+### **Week 6: MVP Launch Preparation**
+- Production environment setup
+- Performance optimization
+- Security audit
+- Documentation finalization
+- User acceptance testing
+
+### **Week 7+: Phase 2 Planning & Development**
+- Phase 2 detailed technical design
+- Messaging system architecture
+- OAuth integration planning
+- Begin Phase 2 implementation
+
+---
+
+## **Technical Debt & Known Issues**
+
+### **Current Known Issues:**
+- [ ] Password reset functionality not implemented
+- [ ] File upload size limits not enforced on frontend
+- [ ] No rate limiting on file uploads
+- [ ] Company search doesn't support fuzzy matching
+- [ ] No pagination on reviews list
+- [ ] Missing accessibility attributes (ARIA labels)
+
+### **Technical Debt:**
+- [ ] No automated testing coverage
+- [ ] Error messages not i18n ready
+- [ ] No logging/monitoring setup
+- [ ] Database indexes need optimization review
+- [ ] API responses not cached
+- [ ] No CDN for static assets
+
+### **Security Considerations:**
+- [ ] Add CSRF protection
+- [ ] Implement rate limiting on all endpoints
+- [ ] Add request size limits
+- [ ] File upload security hardening (virus scanning)
+- [ ] SQL injection prevention review
+- [ ] XSS prevention review
+
+---
+
+## **Resource Links**
+
+- **Project Documentation:** `/claude/` directory
+- **PRD:** `claude/PRD.md`
+- **Architecture:** `claude/architecture.md`
+- **Collaboration Rules:** `claude/rules.md`
+- **API Documentation:** (To be generated from Zod schemas)
+- **Deployment Guide:** (To be created)
+
+---
+
+**Last Updated:** 2025-10-07
+**Current Phase:** MVP (Phase 1) - 100% Core Features Complete
+**Next Milestone:** Pre-Launch Polish + Infrastructure + Testing
+**Target MVP Launch:** 3-4 weeks from now
+
+---
+
+## **New Features Added (Thumbtack Analysis - 2025-10-06)**
+
+Based on Thumbtack company details page reference screenshot, the following **essential** features were identified:
+
+### **Added to MVP (Phase 1) - Minimal Essential Only:**
+1. **Company Profile Basics:**
+   - Years of experience field
+   - Service area (city/region text field)
+
+2. **Review System Essentials:**
+   - Review sorting (most recent, highest/lowest rating)
+   - Rating statistics with star breakdown chart
+
+### **Moved to Phase 2 (Not Essential for MVP):**
+- Business hours display
+- Payment methods accepted
+- Review search functionality
+- Review filtering
+- Service tags on reviews
+- "Helpful" voting on reviews
+
+### **Moved to Phase 3 (Premium Features):**
+- Response rate & response time statistics
+- Background check/verification badges
+- Professional status badges (Top Rated, Quick Responder, etc.)
+- Service guarantee program
+- Related services & cross-selling recommendations

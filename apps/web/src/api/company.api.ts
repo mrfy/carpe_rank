@@ -1,65 +1,29 @@
+import type {
+  CompanyResponse,
+  CompanySearchInput,
+  CompanyStats,
+  SpecializationResponse,
+  UpdateCompanyProfile,
+} from '@carpenters-ranking/shared';
 import { apiClient } from './client';
 
-export interface Company {
-  id: string;
-  userId: string;
-  name: string;
-  description: string | null;
-  address: string | null;
-  city: string | null;
-  zipCode: string | null;
-  phone: string | null;
-  avgRating: number;
-  totalReviews: number;
+// Extended types for frontend display (with serialized dates)
+export interface Company extends Omit<CompanyResponse, 'createdAt' | 'updatedAt'> {
   createdAt: string;
   updatedAt: string;
 }
 
 export interface CompanyWithSpecializations extends Company {
-  specializations: Array<{ id: string; name: string }>;
+  specializations: Array<{ id: string; name: string; slug: string }>;
 }
 
-export interface CompanySearchParams {
-  search?: string;
-  specialization?: string;
-  location?: string;
-  zipCode?: string;
-  rating?: number;
-  page?: number;
-  limit?: number;
-}
+export interface Specialization extends SpecializationResponse {}
 
-export interface CompanyStats {
-  avgRating: number;
-  totalReviews: number;
-  totalProjects: number;
-  ratingDistribution: {
-    5: number;
-    4: number;
-    3: number;
-    2: number;
-    1: number;
-  };
-}
-
-export interface Specialization {
-  id: string;
-  name: string;
-  description: string | null;
-}
-
-export interface UpdateCompanyProfileData {
-  name?: string;
-  description?: string;
-  address?: string;
-  city?: string;
-  zipCode?: string;
-  phone?: string;
-}
+export type UpdateCompanyProfileData = UpdateCompanyProfile;
 
 export const companyApi = {
   // Search companies
-  search(params: CompanySearchParams) {
+  search(params: CompanySearchInput) {
     return apiClient.get<{
       data: CompanyWithSpecializations[];
       pagination: { page: number; limit: number; total: number; totalPages: number };
@@ -77,7 +41,7 @@ export const companyApi = {
   },
 
   // Update company profile (authenticated)
-  updateProfile(data: UpdateCompanyProfileData) {
+  updateProfile(data: UpdateCompanyProfile) {
     return apiClient.put<{ data: Company }>('/companies/me/profile', data);
   },
 

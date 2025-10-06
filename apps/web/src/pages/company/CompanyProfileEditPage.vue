@@ -46,7 +46,10 @@ const loadCompanyProfile = async () => {
       phone: company.phone || '',
       address: company.address || '',
       city: company.city || '',
+      state: company.state || '',
       zipCode: company.zipCode || '',
+      yearsOfExperience: company.yearsOfExperience || undefined,
+      serviceArea: company.serviceArea || '',
     };
 
     allSpecializations.value = specializationsResponse.data.specializations;
@@ -203,18 +206,62 @@ onMounted(() => {
                   />
                 </div>
 
-                <!-- City -->
-                <div class="form-control w-full">
-                  <label class="label">
-                    <span class="label-text font-semibold text-base">City <span class="text-error">*</span></span>
-                  </label>
-                  <input
-                    v-model="formData.city"
-                    type="text"
-                    placeholder="San Francisco"
-                    class="input input-bordered w-full focus:input-primary"
-                    required
-                  />
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <!-- City -->
+                  <div class="form-control w-full">
+                    <label class="label">
+                      <span class="label-text font-semibold text-base">City <span class="text-error">*</span></span>
+                    </label>
+                    <input
+                      v-model="formData.city"
+                      type="text"
+                      placeholder="San Francisco"
+                      class="input input-bordered w-full focus:input-primary"
+                      required
+                    />
+                  </div>
+
+                  <!-- State -->
+                  <div class="form-control w-full">
+                    <label class="label">
+                      <span class="label-text font-semibold text-base">State</span>
+                    </label>
+                    <input
+                      v-model="formData.state"
+                      type="text"
+                      placeholder="CA"
+                      class="input input-bordered w-full focus:input-primary"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <!-- Years of Experience -->
+                  <div class="form-control w-full">
+                    <label class="label">
+                      <span class="label-text font-semibold text-base">Years of Experience</span>
+                    </label>
+                    <input
+                      v-model.number="formData.yearsOfExperience"
+                      type="number"
+                      placeholder="10"
+                      min="0"
+                      class="input input-bordered w-full focus:input-primary"
+                    />
+                  </div>
+
+                  <!-- Service Area -->
+                  <div class="form-control w-full">
+                    <label class="label">
+                      <span class="label-text font-semibold text-base">Service Area</span>
+                    </label>
+                    <input
+                      v-model="formData.serviceArea"
+                      type="text"
+                      placeholder="San Francisco Bay Area"
+                      class="input input-bordered w-full focus:input-primary"
+                    />
+                  </div>
                 </div>
 
                 <div class="divider my-2"></div>

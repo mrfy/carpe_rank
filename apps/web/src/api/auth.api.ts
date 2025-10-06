@@ -1,28 +1,11 @@
-import { apiClient } from './client';
+import type { RegisterInput, LoginInput } from "@carpenters-ranking/shared";
+import { apiClient } from "./client";
 
-export interface RegisterData {
-  email: string;
-  password: string;
-  role: 'customer' | 'company';
-  firstName?: string;
-  lastName?: string;
-  companyName?: string;
-  address?: string;
-  city?: string;
-  zipCode?: string;
-  phone?: string;
-  description?: string;
-}
-
-export interface LoginData {
-  email: string;
-  password: string;
-}
-
+// Extended user type for frontend (includes customer/company details)
 export interface User {
   id: string;
   email: string;
-  role: 'customer' | 'company' | 'admin';
+  role: "customer" | "company" | "admin";
   customer?: {
     id: string;
     firstName: string | null;
@@ -36,18 +19,14 @@ export interface User {
 }
 
 export const authApi = {
-  register: (data: RegisterData) =>
-    apiClient.post('/auth/register', data),
+  register: (data: RegisterInput) => apiClient.post("/auth/register", data),
 
-  login: (data: LoginData) =>
-    apiClient.post<{ user: User }>('/auth/login', data),
+  login: (data: LoginInput) =>
+    apiClient.post<{ user: User }>("/auth/login", data),
 
-  logout: () =>
-    apiClient.post('/auth/logout'),
+  logout: () => apiClient.post("/auth/logout"),
 
-  refresh: () =>
-    apiClient.post('/auth/refresh'),
+  refresh: () => apiClient.post("/auth/refresh"),
 
-  getMe: () =>
-    apiClient.get<{ user: User }>('/auth/me'),
+  getMe: () => apiClient.get<{ user: User }>("/auth/me"),
 };

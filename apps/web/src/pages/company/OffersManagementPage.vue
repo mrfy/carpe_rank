@@ -26,11 +26,11 @@ const loadOffers = async () => {
   loading.value = true;
   error.value = null;
   try {
-    if (!authStore.user?.companyId) {
+    if (!authStore.user?.company?.id) {
       throw new Error('Company not found');
     }
 
-    const response = await offerApi.getAll({ companyId: authStore.user.companyId });
+    const response = await offerApi.getAll({ companyId: authStore.user.company.id });
     offers.value = response.data.data;
   } catch (err: any) {
     error.value = err.response?.data?.message || 'Failed to load offers';
@@ -188,60 +188,76 @@ onMounted(() => {
       </div>
 
       <!-- Offers List -->
-      <div v-else class="space-y-4">
+      <div v-else class="space-y-6">
         <div
           v-for="offer in displayedOffers"
           :key="offer.id"
-          class="card bg-base-100 shadow hover:shadow-lg transition-shadow"
+          class="card bg-base-100 shadow-xl hover:shadow-2xl transition-all duration-200 border border-base-200"
         >
-          <div class="card-body">
-            <div class="flex items-start justify-between mb-4">
+          <div class="card-body p-6">
+            <!-- Header -->
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6 pb-6 border-b border-base-200">
               <div class="flex-1">
-                <h3 class="text-xl font-bold mb-2">{{ offer.jobRequest?.title || 'Job Request' }}</h3>
-                <div class="flex items-center gap-4 text-sm text-base-content/70">
-                  <div class="flex items-center gap-1">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                <h3 class="text-2xl font-bold mb-3 text-base-content">{{ offer.jobRequest?.title || 'Job Request' }}</h3>
+                <div class="flex flex-wrap items-center gap-4 text-sm">
+                  <div class="flex items-center gap-2 text-base-content/60">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                       <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
                     </svg>
-                    <span>{{ offer.jobRequest?.location }}</span>
+                    <span class="font-medium">{{ offer.jobRequest?.location }}</span>
                   </div>
-                  <div class="flex items-center gap-1">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                  <div class="flex items-center gap-2 text-base-content/60">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                       <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
                     </svg>
-                    <span>Submitted {{ formatDate(offer.createdAt) }}</span>
+                    <span class="font-medium">Submitted {{ formatDate(offer.createdAt) }}</span>
                   </div>
                 </div>
               </div>
-              <StatusBadge :status="offer.status" />
+              <div class="flex-shrink-0">
+                <StatusBadge :status="offer.status" />
+              </div>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-6 mb-4">
-              <!-- Offer Details -->
-              <div>
-                <h4 class="font-semibold mb-2">Your Offer</h4>
-                <div class="space-y-2">
-                  <div class="flex items-center justify-between">
-                    <span class="text-base-content/70">Price:</span>
-                    <span class="text-xl font-bold text-primary">${{ offer.price?.toLocaleString() }}</span>
+            <!-- Offer Comparison -->
+            <div class="grid md:grid-cols-2 gap-8 mb-6">
+              <!-- Your Offer -->
+              <div class="bg-primary/5 rounded-lg p-5 border-2 border-primary/20">
+                <div class="flex items-center gap-2 mb-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                  </svg>
+                  <h4 class="font-bold text-lg text-primary">Your Offer</h4>
+                </div>
+                <div class="space-y-4">
+                  <div>
+                    <p class="text-xs uppercase tracking-wider text-base-content/60 mb-1">Price</p>
+                    <p class="text-3xl font-bold text-primary">${{ offer.price?.toLocaleString() }}</p>
                   </div>
-                  <div class="flex items-center justify-between">
-                    <span class="text-base-content/70">Timeline:</span>
-                    <span class="font-medium">{{ offer.timeline }}</span>
+                  <div class="divider my-2"></div>
+                  <div>
+                    <p class="text-xs uppercase tracking-wider text-base-content/60 mb-1">Timeline</p>
+                    <p class="text-xl font-semibold">{{ offer.timeline }} days</p>
                   </div>
                 </div>
               </div>
 
-              <!-- Job Request Budget -->
-              <div>
-                <h4 class="font-semibold mb-2">Customer Budget</h4>
-                <div class="space-y-2">
-                  <div class="flex items-center justify-between">
-                    <span class="text-base-content/70">Budget:</span>
-                    <span class="text-xl font-bold">${{ offer.jobRequest?.budget?.toLocaleString() || 'N/A' }}</span>
+              <!-- Customer Budget -->
+              <div class="bg-base-200/50 rounded-lg p-5 border-2 border-base-300">
+                <div class="flex items-center gap-2 mb-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-base-content/70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                  <h4 class="font-bold text-lg">Customer Budget</h4>
+                </div>
+                <div class="space-y-4">
+                  <div>
+                    <p class="text-xs uppercase tracking-wider text-base-content/60 mb-1">Budget</p>
+                    <p class="text-3xl font-bold">${{ offer.jobRequest?.budget?.toLocaleString() || 'N/A' }}</p>
                   </div>
-                  <div class="flex items-center justify-between">
-                    <span class="text-base-content/70">Status:</span>
+                  <div class="divider my-2"></div>
+                  <div>
+                    <p class="text-xs uppercase tracking-wider text-base-content/60 mb-1">Job Status</p>
                     <StatusBadge :status="offer.jobRequest?.status || 'unknown'" />
                   </div>
                 </div>
@@ -249,18 +265,25 @@ onMounted(() => {
             </div>
 
             <!-- Message -->
-            <div class="mb-4">
-              <h4 class="font-semibold mb-1">Your Message:</h4>
-              <p class="text-base-content/80 bg-base-200 p-3 rounded">{{ offer.message }}</p>
+            <div class="mb-6">
+              <div class="flex items-center gap-2 mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-base-content/70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                </svg>
+                <h4 class="font-semibold text-base">Your Message</h4>
+              </div>
+              <div class="bg-base-200 p-4 rounded-lg">
+                <p class="text-base-content leading-relaxed whitespace-pre-wrap">{{ offer.message }}</p>
+              </div>
             </div>
 
             <!-- Actions -->
-            <div class="card-actions justify-end">
+            <div class="flex flex-wrap gap-3 pt-4 border-t border-base-200">
               <button
                 @click="viewJobRequest(offer.jobRequest?.id || '')"
-                class="btn btn-outline btn-sm"
+                class="btn btn-primary btn-md flex-1 sm:flex-none"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                 </svg>
@@ -269,9 +292,9 @@ onMounted(() => {
               <button
                 v-if="offer.status === 'pending'"
                 @click="handleWithdraw(offer.id)"
-                class="btn btn-error btn-sm"
+                class="btn btn-error btn-outline btn-md flex-1 sm:flex-none"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                 </svg>
                 Withdraw Offer

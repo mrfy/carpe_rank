@@ -36,10 +36,14 @@ export class CompanyService {
     // Calculate stats
     const stats = await this.getCompanyStats(companyId);
 
+    // Transform specializations to match schema
+    const transformedSpecializations = company.specializations?.map(cs => cs.specialization) || [];
+
     return {
       ...company,
       avgRating: stats.avgRating,
       totalReviews: stats.totalReviews,
+      specializations: transformedSpecializations,
     };
   }
 
