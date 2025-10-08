@@ -11,9 +11,10 @@ import {
   index,
 } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
+import { Role } from '@carpenters-ranking/shared';
 
 // Enums
-export const userRoleEnum = pgEnum('user_role', ['customer', 'company', 'admin']);
+export const userRoleEnum = pgEnum('user_role', [Role.CUSTOMER, Role.COMPANY, Role.ADMIN]);
 export const jobRequestStatusEnum = pgEnum('job_request_status', [
   'open',
   'in_progress',
@@ -34,7 +35,7 @@ export const users = pgTable(
     id: uuid('id').primaryKey().defaultRandom(),
     email: varchar('email', { length: 255 }).notNull().unique(),
     passwordHash: text('password_hash').notNull(),
-    role: userRoleEnum('role').notNull().default('customer'),
+    role: userRoleEnum('role').notNull().default(Role.CUSTOMER),
     createdAt: timestamp('created_at').defaultNow().notNull(),
     updatedAt: timestamp('updated_at').defaultNow().notNull(),
   },

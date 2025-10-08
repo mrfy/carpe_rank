@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { paginationSchema } from './common.schema.js';
+import { z } from "zod";
+import { paginationSchema } from "./common.schema.js";
 
 // Company profile update
 export const updateCompanyProfileSchema = z.object({
@@ -10,7 +10,7 @@ export const updateCompanyProfileSchema = z.object({
   zipCode: z.string().max(20).optional(),
   phone: z.string().max(50).optional(),
   description: z.string().optional(),
-  websiteUrl: z.string().url().optional().or(z.literal('')),
+  websiteUrl: z.string().url().optional().or(z.literal("")),
   yearsInBusiness: z.number().int().positive().optional(),
   yearsOfExperience: z.number().int().positive().optional(),
   serviceArea: z.string().optional(),
@@ -25,7 +25,9 @@ export const companySearchSchema = paginationSchema.extend({
   specialization: z.string().optional(),
   zipCode: z.string().optional(),
   rating: z.coerce.number().min(1).max(5).optional(),
-  sort: z.enum(['best_match', 'highest_rated', 'most_reviews']).default('best_match'),
+  sort: z
+    .enum(["best_match", "highest_rated", "most_reviews"])
+    .default("best_match"),
 });
 
 export type CompanySearchInput = z.infer<typeof companySearchSchema>;
@@ -47,16 +49,20 @@ export const companyResponseSchema = z.object({
   yearsOfExperience: z.number().nullable(),
   serviceArea: z.string().nullable(),
   teamSize: z.number().nullable(),
-  avgRating: z.string().nullable(),
+  avgRating: z.number().nullable(),
   totalReviews: z.number().nullable(),
   createdAt: z.date(),
   updatedAt: z.date(),
   // Aggregated fields (from joins)
-  specializations: z.array(z.object({
-    id: z.string().uuid(),
-    name: z.string(),
-    slug: z.string(),
-  })).optional(),
+  specializations: z
+    .array(
+      z.object({
+        id: z.string().uuid(),
+        name: z.string(),
+        slug: z.string(),
+      })
+    )
+    .optional(),
 });
 
 export type CompanyResponse = z.infer<typeof companyResponseSchema>;
@@ -93,4 +99,6 @@ export const specializationResponseSchema = z.object({
   iconName: z.string().nullable(),
 });
 
-export type SpecializationResponse = z.infer<typeof specializationResponseSchema>;
+export type SpecializationResponse = z.infer<
+  typeof specializationResponseSchema
+>;

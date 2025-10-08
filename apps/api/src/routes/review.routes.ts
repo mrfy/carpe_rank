@@ -15,7 +15,7 @@ export async function reviewRoutes(fastify: FastifyInstance) {
    * GET /api/reviews
    * List reviews with filters
    */
-  fastify.get('/', async (request, reply) => {
+  fastify.get('/', async (request, _reply) => {
     const query = listReviewsSchema.parse(request.query);
 
     const result = await reviewService.listReviews(query);
@@ -27,7 +27,7 @@ export async function reviewRoutes(fastify: FastifyInstance) {
    * GET /api/reviews/:id
    * Get review by ID
    */
-  fastify.get('/:id', async (request, reply) => {
+  fastify.get('/:id', async (request, _reply) => {
     const { id } = request.params as { id: string };
 
     const review = await reviewService.getReviewById(id);
@@ -39,9 +39,9 @@ export async function reviewRoutes(fastify: FastifyInstance) {
    * GET /api/companies/:companyId/reviews
    * Get reviews for a company
    */
-  fastify.get('/companies/:companyId', async (request, reply) => {
+  fastify.get('/companies/:companyId', async (request, _reply) => {
     const { companyId } = request.params as { companyId: string };
-    const query = listReviewsSchema.parse({ ...request.query, companyId });
+    const query = listReviewsSchema.parse({ ...(request.query ?? {}), companyId });
 
     const result = await reviewService.listReviews(query);
 
@@ -52,7 +52,7 @@ export async function reviewRoutes(fastify: FastifyInstance) {
    * GET /api/companies/:companyId/reviews/stats
    * Get review stats for a company
    */
-  fastify.get('/companies/:companyId/stats', async (request, reply) => {
+  fastify.get('/companies/:companyId/stats', async (request, _reply) => {
     const { companyId } = request.params as { companyId: string };
 
     const stats = await reviewService.getCompanyReviewStats(companyId);

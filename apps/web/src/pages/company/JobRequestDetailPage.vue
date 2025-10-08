@@ -105,6 +105,27 @@ const handleSubmitOffer = async () => {
   }
 };
 
+const withdrawing = ref(false);
+
+const handleWithdrawOffer = async (offerId: string) => {
+  if (!confirm('Are you sure you want to withdraw this offer? This action cannot be undone.')) {
+    return;
+  }
+
+  withdrawing.value = true;
+  error.value = null;
+
+  try {
+    await offerApi.delete(offerId);
+    // Reload to update the view
+    await loadJobRequest();
+  } catch (err: any) {
+    error.value = err.response?.data?.message || 'Failed to withdraw offer';
+  } finally {
+    withdrawing.value = false;
+  }
+};
+
 const formatDate = (dateString: string) => {
   return new Date(dateString).toLocaleDateString('en-US', {
     year: 'numeric',
@@ -249,24 +270,106 @@ onMounted(() => {
               <div
                 v-for="offer in myOffers"
                 :key="offer.id"
-                class="border border-base-300 rounded-lg p-4"
+                class="border-2 rounded-lg p-6"
+                :class="
+                  offer.status === 'pending'
+                    ? 'border-primary bg-primary/5'
+                    : offer.status === 'accepted'
+                      ? 'border-success bg-success/5'
+                      : 'border-base-300'
+                "
               >
-                <div class="flex items-start justify-between mb-3">
+                <div class="flex items-start justify-between mb-4">
                   <div>
-                    <p class="text-2xl font-bold text-primary">
+                    <p class="text-3xl font-bold text-primary mb-1">
                       ${{ offer.price?.toLocaleString() }}
                     </p>
                     <p class="text-sm text-base-content/70">Timeline: {{ offer.timeline }}</p>
                   </div>
                   <StatusBadge :status="offer.status" />
                 </div>
-                <div class="mb-2">
-                  <h4 class="font-semibold mb-1">Your Message:</h4>
-                  <p class="text-base-content/80">{{ offer.message }}</p>
+                <div class="mb-4">
+                  <h4 class="font-semibold mb-2">Your Message:</h4>
+                  <p class="text-base-content/80 bg-base-200 p-3 rounded">{{ offer.message }}</p>
                 </div>
-                <p class="text-xs text-base-content/60">
-                  Submitted on {{ formatDate(offer.createdAt) }}
-                </p>
+                <div class="flex items-center justify-between">
+                  <p class="text-xs text-base-content/60">
+                    Submitted on {{ formatDate(offer.createdAt) }}
+                  </p>
+                  <button
+                    v-if="offer.status === 'pending'"
+                    @click="handleWithdrawOffer(offer.id)"
+                    class="btn btn-outline btn-error btn-sm"
+                    :disabled="withdrawing"
+                  >
+                    <span v-if="withdrawing" class="loading loading-spinner loading-xs"></span>
+                    <span v-else>Withdraw Offer</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Info Message -->
+              <div
+                v-if="myOffers[0]?.status === 'pending'"
+                class="alert alert-info mt-4"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6 shrink-0 stroke-current"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+                <span
+                  >Your offer is pending review by the customer. You can withdraw it if needed.</span
+                >
+              </div>
+              <div
+                v-else-if="myOffers[0]?.status === 'accepted'"
+                class="alert alert-success mt-4"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6 shrink-0 stroke-current"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+                <span
+                  >Congratulations! Your offer has been accepted. The customer may contact you
+                  soon.</span
+                >
+              </div>
+              <div
+                v-else-if="myOffers[0]?.status === 'declined'"
+                class="alert alert-warning mt-4"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6 shrink-0 stroke-current"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                  />
+                </svg>
+                <span>Your offer was declined by the customer.</span>
               </div>
             </div>
           </div>
@@ -311,7 +414,8 @@ onMounted(() => {
                       class="input input-bordered join-item flex-1"
                       :class="{ 'input-error': formErrors.price }"
                       min="0"
-                      step="100"
+                      max="10000000"
+                      step="1"
                     />
                   </div>
                   <label v-if="formErrors.price" class="label">
@@ -376,25 +480,8 @@ onMounted(() => {
             </div>
           </div>
 
-          <!-- Cannot Submit Notice -->
-          <div v-else-if="!canSubmitOffer && jobRequest.status === 'open'" class="alert alert-info">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="h-6 w-6 shrink-0 stroke-current"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-            <span>You have already submitted an offer for this job request.</span>
-          </div>
-
-          <div v-else-if="jobRequest.status !== 'open'" class="alert alert-warning">
+          <!-- Job Not Open Notice -->
+          <div v-if="!hasExistingOffer && jobRequest.status !== 'open'" class="alert alert-warning">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               class="h-6 w-6 shrink-0 stroke-current"

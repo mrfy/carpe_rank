@@ -4,8 +4,9 @@ import { useRouter } from 'vue-router';
 import DefaultLayout from '../../layouts/DefaultLayout.vue';
 import StatsCard from '../../components/StatsCard.vue';
 import JobRequestCard from '../../components/JobRequestCard.vue';
-import { jobRequestApi, type JobRequest } from '../../api/jobRequest.api';
+import { jobRequestApi } from '../../api/jobRequest.api';
 import { useAuthStore } from '../../stores/auth.store';
+import type { JobRequest } from '@carpenters-ranking/shared';
 
 const router = useRouter();
 const authStore = useAuthStore();
@@ -34,7 +35,7 @@ const loadJobRequests = async () => {
       console.error('Customer ID not found');
       return;
     }
-    const response = await jobRequestApi.getAll({ customerId });
+    const response = await jobRequestApi.getAll({ customerId, sort: 'recent', page: 1, limit: 10 });
     jobRequests.value = response.data.data;
   } catch (err: any) {
     console.error('Failed to load job requests:', err);

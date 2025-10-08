@@ -1,18 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import StatusBadge from './StatusBadge.vue';
-
-interface JobRequest {
-  id: string;
-  title: string;
-  description: string | null;
-  location: string | null;
-  zipCode: string | null;
-  budget: number | null;
-  status: 'open' | 'in_progress' | 'completed' | 'cancelled';
-  createdAt: string;
-  offerCount?: number;
-}
+import type { JobRequest } from '@carpenters-ranking/shared';
 
 interface Props {
   jobRequest: JobRequest;
@@ -24,19 +13,19 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const displayLocation = computed(() => {
-  if (props.jobRequest.location && props.jobRequest.zipCode) {
-    return `${props.jobRequest.location}, ${props.jobRequest.zipCode}`;
+  if (props.jobRequest.city && props.jobRequest.zipCode) {
+    return `${props.jobRequest.city}, ${props.jobRequest.zipCode}`;
   }
-  return props.jobRequest.location || props.jobRequest.zipCode || 'Location not specified';
+  return props.jobRequest.city || props.jobRequest.zipCode || 'Location not specified';
 });
 
 const displayBudget = computed(() => {
-  if (props.jobRequest.budget) {
+  if (props.jobRequest.budgetMin && props.jobRequest.budgetMax) {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',
       maximumFractionDigits: 0,
-    }).format(props.jobRequest.budget);
+    }).format(Number(props.jobRequest.budgetMin) || Number(props.jobRequest.budgetMax));
   }
   return 'Budget not specified';
 });

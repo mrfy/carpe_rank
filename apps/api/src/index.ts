@@ -69,11 +69,11 @@ await fastify.register(multipart, {
 });
 
 // Health check endpoints
-fastify.get('/healthz', async (request, reply) => {
+fastify.get('/healthz', async (_request, _reply) => {
   return { status: 'ok', timestamp: new Date().toISOString() };
 });
 
-fastify.get('/readyz', async (request, reply) => {
+fastify.get('/readyz', async (_request, reply) => {
   const dbConnected = await checkDatabaseConnection();
 
   if (!dbConnected) {
@@ -90,7 +90,7 @@ fastify.get('/readyz', async (request, reply) => {
 });
 
 // API routes
-fastify.get('/api', async (request, reply) => {
+fastify.get('/api', async (_request, _reply) => {
   return {
     name: 'Carpenters Ranking API',
     version: '1.0.0',

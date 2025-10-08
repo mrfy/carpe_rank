@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { Role } from "../types/role.enum";
 
 // Register schema
 export const registerSchema = z.object({
@@ -9,7 +10,7 @@ export const registerSchema = z.object({
     .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
     .regex(/[a-z]/, "Password must contain at least one lowercase letter")
     .regex(/[0-9]/, "Password must contain at least one number"),
-  role: z.enum(["customer", "company"]),
+  role: z.enum([Role.CUSTOMER, Role.COMPANY]),
   // Customer fields
   firstName: z.string().min(1).max(100).optional(),
   lastName: z.string().min(1).max(100).optional(),

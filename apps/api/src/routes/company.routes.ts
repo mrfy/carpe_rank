@@ -17,7 +17,7 @@ export async function companyRoutes(fastify: FastifyInstance) {
    * GET /api/companies
    * Search/list companies with filters (public)
    */
-  fastify.get('/', { preHandler: optionalAuth }, async (request: AuthenticatedRequest, reply) => {
+  fastify.get('/', { preHandler: optionalAuth }, async (request: AuthenticatedRequest, _reply) => {
     const query = companySearchSchema.parse(request.query);
 
     const result = await companyService.searchCompanies(query);
@@ -29,7 +29,7 @@ export async function companyRoutes(fastify: FastifyInstance) {
    * GET /api/companies/:id
    * Get company profile by ID (public)
    */
-  fastify.get('/:id', async (request, reply) => {
+  fastify.get('/:id', async (request, _reply) => {
     const { id } = request.params as { id: string };
 
     const company = await companyService.getCompanyById(id);
@@ -41,7 +41,7 @@ export async function companyRoutes(fastify: FastifyInstance) {
    * GET /api/companies/:id/stats
    * Get company rating stats (public)
    */
-  fastify.get('/:id/stats', async (request, reply) => {
+  fastify.get('/:id/stats', async (request, _reply) => {
     const { id } = request.params as { id: string };
 
     const stats = await companyService.getCompanyStats(id);
@@ -145,7 +145,7 @@ export async function companyRoutes(fastify: FastifyInstance) {
    * GET /api/companies/specializations
    * Get all available specializations (public)
    */
-  fastify.get('/specializations/all', async (request, reply) => {
+  fastify.get('/specializations/all', async (_request, _reply) => {
     const specializations = await companyService.getAllSpecializations();
 
     return { specializations };

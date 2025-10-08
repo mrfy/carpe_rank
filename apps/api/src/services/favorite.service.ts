@@ -1,7 +1,7 @@
+import { CompanyResponse } from '@carpenters-ranking/shared';
 import { db } from '../db/index.js';
 import { favorites, companies, companySpecializations, specializations } from '../db/schema.js';
 import { eq, and } from 'drizzle-orm';
-import type { CompanyWithSpecializations } from './company.service.js';
 
 export const favoriteService = {
   /**
@@ -35,7 +35,7 @@ export const favoriteService = {
   /**
    * Get all favorited companies for a customer
    */
-  async getFavorites(customerId: string): Promise<CompanyWithSpecializations[]> {
+  async getFavorites(customerId: string): Promise<CompanyResponse[]> {
     const favoriteCompanies = await db
       .select({
         company: companies,
@@ -46,7 +46,7 @@ export const favoriteService = {
       .orderBy(favorites.createdAt);
 
     // For each company, fetch specializations
-    const companiesWithSpecs: CompanyWithSpecializations[] = await Promise.all(
+    const companiesWithSpecs: CompanyResponse[] = await Promise.all(
       favoriteCompanies.map(async ({ company }) => {
         const specs = await db
           .select({

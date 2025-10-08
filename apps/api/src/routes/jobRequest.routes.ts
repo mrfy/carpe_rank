@@ -1,28 +1,26 @@
-import type { FastifyInstance } from 'fastify';
-import { jobRequestService } from '../services/jobRequest.service.js';
-import { companyService } from '../services/company.service.js';
 import {
   createJobRequestSchema,
-  updateJobRequestSchema,
   listJobRequestsSchema,
+  updateJobRequestSchema,
 } from '@carpenters-ranking/shared';
+import { eq } from 'drizzle-orm';
+import type { FastifyInstance } from 'fastify';
+import { db } from '../db/index.js';
+import { customers } from '../db/schema.js';
 import {
   authenticate,
-  requireCustomer,
-  requireCompany,
   optionalAuth,
+  requireCustomer,
   type AuthenticatedRequest,
 } from '../middleware/auth.middleware.js';
-import { customers } from '../db/schema.js';
-import { db } from '../db/index.js';
-import { eq } from 'drizzle-orm';
+import { jobRequestService } from '../services/jobRequest.service.js';
 
 export async function jobRequestRoutes(fastify: FastifyInstance) {
   /**
    * GET /api/job-requests
    * List job requests with filters
    */
-  fastify.get('/', { preHandler: optionalAuth }, async (request: AuthenticatedRequest, reply) => {
+  fastify.get('/', { preHandler: optionalAuth }, async (request: AuthenticatedRequest, _reply) => {
     const query = listJobRequestsSchema.parse(request.query);
 
     const result = await jobRequestService.listJobRequests(query);
@@ -34,7 +32,7 @@ export async function jobRequestRoutes(fastify: FastifyInstance) {
    * GET /api/job-requests/:id
    * Get job request by ID
    */
-  fastify.get('/:id', async (request, reply) => {
+  fastify.get('/:id', async (request, _reply) => {
     const { id } = request.params as { id: string };
 
     const jobRequest = await jobRequestService.getJobRequestById(id);

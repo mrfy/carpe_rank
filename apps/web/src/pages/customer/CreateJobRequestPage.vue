@@ -2,8 +2,9 @@
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import DefaultLayout from '../../layouts/DefaultLayout.vue';
-import { jobRequestApi, type CreateJobRequestData } from '../../api/jobRequest.api';
+import { jobRequestApi } from '../../api/jobRequest.api';
 import { useAuthStore } from '../../stores/auth.store';
+import type { CreateJobRequest } from '@carpenters-ranking/shared';
 
 const router = useRouter();
 const authStore = useAuthStore();
@@ -14,12 +15,13 @@ const submitting = ref(false);
 const error = ref<string | null>(null);
 
 // Form data
-const formData = ref<CreateJobRequestData>({
+const formData = ref<CreateJobRequest>({
   title: '',
   description: '',
-  location: '',
+  city: '',
   zipCode: '',
-  budget: null,
+  budgetMax: undefined,
+  budgetMin: undefined,
   images: [],
 });
 

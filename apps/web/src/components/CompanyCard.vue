@@ -2,25 +2,15 @@
 import { computed } from 'vue';
 import RatingStars from './RatingStars.vue';
 import PillBadge from './PillBadge.vue';
-
-interface Company {
-  id: string;
-  name: string;
-  description: string | null;
-  location: string | null;
-  phone: string | null;
-  avgRating: number;
-  totalReviews: number;
-  specializations?: Array<{ id: string; name: string }>;
-}
+import type { CompanyResponse } from '@carpenters-ranking/shared';
 
 interface Props {
-  company: Company;
+  company: CompanyResponse;
 }
 
 const props = defineProps<Props>();
 
-const displayLocation = computed(() => props.company.location || 'Location not specified');
+const displayLocation = computed(() => props.company.city || 'Location not specified');
 </script>
 
 <template>
@@ -51,7 +41,7 @@ const displayLocation = computed(() => props.company.location || 'Location not s
 
       <!-- Rating -->
       <div class="flex items-center gap-2">
-        <RatingStars :rating="company.avgRating" :show-number="true" size="sm" />
+        <RatingStars :rating="company.avgRating || 0" :show-number="true" size="sm" />
         <span class="text-xs text-base-content/60">({{ company.totalReviews }} reviews)</span>
       </div>
 

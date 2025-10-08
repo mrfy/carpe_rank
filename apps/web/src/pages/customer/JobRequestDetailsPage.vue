@@ -4,8 +4,9 @@ import { useRoute, useRouter } from 'vue-router';
 import DefaultLayout from '../../layouts/DefaultLayout.vue';
 import StatusBadge from '../../components/StatusBadge.vue';
 import OfferCard from '../../components/OfferCard.vue';
-import { jobRequestApi, type JobRequest } from '../../api/jobRequest.api';
-import { offerApi, type Offer } from '../../api/offer.api';
+import { jobRequestApi } from '../../api/jobRequest.api';
+import { offerApi } from '../../api/offer.api';
+import type { JobRequest, OfferResponse } from '@carpenters-ranking/shared';
 import { useAuthStore } from '../../stores/auth.store';
 
 const route = useRoute();
@@ -17,7 +18,7 @@ const jobRequestId = computed(() => route.params.id as string);
 const loading = ref(true);
 const error = ref<string | null>(null);
 const jobRequest = ref<JobRequest | null>(null);
-const offers = ref<Offer[]>([]);
+const offers = ref<OfferResponse[]>([]);
 const loadingOffers = ref(false);
 const acceptingOffer = ref(false);
 
@@ -30,7 +31,7 @@ const sortedOffers = computed(() => {
   sorted.sort((a, b) => {
     let comparison = 0;
     if (sortBy.value === 'price') {
-      comparison = (a.price || 0) - (b.price || 0);
+      comparison = (Number(a.price) || 0) - (Number(b.price) || 0);
     } else if (sortBy.value === 'rating') {
       comparison = (b.company?.avgRating || 0) - (a.company?.avgRating || 0);
     } else {
@@ -57,7 +58,12 @@ const loadJobRequest = async () => {
 const loadOffers = async () => {
   loadingOffers.value = true;
   try {
-    const response = await offerApi.getAll({ jobRequestId: jobRequestId.value });
+    const response = await offerApi.getAll({
+      jobRequestId: jobRequestId.value,
+      page: 1,
+      limit: 10,
+      sort: 'recent',
+    });
     offers.value = response.data.data;
   } catch (err: any) {
     console.error('Failed to load offers:', err);
@@ -210,7 +216,7 @@ onMounted(() => {
                 d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
               />
             </svg>
-            <span>{{ jobRequest.location }}</span>
+            <span>{{ jobRequest.city }}</span>
           </div>
           <div class="flex items-center gap-1">
             <svg
@@ -261,10 +267,12 @@ onMounted(() => {
               </div>
 
               <!-- Budget -->
-              <div v-if="jobRequest.budget">
+              <div v-if="jobRequest.budgetMin && jobRequest.budgetMax">
                 <h3 class="font-semibold mb-2">Budget</h3>
                 <p class="text-2xl font-bold text-primary">
-                  ${{ jobRequest.budget.toLocaleString() }}
+                  ${{ jobRequest.budgetMin.toLocaleString() }} - ${{
+                    jobRequest.budgetMax.toLocaleString()
+                  }}
                 </p>
               </div>
             </div>
@@ -451,7 +459,7 @@ onMounted(() => {
                 <div class="divider my-2"></div>
                 <div>
                   <p class="text-sm text-base-content/70">Location</p>
-                  <p class="font-medium mt-1">{{ jobRequest.location }}</p>
+                  <p class="font-medium mt-1">{{ jobRequest.city }}</p>
                   <p class="text-sm text-base-content/60">{{ jobRequest.zipCode }}</p>
                 </div>
                 <div class="divider my-2"></div>
@@ -459,7 +467,9 @@ onMounted(() => {
                   <p class="text-sm text-base-content/70">Budget</p>
                   <p class="text-xl font-bold text-primary mt-1">
                     {{
-                      jobRequest.budget ? `$${jobRequest.budget.toLocaleString()}` : 'Not specified'
+                      jobRequest.budgetMin && jobRequest.budgetMax
+                        ? `$${jobRequest.budgetMin.toLocaleString()} - $${jobRequest.budgetMax.toLocaleString()}`
+                        : 'Not specified'
                     }}
                   </p>
                 </div>
@@ -472,8 +482,18 @@ onMounted(() => {
                 <div v-if="offers.length > 0">
                   <p class="text-sm text-base-content/70">Price Range</p>
                   <p class="font-medium mt-1">
-                    ${{ Math.min(...offers.map(o => o.price || 0)).toLocaleString() }} - ${{
-                      Math.max(...offers.map(o => o.price || 0)).toLocaleString()
+                    {{
+                      (() => {
+                        const validPrices = offers
+                          .map(o => (typeof o.price === 'number' ? o.price : Number(o.price)))
+                          .filter(p => typeof p === 'number' && !isNaN(p));
+                        if (!validPrices.length) return 'Not specified';
+                        const min = Math.min(...validPrices);
+                        const max = Math.max(...validPrices);
+                        return min === max
+                          ? `$${min.toLocaleString()}`
+                          : `$${min.toLocaleString()} - $${max.toLocaleString()}`;
+                      })()
                     }}
                   </p>
                 </div>

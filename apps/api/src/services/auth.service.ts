@@ -4,12 +4,12 @@ import { env } from '../config.js';
 import { db } from '../db/index.js';
 import { users, customers, companies } from '../db/schema.js';
 import { eq } from 'drizzle-orm';
-import type { RegisterInput, LoginInput } from '@carpenters-ranking/shared';
+import { RegisterInput, LoginInput, Role } from '@carpenters-ranking/shared';
 
 export interface JWTPayload {
   userId: string;
   email: string;
-  role: 'customer' | 'company' | 'admin';
+  role: Role;
 }
 
 export class AuthService {
@@ -41,7 +41,7 @@ export class AuthService {
    */
   generateAccessToken(payload: JWTPayload): string {
     return jwt.sign(payload, env.JWT_ACCESS_SECRET, {
-      expiresIn: env.JWT_ACCESS_EXPIRES_IN,
+      expiresIn: <never>env.JWT_ACCESS_EXPIRES_IN,
     });
   }
 
@@ -50,7 +50,7 @@ export class AuthService {
    */
   generateRefreshToken(payload: JWTPayload): string {
     return jwt.sign(payload, env.JWT_REFRESH_SECRET, {
-      expiresIn: env.JWT_REFRESH_EXPIRES_IN,
+      expiresIn: <never>env.JWT_REFRESH_EXPIRES_IN,
     });
   }
 
@@ -72,19 +72,7 @@ export class AuthService {
    * Register new user
    */
   async register(input: RegisterInput) {
-    const {
-      email,
-      password,
-      role,
-      firstName,
-      lastName,
-      companyName,
-      address,
-      city,
-      zipCode,
-      phone,
-      description,
-    } = input;
+    const { email, password, role, firstName, lastName, companyName, zipCode, phone } = input;
 
     // Check if user already exists
     const existingUser = await db.query.users.findFirst({
@@ -111,7 +99,7 @@ export class AuthService {
         .returning();
 
       // Create role-specific profile
-      if (role === 'customer') {
+      if (role === Role.CUSTOMER) {
         await tx.insert(customers).values({
           userId: user.id,
           firstName: firstName || null,
@@ -122,11 +110,8 @@ export class AuthService {
         await tx.insert(companies).values({
           userId: user.id,
           name: companyName!,
-          address: address || null,
-          city: city || null,
           zipCode: zipCode || null,
           phone: phone || null,
-          description: description || null,
         });
       }
 
@@ -162,7 +147,7 @@ export class AuthService {
     const payload: JWTPayload = {
       userId: user.id,
       email: user.email,
-      role: user.role as 'customer' | 'company' | 'admin',
+      role: user.role as Role,
     };
 
     const accessToken = this.generateAccessToken(payload);

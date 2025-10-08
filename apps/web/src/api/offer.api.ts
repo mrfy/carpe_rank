@@ -7,22 +7,8 @@ import type {
 import { apiClient } from './client';
 
 // Extended type for frontend display (with serialized dates)
-export interface Offer extends Omit<OfferResponse, 'createdAt' | 'updatedAt'> {
-  createdAt: string;
-  updatedAt: string;
-}
 
-export interface OfferWithCompany extends Offer {
-  company: {
-    id: string;
-    name: string;
-    logoUrl: string | null;
-    avgRating: number | null;
-    totalReviews: number;
-  };
-}
-
-export interface OfferWithJobRequest extends Offer {
+export interface OfferWithJobRequest extends OfferResponse {
   jobRequest: {
     id: string;
     title: string;
@@ -33,25 +19,28 @@ export interface OfferWithJobRequest extends Offer {
 export const offerApi = {
   // Create offer for job request
   create(jobRequestId: string, data: CreateOffer) {
-    return apiClient.post<{ data: Offer }>(`/offers/job-requests/${jobRequestId}/offers`, data);
+    return apiClient.post<{ data: OfferResponse }>(
+      `/offers/job-requests/${jobRequestId}/offers`,
+      data
+    );
   },
 
   // Get all offers (with filters)
   getAll(params?: ListOffersInput) {
     return apiClient.get<{
-      data: (OfferWithCompany | OfferWithJobRequest)[];
+      data: (OfferResponse | OfferWithJobRequest)[];
       pagination: { page: number; limit: number; total: number; totalPages: number };
     }>('/offers', { params });
   },
 
   // Get offer by ID
   getById(id: string) {
-    return apiClient.get<{ data: OfferWithCompany & OfferWithJobRequest }>(`/offers/${id}`);
+    return apiClient.get<{ data: OfferResponse & OfferWithJobRequest }>(`/offers/${id}`);
   },
 
   // Update offer
   update(id: string, data: UpdateOffer) {
-    return apiClient.put<{ data: Offer }>(`/offers/${id}`, data);
+    return apiClient.put<{ data: OfferResponse }>(`/offers/${id}`, data);
   },
 
   // Delete (withdraw) offer
@@ -61,6 +50,6 @@ export const offerApi = {
 
   // Accept offer
   accept(id: string) {
-    return apiClient.post<{ data: Offer }>(`/offers/${id}/accept`);
+    return apiClient.post<{ data: OfferResponse }>(`/offers/${id}/accept`);
   },
 };

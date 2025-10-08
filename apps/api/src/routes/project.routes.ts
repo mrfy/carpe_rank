@@ -1,20 +1,20 @@
-import type { FastifyInstance } from 'fastify';
-import { projectService } from '../services/project.service.js';
-import { companyService } from '../services/company.service.js';
-import { uploadService } from '../services/upload.service.js';
 import { createProjectSchema, updateProjectSchema } from '@carpenters-ranking/shared';
+import type { FastifyInstance } from 'fastify';
 import {
   authenticate,
   requireCompany,
   type AuthenticatedRequest,
 } from '../middleware/auth.middleware.js';
+import { companyService } from '../services/company.service.js';
+import { projectService } from '../services/project.service.js';
+import { uploadService } from '../services/upload.service.js';
 
 export async function projectRoutes(fastify: FastifyInstance) {
   /**
    * GET /api/projects/:id
    * Get project by ID (public)
    */
-  fastify.get('/:id', async (request, reply) => {
+  fastify.get('/:id', async (request, _reply) => {
     const { id } = request.params as { id: string };
 
     const project = await projectService.getProjectById(id);
@@ -26,7 +26,7 @@ export async function projectRoutes(fastify: FastifyInstance) {
    * GET /api/companies/:companyId/projects
    * Get all projects for a company (public)
    */
-  fastify.get('/company/:companyId', async (request, reply) => {
+  fastify.get('/company/:companyId', async (request, _reply) => {
     const { companyId } = request.params as { companyId: string };
 
     const projects = await projectService.getCompanyProjects(companyId);

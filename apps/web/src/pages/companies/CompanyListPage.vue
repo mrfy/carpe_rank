@@ -3,16 +3,13 @@ import { ref, reactive, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import DefaultLayout from '../../layouts/DefaultLayout.vue';
 import CompanyCard from '../../components/CompanyCard.vue';
-import {
-  companyApi,
-  type CompanyWithSpecializations,
-  type Specialization,
-} from '../../api/company.api';
+import { companyApi, type Specialization } from '../../api/company.api';
+import type { CompanyResponse } from '@carpenters-ranking/shared';
 
 const route = useRoute();
 const router = useRouter();
 
-const companies = ref<CompanyWithSpecializations[]>([]);
+const companies = ref<CompanyResponse[]>([]);
 const specializations = ref<Specialization[]>([]);
 const loading = ref(false);
 const error = ref<string | null>(null);
@@ -37,7 +34,7 @@ const sortBy = ref<'best_match' | 'highest_rated' | 'most_reviews'>('best_match'
 const loadSpecializations = async () => {
   try {
     const response = await companyApi.getAllSpecializations();
-    specializations.value = response.data.data;
+    specializations.value = response.data.specializations;
   } catch (err: any) {
     console.error('Failed to load specializations:', err);
   }
@@ -53,6 +50,7 @@ const loadCompanies = async () => {
       ...filters,
       page: pagination.page,
       limit: pagination.limit,
+      sort: sortBy.value,
     };
 
     const response = await companyApi.search(params);

@@ -271,7 +271,7 @@ onMounted(() => {
                         </td>
                         <td>
                           <button
-                            @click="router.push(`/company/offers/${offer.id}`)"
+                            @click="router.push(`/dashboard/company/job-requests/${offer.jobRequestId}`)"
                             class="btn btn-ghost btn-xs"
                           >
                             View

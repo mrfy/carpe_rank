@@ -6,9 +6,10 @@ import {
 } from '../middleware/auth.middleware.js';
 import { adminService } from '../services/admin.service.js';
 import { z } from 'zod';
+import { Role } from '@carpenters-ranking/shared';
 
 const getUsersQuerySchema = z.object({
-  role: z.enum(['customer', 'company', 'admin']).optional(),
+  role: z.enum([Role.CUSTOMER, Role.COMPANY, Role.ADMIN]).optional(),
 });
 
 export const adminRoutes: FastifyPluginAsync = async fastify => {
@@ -16,7 +17,7 @@ export const adminRoutes: FastifyPluginAsync = async fastify => {
   fastify.get(
     '/stats',
     { preHandler: [authenticate, requireAdmin] },
-    async (request: AuthenticatedRequest, reply) => {
+    async (_request: AuthenticatedRequest, reply) => {
       const stats = await adminService.getPlatformStats();
       return reply.send({ data: stats });
     }

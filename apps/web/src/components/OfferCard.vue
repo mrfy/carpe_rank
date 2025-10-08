@@ -2,24 +2,10 @@
 import { computed } from 'vue';
 import StatusBadge from './StatusBadge.vue';
 import RatingStars from './RatingStars.vue';
-
-interface Offer {
-  id: string;
-  price: number;
-  timeline: string;
-  message: string | null;
-  status: 'pending' | 'accepted' | 'declined' | 'withdrawn';
-  createdAt: string;
-  company?: {
-    id: string;
-    name: string;
-    avgRating: number;
-    totalReviews: number;
-  };
-}
+import type { OfferResponse } from '@carpenters-ranking/shared';
 
 interface Props {
-  offer: Offer;
+  offer: OfferResponse;
   showCompanyInfo?: boolean;
 }
 
@@ -37,7 +23,7 @@ const displayPrice = computed(() => {
     style: 'currency',
     currency: 'USD',
     maximumFractionDigits: 0,
-  }).format(props.offer.price);
+  }).format(Number(props.offer.price));
 });
 
 const formattedDate = computed(() => {
@@ -62,7 +48,7 @@ const formattedDate = computed(() => {
             {{ offer.company.name }}
           </RouterLink>
           <div class="mt-1">
-            <RatingStars :rating="offer.company.avgRating" :show-number="true" size="sm" />
+            <RatingStars :rating="offer.company.avgRating || 0" :show-number="true" size="sm" />
             <span class="text-xs text-base-content/60 ml-1">
               ({{ offer.company.totalReviews }} reviews)
             </span>

@@ -1,28 +1,23 @@
+import { createOfferSchema, listOffersSchema, updateOfferSchema } from '@carpenters-ranking/shared';
+import { eq } from 'drizzle-orm';
 import type { FastifyInstance } from 'fastify';
-import { offerService } from '../services/offer.service.js';
-import { companyService } from '../services/company.service.js';
-import {
-  createOfferSchema,
-  updateOfferSchema,
-  listOffersSchema,
-  acceptOfferSchema,
-} from '@carpenters-ranking/shared';
+import { db } from '../db/index.js';
+import { customers } from '../db/schema.js';
 import {
   authenticate,
-  requireCustomer,
   requireCompany,
+  requireCustomer,
   type AuthenticatedRequest,
 } from '../middleware/auth.middleware.js';
-import { customers } from '../db/schema.js';
-import { db } from '../db/index.js';
-import { eq } from 'drizzle-orm';
+import { companyService } from '../services/company.service.js';
+import { offerService } from '../services/offer.service.js';
 
 export async function offerRoutes(fastify: FastifyInstance) {
   /**
    * GET /api/offers
    * List offers with filters
    */
-  fastify.get('/', { preHandler: authenticate }, async (request: AuthenticatedRequest, reply) => {
+  fastify.get('/', { preHandler: authenticate }, async (request: AuthenticatedRequest, _reply) => {
     const query = listOffersSchema.parse(request.query);
 
     const result = await offerService.listOffers(query);
@@ -34,7 +29,7 @@ export async function offerRoutes(fastify: FastifyInstance) {
    * GET /api/offers/:id
    * Get offer by ID
    */
-  fastify.get('/:id', { preHandler: authenticate }, async (request, reply) => {
+  fastify.get('/:id', { preHandler: authenticate }, async (request, _reply) => {
     const { id } = request.params as { id: string };
 
     const offer = await offerService.getOfferById(id);

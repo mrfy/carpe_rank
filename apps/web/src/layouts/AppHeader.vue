@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { computed } from 'vue';
 import { RouterLink, useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/auth.store';
 
@@ -68,7 +67,7 @@ const handleLogout = async () => {
                   class="bg-primary text-primary-content rounded-full w-10 h-10 flex items-center justify-center"
                 >
                   <span class="text-sm font-semibold">{{
-                    authStore.user?.email?.[0].toUpperCase()
+                    authStore.user?.email?.[0]?.toUpperCase()
                   }}</span>
                 </div>
               </div>

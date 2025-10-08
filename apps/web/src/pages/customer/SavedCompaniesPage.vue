@@ -4,13 +4,13 @@ import { useRouter } from 'vue-router';
 import DefaultLayout from '../../layouts/DefaultLayout.vue';
 import CompanyCard from '../../components/CompanyCard.vue';
 import { favoriteApi } from '../../api/favorite.api';
-import type { CompanyWithSpecializations } from '../../api/company.api';
+import type { CompanyResponse } from '@carpenters-ranking/shared';
 
 const router = useRouter();
 
 const loading = ref(true);
 const error = ref<string | null>(null);
-const savedCompanies = ref<CompanyWithSpecializations[]>([]);
+const savedCompanies = ref<CompanyResponse[]>([]);
 
 const loadSavedCompanies = async () => {
   loading.value = true;

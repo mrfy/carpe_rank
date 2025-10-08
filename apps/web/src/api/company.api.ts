@@ -8,14 +8,6 @@ import type {
 import { apiClient } from './client';
 
 // Extended types for frontend display (with serialized dates)
-export interface Company extends Omit<CompanyResponse, 'createdAt' | 'updatedAt'> {
-  createdAt: string;
-  updatedAt: string;
-}
-
-export interface CompanyWithSpecializations extends Company {
-  specializations: Array<{ id: string; name: string; slug: string }>;
-}
 
 export interface Specialization extends SpecializationResponse {}
 
@@ -25,14 +17,14 @@ export const companyApi = {
   // Search companies
   search(params: CompanySearchInput) {
     return apiClient.get<{
-      data: CompanyWithSpecializations[];
+      data: CompanyResponse[];
       pagination: { page: number; limit: number; total: number; totalPages: number };
     }>('/companies', { params });
   },
 
   // Get company by ID
   getById(id: string) {
-    return apiClient.get<{ company: CompanyWithSpecializations }>(`/companies/${id}`);
+    return apiClient.get<{ company: CompanyResponse }>(`/companies/${id}`);
   },
 
   // Get company stats
@@ -42,7 +34,7 @@ export const companyApi = {
 
   // Update company profile (authenticated)
   updateProfile(data: UpdateCompanyProfile) {
-    return apiClient.put<{ data: Company }>('/companies/me/profile', data);
+    return apiClient.put<{ data: CompanyResponse }>('/companies/me/profile', data);
   },
 
   // Add specialization to company

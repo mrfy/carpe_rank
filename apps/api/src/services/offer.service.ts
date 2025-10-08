@@ -24,9 +24,10 @@ export class OfferService {
     const [offer] = await db
       .insert(offers)
       .values({
+        ...data,
         companyId,
         jobRequestId,
-        ...data,
+        price: data.price?.toString(),
       })
       .returning();
 
@@ -134,6 +135,7 @@ export class OfferService {
       .set({
         ...data,
         updatedAt: new Date(),
+        price: data.price?.toString(),
       })
       .where(and(eq(offers.id, offerId), eq(offers.companyId, companyId)))
       .returning();

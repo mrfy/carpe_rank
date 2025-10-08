@@ -1,7 +1,7 @@
+import type { CompanySearchInput, UpdateCompanyProfile } from '@carpenters-ranking/shared';
+import { and, desc, eq, ilike, sql } from 'drizzle-orm';
 import { db } from '../db/index.js';
-import { companies, companySpecializations, specializations, reviews } from '../db/schema.js';
-import { eq, ilike, and, sql, desc, asc } from 'drizzle-orm';
-import type { UpdateCompanyProfile, CompanySearchInput } from '@carpenters-ranking/shared';
+import { companies, companySpecializations, reviews, specializations } from '../db/schema.js';
 
 export class CompanyService {
   /**
@@ -93,15 +93,7 @@ export class CompanyService {
    * Search/list companies with filters
    */
   async searchCompanies(input: CompanySearchInput) {
-    const {
-      page = 1,
-      limit = 10,
-      search,
-      specialization,
-      zipCode,
-      rating,
-      sort = 'best_match',
-    } = input;
+    const { page = 1, limit = 10, search, specialization, zipCode, sort = 'best_match' } = input;
     const offset = (page - 1) * limit;
 
     // Build where conditions

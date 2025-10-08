@@ -4,13 +4,13 @@ import { useRouter } from 'vue-router';
 import DefaultLayout from '../../layouts/DefaultLayout.vue';
 import StatusBadge from '../../components/StatusBadge.vue';
 import { adminApi, type UserWithDetails } from '../../api/admin.api';
-
+import { Role } from '@carpenters-ranking/shared';
 const router = useRouter();
 
 const loading = ref(true);
 const error = ref<string | null>(null);
 const users = ref<UserWithDetails[]>([]);
-const roleFilter = ref<'all' | 'customer' | 'company' | 'admin'>('all');
+const roleFilter = ref<'all' | Role>('all');
 const searchQuery = ref('');
 
 const filteredUsers = computed(() => {
@@ -208,11 +208,11 @@ onMounted(() => {
                   <!-- Role -->
                   <td>
                     <StatusBadge
-                      :status="user.role"
+                      :status="'accepted'"
                       :variant="
-                        user.role === 'admin'
+                        user.role === Role.ADMIN
                           ? 'error'
-                          : user.role === 'company'
+                          : user.role === Role.COMPANY
                             ? 'success'
                             : 'info'
                       "

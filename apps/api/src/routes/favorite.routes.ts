@@ -17,7 +17,7 @@ export const favoriteRoutes: FastifyPluginAsync = async fastify => {
     '/',
     { preHandler: [authenticate, requireCustomer] },
     async (request: AuthenticatedRequest, reply) => {
-      const customerId = request.user!.customer!.id;
+      const customerId = request.user!.userId;
       const favorites = await favoriteService.getFavorites(customerId);
       return reply.send({ data: favorites });
     }
@@ -29,7 +29,7 @@ export const favoriteRoutes: FastifyPluginAsync = async fastify => {
     { preHandler: [authenticate, requireCustomer] },
     async (request: AuthenticatedRequest, reply) => {
       const body = addFavoriteSchema.parse(request.body);
-      const customerId = request.user!.customer!.id;
+      const customerId = request.user!.userId;
 
       const favorite = await favoriteService.addFavorite(customerId, body.companyId);
       return reply.status(201).send({ data: favorite });
@@ -42,7 +42,7 @@ export const favoriteRoutes: FastifyPluginAsync = async fastify => {
     { preHandler: [authenticate, requireCustomer] },
     async (request: AuthenticatedRequest, reply) => {
       const { companyId } = request.params as { companyId: string };
-      const customerId = request.user!.customer!.id;
+      const customerId = request.user!.userId;
 
       await favoriteService.removeFavorite(customerId, companyId);
       return reply.status(204).send();
@@ -55,7 +55,7 @@ export const favoriteRoutes: FastifyPluginAsync = async fastify => {
     { preHandler: [authenticate, requireCustomer] },
     async (request: AuthenticatedRequest, reply) => {
       const { companyId } = request.params as { companyId: string };
-      const customerId = request.user!.customer!.id;
+      const customerId = request.user!.userId;
 
       const isFavorited = await favoriteService.isFavorited(customerId, companyId);
       return reply.send({ isFavorited });

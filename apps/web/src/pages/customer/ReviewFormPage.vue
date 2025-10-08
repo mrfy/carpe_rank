@@ -2,10 +2,10 @@
 import { ref, computed, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import DefaultLayout from '../../layouts/DefaultLayout.vue';
-import RatingStars from '../../components/RatingStars.vue';
 import { reviewApi } from '../../api/review.api';
-import { offerApi, type Offer } from '../../api/offer.api';
-import { companyApi, type Company } from '../../api/company.api';
+import { offerApi } from '../../api/offer.api';
+import { companyApi } from '../../api/company.api';
+import type { CompanyResponse, OfferResponse } from '@carpenters-ranking/shared';
 
 const route = useRoute();
 const router = useRouter();
@@ -17,8 +17,8 @@ const loading = ref(true);
 const submitting = ref(false);
 const error = ref<string | null>(null);
 
-const offer = ref<Offer | null>(null);
-const company = ref<Company | null>(null);
+const offer = ref<OfferResponse | null>(null);
+const company = ref<CompanyResponse | null>(null);
 
 // Form data
 const rating = ref(0);
@@ -40,7 +40,7 @@ const loadData = async () => {
     // If offerId provided, load offer details to verify it's accepted
     if (offerId.value) {
       const offerResponse = await offerApi.getById(offerId.value);
-      offer.value = offerResponse.data.offer;
+      offer.value = offerResponse.data.data;
 
       // Verify offer is accepted
       if (offer.value.status !== 'accepted') {

@@ -1,11 +1,12 @@
 import type { FastifyRequest, FastifyReply } from 'fastify';
 import { authService } from '../services/auth.service.js';
+import type { Role } from '@carpenters-ranking/shared';
 
 export interface AuthenticatedRequest extends FastifyRequest {
   user?: {
     userId: string;
     email: string;
-    role: 'customer' | 'company' | 'admin';
+    role: Role;
   };
 }
 
@@ -86,7 +87,7 @@ export async function requireAdmin(request: AuthenticatedRequest, reply: Fastify
 /**
  * Optional authentication - doesn't fail if no token
  */
-export async function optionalAuth(request: AuthenticatedRequest, reply: FastifyReply) {
+export async function optionalAuth(request: AuthenticatedRequest, _reply: FastifyReply) {
   try {
     const token = request.cookies.access_token;
 

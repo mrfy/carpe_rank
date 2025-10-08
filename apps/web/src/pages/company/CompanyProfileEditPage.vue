@@ -291,6 +291,7 @@ onMounted(() => {
                       type="number"
                       placeholder="10"
                       min="0"
+                      max="100"
                       class="input input-bordered w-full focus:input-primary"
                     />
                   </div>

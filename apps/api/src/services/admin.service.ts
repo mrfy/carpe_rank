@@ -9,6 +9,7 @@ import {
   projects,
 } from '../db/schema.js';
 import { eq, sql, count, desc } from 'drizzle-orm';
+import { Role } from '@carpenters-ranking/shared';
 
 export interface PlatformStats {
   totalUsers: number;
@@ -84,9 +85,7 @@ export const adminService = {
   /**
    * Get all users with details
    */
-  async getAllUsers(filters?: {
-    role?: 'customer' | 'company' | 'admin';
-  }): Promise<UserWithDetails[]> {
+  async getAllUsers(filters?: { role?: Role }): Promise<UserWithDetails[]> {
     let query = db
       .select({
         user: users,

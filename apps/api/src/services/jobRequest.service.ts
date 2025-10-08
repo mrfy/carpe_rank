@@ -17,6 +17,8 @@ export class JobRequestService {
       .values({
         customerId,
         ...data,
+        budgetMin: data.budgetMin?.toString(),
+        budgetMax: data.budgetMax?.toString(),
       })
       .returning();
 
@@ -136,6 +138,8 @@ export class JobRequestService {
       .set({
         ...data,
         updatedAt: new Date(),
+        budgetMin: data.budgetMin?.toString(),
+        budgetMax: data.budgetMax?.toString(),
       })
       .where(and(eq(jobRequests.id, jobRequestId), eq(jobRequests.customerId, customerId)))
       .returning();

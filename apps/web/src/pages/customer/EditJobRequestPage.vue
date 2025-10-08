@@ -2,12 +2,9 @@
 import { ref, computed, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import DefaultLayout from '../../layouts/DefaultLayout.vue';
-import {
-  jobRequestApi,
-  type UpdateJobRequestData,
-  type JobRequest,
-} from '../../api/jobRequest.api';
+import { jobRequestApi } from '../../api/jobRequest.api';
 import { useAuthStore } from '../../stores/auth.store';
+import type { JobRequest, UpdateJobRequest } from '@carpenters-ranking/shared';
 
 const route = useRoute();
 const router = useRouter();
@@ -21,12 +18,11 @@ const error = ref<string | null>(null);
 const jobRequest = ref<JobRequest | null>(null);
 
 // Form data
-const formData = ref<UpdateJobRequestData>({
+const formData = ref<UpdateJobRequest>({
   title: '',
   description: '',
-  location: '',
+  city: '',
   zipCode: '',
-  budget: null,
   images: [],
 });
 
@@ -46,9 +42,10 @@ const loadJobRequest = async () => {
     formData.value = {
       title: jobRequest.value.title,
       description: jobRequest.value.description || '',
-      location: jobRequest.value.location || '',
+      city: jobRequest.value.city || '',
       zipCode: jobRequest.value.zipCode || '',
-      budget: jobRequest.value.budget,
+      budgetMin: Number(jobRequest.value.budgetMin) || Number(jobRequest.value.budgetMax),
+      budgetMax: Number(jobRequest.value.budgetMax) || Number(jobRequest.value.budgetMin),
       images: jobRequest.value.images || [],
     };
 
@@ -65,11 +62,8 @@ const loadJobRequest = async () => {
 
 // Validation
 const isValid = computed(() => {
-  return (
-    formData.value.title.trim().length > 0 &&
-    formData.value.description.trim().length > 0 &&
-    formData.value.zipCode.trim().length >= 5
-  );
+  const { title = '', description = '', zipCode = '' } = formData.value || {};
+  return title.trim().length > 0 && description.trim().length > 0 && zipCode.trim().length >= 5;
 });
 
 // File handling
@@ -216,7 +210,7 @@ onMounted(() => {
                 />
                 <label class="label">
                   <span class="label-text-alt text-base-content/60"
-                    >{{ formData.title.length }}/200 characters</span
+                    >{{ formData.title?.length }}/200 characters</span
                   >
                 </label>
               </div>
@@ -236,7 +230,7 @@ onMounted(() => {
                 ></textarea>
                 <label class="label">
                   <span class="label-text-alt text-base-content/60"
-                    >{{ formData.description.length }}/2000 characters</span
+                    >{{ formData.description?.length }}/2000 characters</span
                   >
                 </label>
               </div>
@@ -248,7 +242,7 @@ onMounted(() => {
                     <span class="label-text font-medium">Location (Optional)</span>
                   </label>
                   <input
-                    v-model="formData.location"
+                    v-model="formData.city"
                     type="text"
                     placeholder="e.g., San Francisco, CA"
                     class="input input-bordered w-full"
@@ -279,7 +273,7 @@ onMounted(() => {
                 <div class="join w-full">
                   <span class="join-item btn btn-disabled">$</span>
                   <input
-                    v-model.number="formData.budget"
+                    v-model.number="formData.budgetMin"
                     type="number"
                     placeholder="5000"
                     class="input input-bordered join-item flex-1"

@@ -1,13 +1,13 @@
-import { z } from 'zod';
-import { paginationSchema } from './common.schema.js';
+import { z } from "zod";
+import { paginationSchema } from "./common.schema.js";
 
 // Create job request
 export const createJobRequestSchema = z.object({
-  title: z.string().min(1, 'Title is required').max(255),
-  description: z.string().min(10, 'Description must be at least 10 characters'),
+  title: z.string().min(1, "Title is required").max(255),
+  description: z.string().min(10, "Description must be at least 10 characters"),
   address: z.string().optional(),
   city: z.string().max(100).optional(),
-  zipCode: z.string().min(1, 'Zip code is required').max(20),
+  zipCode: z.string().min(1, "Zip code is required").max(20),
   budgetMin: z.number().positive().optional(),
   budgetMax: z.number().positive().optional(),
   images: z.array(z.string().url()).max(10).default([]),
@@ -25,17 +25,17 @@ export const updateJobRequestSchema = z.object({
   budgetMin: z.number().positive().optional(),
   budgetMax: z.number().positive().optional(),
   images: z.array(z.string().url()).max(10).optional(),
-  status: z.enum(['open', 'in_progress', 'completed', 'cancelled']).optional(),
+  status: z.enum(["open", "in_progress", "completed", "cancelled"]).optional(),
 });
 
 export type UpdateJobRequest = z.infer<typeof updateJobRequestSchema>;
 
 // List job requests query
 export const listJobRequestsSchema = paginationSchema.extend({
-  status: z.enum(['open', 'in_progress', 'completed', 'cancelled']).optional(),
+  status: z.enum(["open", "in_progress", "completed", "cancelled"]).optional(),
   zipCode: z.string().optional(),
   customerId: z.string().uuid().optional(),
-  sort: z.enum(['recent', 'budget_high', 'budget_low']).default('recent'),
+  sort: z.enum(["recent", "budget_high", "budget_low"]).default("recent"),
 });
 
 export type ListJobRequestsInput = z.infer<typeof listJobRequestsSchema>;
@@ -52,17 +52,19 @@ export const jobRequestResponseSchema = z.object({
   budgetMin: z.string().nullable(),
   budgetMax: z.string().nullable(),
   images: z.array(z.string()),
-  status: z.enum(['open', 'in_progress', 'completed', 'cancelled']),
+  status: z.enum(["open", "in_progress", "completed", "cancelled"]),
   createdAt: z.date(),
   updatedAt: z.date(),
   // Optional customer info
-  customer: z.object({
-    id: z.string().uuid(),
-    firstName: z.string().nullable(),
-    lastName: z.string().nullable(),
-  }).optional(),
+  customer: z
+    .object({
+      id: z.string().uuid(),
+      firstName: z.string().nullable(),
+      lastName: z.string().nullable(),
+    })
+    .optional(),
   // Optional offer count
   offerCount: z.number().optional(),
 });
 
-export type JobRequestResponse = z.infer<typeof jobRequestResponseSchema>;
+export type JobRequest = z.infer<typeof jobRequestResponseSchema>;

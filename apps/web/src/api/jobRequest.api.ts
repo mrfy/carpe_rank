@@ -2,19 +2,11 @@ import type {
   CreateJobRequest,
   UpdateJobRequest,
   ListJobRequestsInput,
-  JobRequestResponse,
+  JobRequest,
 } from '@carpenters-ranking/shared';
 import { apiClient } from './client';
 
 // Extended type for frontend display (with serialized dates)
-export interface JobRequest extends Omit<JobRequestResponse, 'createdAt' | 'updatedAt'> {
-  createdAt: string;
-  updatedAt: string;
-}
-
-export interface JobRequestWithOfferCount extends JobRequest {
-  offerCount: number;
-}
 
 export const jobRequestApi = {
   // Create job request
@@ -25,14 +17,14 @@ export const jobRequestApi = {
   // Get all job requests (with filters)
   getAll(params?: ListJobRequestsInput) {
     return apiClient.get<{
-      data: JobRequestWithOfferCount[];
+      data: JobRequest[];
       pagination: { page: number; limit: number; total: number; totalPages: number };
     }>('/job-requests', { params });
   },
 
   // Get job request by ID
   getById(id: string) {
-    return apiClient.get<{ jobRequest: JobRequestWithOfferCount }>(`/job-requests/${id}`);
+    return apiClient.get<{ jobRequest: JobRequest }>(`/job-requests/${id}`);
   },
 
   // Update job request

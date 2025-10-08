@@ -1,3 +1,4 @@
+import type { Role } from '@carpenters-ranking/shared';
 import { apiClient } from './client';
 
 export interface PlatformStats {
@@ -15,7 +16,7 @@ export interface PlatformStats {
 export interface UserWithDetails {
   id: string;
   email: string;
-  role: 'customer' | 'company' | 'admin';
+  role: Role;
   createdAt: string;
   customer?: {
     id: string;

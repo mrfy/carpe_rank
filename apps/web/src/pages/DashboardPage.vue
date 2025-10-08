@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import { onMounted } from 'vue';
-import { useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/auth.store';
+import AdminDashboardPage from './admin/AdminDashboardPage.vue';
 import CompanyDashboardPage from './company/CompanyDashboardPage.vue';
 import CustomerDashboardPage from './customer/CustomerDashboardPage.vue';
-import AdminDashboardPage from './admin/AdminDashboardPage.vue';
 
-const router = useRouter();
 const authStore = useAuthStore();
 
 // Route to role-specific dashboard if needed

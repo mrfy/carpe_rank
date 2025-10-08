@@ -7,7 +7,7 @@ import type { MultipartFile } from '@fastify/multipart';
 import { env } from '../config.js';
 
 const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
-const MAX_FILE_SIZE = parseInt(env.MAX_FILE_SIZE);
+// const MAX_FILE_SIZE = parseInt(env.MAX_FILE_SIZE);
 
 export class UploadService {
   /**
@@ -53,7 +53,7 @@ export class UploadService {
   /**
    * Validate file size
    */
-  validateFileSize(file: MultipartFile): void {
+  validateFileSize(_file: MultipartFile): void {
     // Note: file.file is a stream, size validation should be done during upload
     // or checked via file.file.bytesRead after streaming
   }

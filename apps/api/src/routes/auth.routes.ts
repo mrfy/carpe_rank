@@ -105,7 +105,7 @@ export async function authRoutes(fastify: FastifyInstance) {
    * POST /api/auth/logout
    * Logout user by clearing cookies
    */
-  fastify.post('/logout', async (request, reply) => {
+  fastify.post('/logout', async (_request, reply) => {
     reply
       .clearCookie('access_token', { path: '/' })
       .clearCookie('refresh_token', { path: '/api/auth/refresh' });
