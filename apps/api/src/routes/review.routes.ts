@@ -1,7 +1,11 @@
 import type { FastifyInstance } from 'fastify';
 import { reviewService } from '../services/review.service.js';
 import { createReviewSchema, listReviewsSchema } from '@carpenters-ranking/shared';
-import { authenticate, requireCustomer, type AuthenticatedRequest } from '../middleware/auth.middleware.js';
+import {
+  authenticate,
+  requireCustomer,
+  type AuthenticatedRequest,
+} from '../middleware/auth.middleware.js';
 import { customers } from '../db/schema.js';
 import { db } from '../db/index.js';
 import { eq } from 'drizzle-orm';
@@ -76,7 +80,9 @@ export async function reviewRoutes(fastify: FastifyInstance) {
       });
 
       if (!customer) {
-        return reply.status(404).send({ code: 'CUSTOMER_NOT_FOUND', message: 'Customer profile not found' });
+        return reply
+          .status(404)
+          .send({ code: 'CUSTOMER_NOT_FOUND', message: 'Customer profile not found' });
       }
 
       const review = await reviewService.createReview(customer.id, companyId, data);

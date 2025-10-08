@@ -119,22 +119,18 @@ export async function authRoutes(fastify: FastifyInstance) {
    * GET /api/auth/me
    * Get current authenticated user info
    */
-  fastify.get(
-    '/me',
-    { preHandler: authenticate },
-    async (request: AuthenticatedRequest, reply) => {
-      if (!request.user) {
-        return reply.status(401).send({
-          code: 'UNAUTHORIZED',
-          message: 'Not authenticated',
-        });
-      }
-
-      const user = await authService.getUserById(request.user.userId);
-
-      return {
-        user,
-      };
+  fastify.get('/me', { preHandler: authenticate }, async (request: AuthenticatedRequest, reply) => {
+    if (!request.user) {
+      return reply.status(401).send({
+        code: 'UNAUTHORIZED',
+        message: 'Not authenticated',
+      });
     }
-  );
+
+    const user = await authService.getUserById(request.user.userId);
+
+    return {
+      user,
+    };
+  });
 }

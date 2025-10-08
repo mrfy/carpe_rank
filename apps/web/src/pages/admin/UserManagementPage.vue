@@ -52,7 +52,9 @@ const handleRoleFilterChange = () => {
 };
 
 const handleDeleteUser = async (userId: string, userEmail: string) => {
-  if (!confirm(`Are you sure you want to delete user "${userEmail}"? This action cannot be undone.`)) {
+  if (
+    !confirm(`Are you sure you want to delete user "${userEmail}"? This action cannot be undone.`)
+  ) {
     return;
   }
 
@@ -94,8 +96,19 @@ onMounted(() => {
       <div class="mb-8">
         <div class="flex items-center gap-4 mb-4">
           <button @click="router.push('/dashboard')" class="btn btn-ghost btn-sm">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 19l-7-7 7-7"
+              />
             </svg>
             Back to Dashboard
           </button>
@@ -149,8 +162,18 @@ onMounted(() => {
 
       <!-- Error State -->
       <div v-else-if="error" class="alert alert-error">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6 shrink-0 stroke-current"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
         </svg>
         <span>{{ error }}</span>
       </div>
@@ -186,7 +209,13 @@ onMounted(() => {
                   <td>
                     <StatusBadge
                       :status="user.role"
-                      :variant="user.role === 'admin' ? 'error' : user.role === 'company' ? 'success' : 'info'"
+                      :variant="
+                        user.role === 'admin'
+                          ? 'error'
+                          : user.role === 'company'
+                            ? 'success'
+                            : 'info'
+                      "
                     />
                   </td>
 
@@ -194,15 +223,15 @@ onMounted(() => {
                   <td>
                     <div v-if="user.company" class="text-sm">
                       <div class="text-base-content/70">
-                        {{ user.company.city }}{{ user.company.city && user.company.state ? ', ' : '' }}{{ user.company.state }}
+                        {{ user.company.city
+                        }}{{ user.company.city && user.company.state ? ', ' : ''
+                        }}{{ user.company.state }}
                       </div>
                     </div>
                     <div v-else-if="user.customer?.phone" class="text-sm text-base-content/70">
                       {{ user.customer.phone }}
                     </div>
-                    <div v-else class="text-sm text-base-content/40">
-                      No details
-                    </div>
+                    <div v-else class="text-sm text-base-content/40">No details</div>
                   </td>
 
                   <!-- Joined Date -->
@@ -217,8 +246,19 @@ onMounted(() => {
                       @click="handleDeleteUser(user.id, user.email)"
                       class="btn btn-ghost btn-sm text-error"
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-5 w-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                        />
                       </svg>
                       Delete
                     </button>
@@ -240,8 +280,19 @@ onMounted(() => {
 
       <!-- Empty State -->
       <div v-if="!loading && !error && filteredUsers.length === 0" class="text-center py-16">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 mx-auto text-base-content/30 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-24 w-24 mx-auto text-base-content/30 mb-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+          />
         </svg>
         <h3 class="text-xl font-semibold mb-2">No users found</h3>
         <p class="text-base-content/70">Try adjusting your filters or search query</p>

@@ -3,7 +3,11 @@ import { projectService } from '../services/project.service.js';
 import { companyService } from '../services/company.service.js';
 import { uploadService } from '../services/upload.service.js';
 import { createProjectSchema, updateProjectSchema } from '@carpenters-ranking/shared';
-import { authenticate, requireCompany, type AuthenticatedRequest } from '../middleware/auth.middleware.js';
+import {
+  authenticate,
+  requireCompany,
+  type AuthenticatedRequest,
+} from '../middleware/auth.middleware.js';
 
 export async function projectRoutes(fastify: FastifyInstance) {
   /**

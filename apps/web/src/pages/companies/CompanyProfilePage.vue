@@ -183,8 +183,18 @@ onMounted(() => {
     <!-- Error State -->
     <div v-else-if="error" class="container mx-auto px-4 py-16">
       <div class="alert alert-error">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6 shrink-0 stroke-current"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
         </svg>
         <span>{{ error }}</span>
       </div>
@@ -200,16 +210,37 @@ onMounted(() => {
             <div class="flex-1">
               <h1 class="text-4xl font-bold mb-2">{{ company.name }}</h1>
               <div class="flex items-center gap-2 mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
                 </svg>
                 <span>{{ company.city }}, {{ company.state }} {{ company.zipCode }}</span>
               </div>
 
               <!-- Rating -->
               <div class="flex items-center gap-3 mb-4">
-                <RatingStars :rating="Number(company.avgRating) || 0" :show-number="true" size="lg" class="text-white" />
+                <RatingStars
+                  :rating="Number(company.avgRating) || 0"
+                  :show-number="true"
+                  size="lg"
+                  class="text-white"
+                />
                 <span class="text-white/90">({{ company.totalReviews }} reviews)</span>
               </div>
 
@@ -229,8 +260,19 @@ onMounted(() => {
             <!-- Action Buttons -->
             <div class="flex flex-col gap-3">
               <button class="btn btn-accent btn-lg text-white">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  />
                 </svg>
                 Request Quote
               </button>
@@ -244,8 +286,20 @@ onMounted(() => {
                 :class="isFavorited ? 'hover:text-error' : 'hover:text-primary'"
               >
                 <span v-if="favoriteSaving" class="loading loading-spinner loading-sm"></span>
-                <svg v-else xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" :fill="isFavorited ? 'currentColor' : 'none'" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                <svg
+                  v-else
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6"
+                  :fill="isFavorited ? 'currentColor' : 'none'"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                  />
                 </svg>
                 {{ isFavorited ? 'Saved' : 'Save' }}
               </button>
@@ -254,8 +308,19 @@ onMounted(() => {
                 @click="handleWriteReview"
                 class="btn btn-outline btn-lg text-white border-white/50 hover:bg-white hover:text-primary"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
+                  />
                 </svg>
                 Write a Review
               </button>
@@ -271,21 +336,33 @@ onMounted(() => {
             <button
               @click="handleTabChange('overview')"
               class="py-4 px-2 font-medium border-b-2 transition-colors"
-              :class="activeTab === 'overview' ? 'border-primary text-primary' : 'border-transparent text-base-content/70 hover:text-base-content'"
+              :class="
+                activeTab === 'overview'
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-base-content/70 hover:text-base-content'
+              "
             >
               Overview
             </button>
             <button
               @click="handleTabChange('projects')"
               class="py-4 px-2 font-medium border-b-2 transition-colors"
-              :class="activeTab === 'projects' ? 'border-primary text-primary' : 'border-transparent text-base-content/70 hover:text-base-content'"
+              :class="
+                activeTab === 'projects'
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-base-content/70 hover:text-base-content'
+              "
             >
               Projects ({{ stats?.projectsCount || 0 }})
             </button>
             <button
               @click="handleTabChange('reviews')"
               class="py-4 px-2 font-medium border-b-2 transition-colors"
-              :class="activeTab === 'reviews' ? 'border-primary text-primary' : 'border-transparent text-base-content/70 hover:text-base-content'"
+              :class="
+                activeTab === 'reviews'
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-base-content/70 hover:text-base-content'
+              "
             >
               Reviews ({{ company.totalReviews }})
             </button>
@@ -303,7 +380,9 @@ onMounted(() => {
             <div class="card bg-base-100 shadow">
               <div class="card-body">
                 <h2 class="card-title text-2xl">About</h2>
-                <p class="text-base-content/80 whitespace-pre-line">{{ company.description || 'No description provided.' }}</p>
+                <p class="text-base-content/80 whitespace-pre-line">
+                  {{ company.description || 'No description provided.' }}
+                </p>
               </div>
             </div>
 
@@ -313,17 +392,49 @@ onMounted(() => {
                 <h2 class="card-title text-2xl mb-4">Contact Information</h2>
                 <div class="space-y-3">
                   <div class="flex items-center gap-3" v-if="company.phone">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-5 w-5 text-primary"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                      />
                     </svg>
-                    <a :href="`tel:${company.phone}`" class="link link-primary">{{ company.phone }}</a>
+                    <a :href="`tel:${company.phone}`" class="link link-primary">{{
+                      company.phone
+                    }}</a>
                   </div>
                   <div class="flex items-center gap-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-5 w-5 text-primary"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                      />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                      />
                     </svg>
-                    <span>{{ company.address }}, {{ company.city }}, {{ company.state }} {{ company.zipCode }}</span>
+                    <span
+                      >{{ company.address }}, {{ company.city }}, {{ company.state }}
+                      {{ company.zipCode }}</span
+                    >
                   </div>
                 </div>
               </div>
@@ -341,7 +452,9 @@ onMounted(() => {
                     <p class="text-sm text-base-content/70">Average Rating</p>
                     <div class="flex items-center gap-2 mt-1">
                       <RatingStars :rating="Number(company.avgRating) || 0" size="sm" />
-                      <span class="font-semibold">{{ Number(company.avgRating).toFixed(1) || 'N/A' }}</span>
+                      <span class="font-semibold">{{
+                        Number(company.avgRating).toFixed(1) || 'N/A'
+                      }}</span>
                     </div>
                   </div>
                   <div class="divider my-2"></div>
@@ -400,11 +513,24 @@ onMounted(() => {
 
           <!-- Empty State -->
           <div v-else-if="projects.length === 0" class="text-center py-16">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 mx-auto text-base-content/30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-24 w-24 mx-auto text-base-content/30"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+              />
             </svg>
             <h3 class="text-xl font-semibold mt-4">No projects yet</h3>
-            <p class="text-base-content/70 mt-2">This company hasn't added any projects to their portfolio.</p>
+            <p class="text-base-content/70 mt-2">
+              This company hasn't added any projects to their portfolio.
+            </p>
           </div>
 
           <!-- Projects Grid -->
@@ -445,19 +571,26 @@ onMounted(() => {
 
               <!-- Empty State -->
               <div v-if="reviews.length === 0" class="text-center py-16">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 mx-auto text-base-content/30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-24 w-24 mx-auto text-base-content/30"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
+                  />
                 </svg>
                 <h3 class="text-xl font-semibold mt-4">No reviews yet</h3>
                 <p class="text-base-content/70 mt-2">Be the first to review this company!</p>
               </div>
 
               <!-- Reviews -->
-              <ReviewCard
-                v-for="review in reviews"
-                :key="review.id"
-                :review="review"
-              />
+              <ReviewCard v-for="review in reviews" :key="review.id" :review="review" />
             </div>
 
             <!-- Rating Breakdown Sidebar -->
@@ -468,22 +601,38 @@ onMounted(() => {
 
                   <!-- Average Rating -->
                   <div class="text-center mb-6">
-                    <div class="text-5xl font-bold text-primary">{{ Number(reviewStats.avgRating).toFixed(1) }}</div>
-                    <RatingStars :rating="Number(reviewStats.avgRating)" size="lg" class="justify-center my-2" />
-                    <p class="text-base-content/70">Based on {{ reviewStats.totalReviews }} reviews</p>
+                    <div class="text-5xl font-bold text-primary">
+                      {{ Number(reviewStats.avgRating).toFixed(1) }}
+                    </div>
+                    <RatingStars
+                      :rating="Number(reviewStats.avgRating)"
+                      size="lg"
+                      class="justify-center my-2"
+                    />
+                    <p class="text-base-content/70">
+                      Based on {{ reviewStats.totalReviews }} reviews
+                    </p>
                   </div>
 
                   <!-- Rating Distribution -->
                   <div class="space-y-2">
-                    <div v-for="star in [5, 4, 3, 2, 1]" :key="star" class="flex items-center gap-2">
+                    <div
+                      v-for="star in [5, 4, 3, 2, 1]"
+                      :key="star"
+                      class="flex items-center gap-2"
+                    >
                       <span class="text-sm w-8">{{ star }}★</span>
                       <div class="flex-1 bg-base-200 rounded-full h-3 overflow-hidden">
                         <div
                           class="bg-primary h-full rounded-full transition-all"
-                          :style="{ width: `${reviewStats.totalReviews > 0 ? (reviewStats.ratingDistribution[star] / reviewStats.totalReviews) * 100 : 0}%` }"
+                          :style="{
+                            width: `${reviewStats.totalReviews > 0 ? (reviewStats.ratingDistribution[star] / reviewStats.totalReviews) * 100 : 0}%`,
+                          }"
                         ></div>
                       </div>
-                      <span class="text-sm w-8 text-right text-base-content/70">{{ reviewStats.ratingDistribution[star] }}</span>
+                      <span class="text-sm w-8 text-right text-base-content/70">{{
+                        reviewStats.ratingDistribution[star]
+                      }}</span>
                     </div>
                   </div>
                 </div>
@@ -524,7 +673,9 @@ onMounted(() => {
 
           <!-- Description -->
           <div class="prose max-w-none">
-            <p class="text-base-content/80 whitespace-pre-line">{{ selectedProject.description }}</p>
+            <p class="text-base-content/80 whitespace-pre-line">
+              {{ selectedProject.description }}
+            </p>
           </div>
 
           <!-- Date -->

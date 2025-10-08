@@ -67,30 +67,10 @@ onMounted(() => {
       <div v-else>
         <!-- Stats Cards -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <StatsCard
-            title="Total Requests"
-            :value="stats.total"
-            icon="📋"
-            color="primary"
-          />
-          <StatsCard
-            title="Open Requests"
-            :value="stats.open"
-            icon="🔓"
-            color="info"
-          />
-          <StatsCard
-            title="In Progress"
-            :value="stats.inProgress"
-            icon="⚙️"
-            color="warning"
-          />
-          <StatsCard
-            title="Completed"
-            :value="stats.completed"
-            icon="✅"
-            color="success"
-          />
+          <StatsCard title="Total Requests" :value="stats.total" icon="📋" color="primary" />
+          <StatsCard title="Open Requests" :value="stats.open" icon="🔓" color="info" />
+          <StatsCard title="In Progress" :value="stats.inProgress" icon="⚙️" color="warning" />
+          <StatsCard title="Completed" :value="stats.completed" icon="✅" color="success" />
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -102,14 +82,27 @@ onMounted(() => {
                 <div class="flex items-center justify-between">
                   <div>
                     <h2 class="card-title text-2xl mb-2">Need carpentry work?</h2>
-                    <p class="text-white/90">Post a job request and get quotes from local carpenters</p>
+                    <p class="text-white/90">
+                      Post a job request and get quotes from local carpenters
+                    </p>
                   </div>
                   <button
                     @click="router.push('/dashboard/job-requests/new')"
                     class="btn btn-accent text-white btn-lg"
                   >
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-6 w-6"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M12 4v16m8-8H4"
+                      />
                     </svg>
                     Post Request
                   </button>
@@ -122,7 +115,9 @@ onMounted(() => {
               <div class="card-body">
                 <h2 class="card-title text-2xl mb-4">
                   Open Requests
-                  <span class="badge badge-primary badge-lg ml-2">{{ groupedJobRequests.open.length }}</span>
+                  <span class="badge badge-primary badge-lg ml-2">{{
+                    groupedJobRequests.open.length
+                  }}</span>
                 </h2>
                 <div class="space-y-4">
                   <JobRequestCard
@@ -148,7 +143,9 @@ onMounted(() => {
               <div class="card-body">
                 <h2 class="card-title text-2xl mb-4">
                   In Progress
-                  <span class="badge badge-warning badge-lg ml-2">{{ groupedJobRequests.inProgress.length }}</span>
+                  <span class="badge badge-warning badge-lg ml-2">{{
+                    groupedJobRequests.inProgress.length
+                  }}</span>
                 </h2>
                 <div class="space-y-4">
                   <JobRequestCard
@@ -174,7 +171,9 @@ onMounted(() => {
               <div class="card-body">
                 <h2 class="card-title text-2xl mb-4">
                   Completed
-                  <span class="badge badge-success badge-lg ml-2">{{ groupedJobRequests.completed.length }}</span>
+                  <span class="badge badge-success badge-lg ml-2">{{
+                    groupedJobRequests.completed.length
+                  }}</span>
                 </h2>
                 <div class="space-y-4">
                   <JobRequestCard
@@ -198,17 +197,38 @@ onMounted(() => {
             <!-- Empty State -->
             <div v-if="jobRequests.length === 0" class="card bg-base-100 shadow">
               <div class="card-body text-center py-16">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 mx-auto text-base-content/30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-24 w-24 mx-auto text-base-content/30"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                  />
                 </svg>
                 <h3 class="text-xl font-semibold mt-4">No job requests yet</h3>
-                <p class="text-base-content/70 mt-2 mb-6">Get started by posting your first job request</p>
-                <button
-                  @click="router.push('/dashboard/job-requests/new')"
-                  class="btn btn-primary"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                <p class="text-base-content/70 mt-2 mb-6">
+                  Get started by posting your first job request
+                </p>
+                <button @click="router.push('/dashboard/job-requests/new')" class="btn btn-primary">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 4v16m8-8H4"
+                    />
                   </svg>
                   Post Job Request
                 </button>
@@ -227,17 +247,36 @@ onMounted(() => {
                     @click="router.push('/dashboard/job-requests/new')"
                     class="btn btn-primary btn-block"
                   >
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-5 w-5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M12 4v16m8-8H4"
+                      />
                     </svg>
                     Post New Request
                   </button>
-                  <button
-                    @click="router.push('/companies')"
-                    class="btn btn-outline btn-block"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  <button @click="router.push('/companies')" class="btn btn-outline btn-block">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-5 w-5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                      />
                     </svg>
                     Find Carpenters
                   </button>
@@ -245,8 +284,19 @@ onMounted(() => {
                     @click="router.push('/dashboard/saved-companies')"
                     class="btn btn-outline btn-block"
                   >
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-5 w-5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                      />
                     </svg>
                     Saved Companies
                   </button>
@@ -260,7 +310,9 @@ onMounted(() => {
                 <h3 class="card-title text-lg mb-4">How It Works</h3>
                 <div class="space-y-4">
                   <div class="flex gap-3">
-                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold">
+                    <div
+                      class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold"
+                    >
                       1
                     </div>
                     <div>
@@ -269,7 +321,9 @@ onMounted(() => {
                     </div>
                   </div>
                   <div class="flex gap-3">
-                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold">
+                    <div
+                      class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold"
+                    >
                       2
                     </div>
                     <div>
@@ -278,7 +332,9 @@ onMounted(() => {
                     </div>
                   </div>
                   <div class="flex gap-3">
-                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold">
+                    <div
+                      class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold"
+                    >
                       3
                     </div>
                     <div>
@@ -287,7 +343,9 @@ onMounted(() => {
                     </div>
                   </div>
                   <div class="flex gap-3">
-                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold">
+                    <div
+                      class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold"
+                    >
                       4
                     </div>
                     <div>

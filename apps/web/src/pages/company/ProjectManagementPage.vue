@@ -92,7 +92,7 @@ const handleFileSelect = (event: Event) => {
   // Create preview URLs
   files.forEach(file => {
     const reader = new FileReader();
-    reader.onload = (e) => {
+    reader.onload = e => {
       if (e.target?.result) {
         imagePreviewUrls.value.push(e.target.result as string);
       }
@@ -196,8 +196,19 @@ onMounted(() => {
             <p class="text-base-content/70">Showcase your best work to potential customers</p>
           </div>
           <button @click="openCreateModal" class="btn btn-primary">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 4v16m8-8H4"
+              />
             </svg>
             Add Project
           </button>
@@ -206,8 +217,18 @@ onMounted(() => {
 
       <!-- Error Alert -->
       <div v-if="error" class="alert alert-error mb-6">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6 shrink-0 stroke-current"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
         </svg>
         <span>{{ error }}</span>
       </div>
@@ -228,14 +249,38 @@ onMounted(() => {
       <!-- Empty State -->
       <div v-else-if="projects.length === 0" class="card bg-base-100 shadow">
         <div class="card-body text-center py-16">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 mx-auto text-base-content/30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-24 w-24 mx-auto text-base-content/30"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+            />
           </svg>
           <h3 class="text-xl font-semibold mt-4">No projects yet</h3>
-          <p class="text-base-content/70 mt-2 mb-6">Start building your portfolio by adding your first project</p>
+          <p class="text-base-content/70 mt-2 mb-6">
+            Start building your portfolio by adding your first project
+          </p>
           <button @click="openCreateModal" class="btn btn-primary">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 4v16m8-8H4"
+              />
             </svg>
             Add Project
           </button>
@@ -248,14 +293,27 @@ onMounted(() => {
           <ProjectCard :project="project" />
 
           <!-- Action Buttons -->
-          <div class="absolute top-2 right-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+          <div
+            class="absolute top-2 right-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity"
+          >
             <button
               @click="openEditModal(project)"
               class="btn btn-sm btn-circle btn-primary"
               title="Edit"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                />
               </svg>
             </button>
             <button
@@ -263,8 +321,19 @@ onMounted(() => {
               class="btn btn-sm btn-circle btn-error"
               title="Delete"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                />
               </svg>
             </button>
           </div>
@@ -273,15 +342,23 @@ onMounted(() => {
     </div>
 
     <!-- Create/Edit Modal -->
-    <dialog :id="showCreateModal ? 'create_modal' : 'edit_modal'" class="modal" :class="{ 'modal-open': showCreateModal || showEditModal }">
+    <dialog
+      :id="showCreateModal ? 'create_modal' : 'edit_modal'"
+      class="modal"
+      :class="{ 'modal-open': showCreateModal || showEditModal }"
+    >
       <div class="modal-box max-w-2xl">
-        <h3 class="font-bold text-2xl mb-6">{{ showCreateModal ? 'Add Project' : 'Edit Project' }}</h3>
+        <h3 class="font-bold text-2xl mb-6">
+          {{ showCreateModal ? 'Add Project' : 'Edit Project' }}
+        </h3>
 
         <form @submit.prevent="showCreateModal ? handleCreate() : handleUpdate()" class="space-y-6">
           <!-- Title -->
           <div class="form-control">
             <label class="label">
-              <span class="label-text font-medium">Project Title <span class="text-error">*</span></span>
+              <span class="label-text font-medium"
+                >Project Title <span class="text-error">*</span></span
+              >
             </label>
             <input
               v-model="formData.title"
@@ -295,7 +372,9 @@ onMounted(() => {
           <!-- Description -->
           <div class="form-control">
             <label class="label">
-              <span class="label-text font-medium">Description <span class="text-error">*</span></span>
+              <span class="label-text font-medium"
+                >Description <span class="text-error">*</span></span
+              >
             </label>
             <textarea
               v-model="formData.description"
@@ -310,10 +389,23 @@ onMounted(() => {
             <label class="label">
               <span class="label-text font-medium">Images</span>
             </label>
-            <label class="label cursor-pointer border-2 border-dashed border-base-300 rounded-lg p-8 hover:border-primary transition-colors">
+            <label
+              class="label cursor-pointer border-2 border-dashed border-base-300 rounded-lg p-8 hover:border-primary transition-colors"
+            >
               <div class="text-center w-full">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-base-content/30 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-12 w-12 mx-auto text-base-content/30 mb-2"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  />
                 </svg>
                 <p class="font-medium mb-1">Click to upload images</p>
                 <p class="text-sm text-base-content/60">PNG, JPG, WEBP up to 10MB each</p>
@@ -329,11 +421,7 @@ onMounted(() => {
 
             <!-- Image Previews -->
             <div v-if="imagePreviewUrls.length > 0" class="grid grid-cols-3 gap-4 mt-4">
-              <div
-                v-for="(url, index) in imagePreviewUrls"
-                :key="index"
-                class="relative group"
-              >
+              <div v-for="(url, index) in imagePreviewUrls" :key="index" class="relative group">
                 <img
                   :src="url"
                   :alt="`Preview ${index + 1}`"
@@ -352,18 +440,8 @@ onMounted(() => {
 
           <!-- Actions -->
           <div class="modal-action">
-            <button
-              type="button"
-              @click="closeModals"
-              class="btn btn-ghost"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              class="btn btn-primary"
-              :disabled="submitting"
-            >
+            <button type="button" @click="closeModals" class="btn btn-ghost">Cancel</button>
+            <button type="submit" class="btn btn-primary" :disabled="submitting">
               <span v-if="submitting" class="loading loading-spinner loading-sm"></span>
               <span v-else>{{ showCreateModal ? 'Create Project' : 'Save Changes' }}</span>
             </button>

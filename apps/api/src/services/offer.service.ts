@@ -169,7 +169,7 @@ export class OfferService {
     }
 
     // Update offer to accepted and job request to in_progress
-    await db.transaction(async (tx) => {
+    await db.transaction(async tx => {
       await tx
         .update(offers)
         .set({ status: 'accepted', updatedAt: new Date() })
@@ -184,12 +184,7 @@ export class OfferService {
       await tx
         .update(offers)
         .set({ status: 'declined', updatedAt: new Date() })
-        .where(
-          and(
-            eq(offers.jobRequestId, offer.jobRequestId),
-            eq(offers.status, 'pending')
-          )
-        );
+        .where(and(eq(offers.jobRequestId, offer.jobRequestId), eq(offers.status, 'pending')));
     });
 
     return await this.getOfferById(offerId);

@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
-import { authApi, type User, type LoginData, type RegisterData } from '../api/auth.api';
+import { authApi, type User } from '../api/auth.api';
+import type { RegisterInput, LoginInput } from '@carpenters-ranking/shared';
 
 export const useAuthStore = defineStore('auth', () => {
   const user = ref<User | null>(null);
@@ -12,7 +13,7 @@ export const useAuthStore = defineStore('auth', () => {
   const isCompany = computed(() => user.value?.role === 'company');
   const isAdmin = computed(() => user.value?.role === 'admin');
 
-  async function register(data: RegisterData) {
+  async function register(data: RegisterInput) {
     loading.value = true;
     error.value = null;
     try {
@@ -27,7 +28,7 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  async function login(data: LoginData) {
+  async function login(data: LoginInput) {
     loading.value = true;
     error.value = null;
     try {

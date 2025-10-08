@@ -1,8 +1,18 @@
 import type { FastifyInstance } from 'fastify';
 import { jobRequestService } from '../services/jobRequest.service.js';
 import { companyService } from '../services/company.service.js';
-import { createJobRequestSchema, updateJobRequestSchema, listJobRequestsSchema } from '@carpenters-ranking/shared';
-import { authenticate, requireCustomer, requireCompany, optionalAuth, type AuthenticatedRequest } from '../middleware/auth.middleware.js';
+import {
+  createJobRequestSchema,
+  updateJobRequestSchema,
+  listJobRequestsSchema,
+} from '@carpenters-ranking/shared';
+import {
+  authenticate,
+  requireCustomer,
+  requireCompany,
+  optionalAuth,
+  type AuthenticatedRequest,
+} from '../middleware/auth.middleware.js';
 import { customers } from '../db/schema.js';
 import { db } from '../db/index.js';
 import { eq } from 'drizzle-orm';
@@ -52,7 +62,9 @@ export async function jobRequestRoutes(fastify: FastifyInstance) {
       });
 
       if (!customer) {
-        return reply.status(404).send({ code: 'CUSTOMER_NOT_FOUND', message: 'Customer profile not found' });
+        return reply
+          .status(404)
+          .send({ code: 'CUSTOMER_NOT_FOUND', message: 'Customer profile not found' });
       }
 
       const jobRequest = await jobRequestService.createJobRequest(customer.id, data);
@@ -84,7 +96,9 @@ export async function jobRequestRoutes(fastify: FastifyInstance) {
       });
 
       if (!customer) {
-        return reply.status(404).send({ code: 'CUSTOMER_NOT_FOUND', message: 'Customer profile not found' });
+        return reply
+          .status(404)
+          .send({ code: 'CUSTOMER_NOT_FOUND', message: 'Customer profile not found' });
       }
 
       const jobRequest = await jobRequestService.updateJobRequest(id, customer.id, data);
@@ -115,7 +129,9 @@ export async function jobRequestRoutes(fastify: FastifyInstance) {
       });
 
       if (!customer) {
-        return reply.status(404).send({ code: 'CUSTOMER_NOT_FOUND', message: 'Customer profile not found' });
+        return reply
+          .status(404)
+          .send({ code: 'CUSTOMER_NOT_FOUND', message: 'Customer profile not found' });
       }
 
       await jobRequestService.deleteJobRequest(id, customer.id);

@@ -3,7 +3,11 @@ import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import DefaultLayout from '../../layouts/DefaultLayout.vue';
 import PillBadge from '../../components/PillBadge.vue';
-import { companyApi, type UpdateCompanyProfileData, type Specialization } from '../../api/company.api';
+import {
+  companyApi,
+  type UpdateCompanyProfileData,
+  type Specialization,
+} from '../../api/company.api';
 import { useAuthStore } from '../../stores/auth.store';
 
 const router = useRouter();
@@ -67,13 +71,15 @@ const toggleSpecialization = async (specializationId: string) => {
   try {
     if (isSelected) {
       await companyApi.removeSpecialization(specializationId);
-      selectedSpecializations.value = selectedSpecializations.value.filter(id => id !== specializationId);
+      selectedSpecializations.value = selectedSpecializations.value.filter(
+        id => id !== specializationId
+      );
     } else {
       await companyApi.addSpecialization(specializationId);
       selectedSpecializations.value.push(specializationId);
     }
     successMessage.value = 'Specialization updated successfully';
-    setTimeout(() => successMessage.value = null, 3000);
+    setTimeout(() => (successMessage.value = null), 3000);
   } catch (err: any) {
     error.value = err.response?.data?.message || 'Failed to update specialization';
   }
@@ -87,7 +93,7 @@ const handleSubmit = async () => {
   try {
     await companyApi.updateProfile(formData.value);
     successMessage.value = 'Profile updated successfully!';
-    setTimeout(() => successMessage.value = null, 3000);
+    setTimeout(() => (successMessage.value = null), 3000);
   } catch (err: any) {
     error.value = err.response?.data?.message || 'Failed to update profile';
   } finally {
@@ -107,8 +113,19 @@ onMounted(() => {
       <div class="mb-8">
         <div class="flex items-center gap-4 mb-4">
           <button @click="router.back()" class="btn btn-ghost btn-sm">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 19l-7-7 7-7"
+              />
             </svg>
             Back
           </button>
@@ -127,16 +144,36 @@ onMounted(() => {
       <div v-else>
         <!-- Success Message -->
         <div v-if="successMessage" class="alert alert-success mb-6">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6 shrink-0 stroke-current"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
           </svg>
           <span>{{ successMessage }}</span>
         </div>
 
         <!-- Error Message -->
         <div v-if="error" class="alert alert-error mb-6">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6 shrink-0 stroke-current"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
           </svg>
           <span>{{ error }}</span>
         </div>
@@ -151,7 +188,9 @@ onMounted(() => {
                 <!-- Company Name -->
                 <div class="form-control w-full">
                   <label class="label">
-                    <span class="label-text font-semibold text-base">Company Name <span class="text-error">*</span></span>
+                    <span class="label-text font-semibold text-base"
+                      >Company Name <span class="text-error">*</span></span
+                    >
                   </label>
                   <input
                     v-model="formData.name"
@@ -179,7 +218,9 @@ onMounted(() => {
                   <!-- Zip Code -->
                   <div class="form-control w-full">
                     <label class="label">
-                      <span class="label-text font-semibold text-base">Zip Code <span class="text-error">*</span></span>
+                      <span class="label-text font-semibold text-base"
+                        >Zip Code <span class="text-error">*</span></span
+                      >
                     </label>
                     <input
                       v-model="formData.zipCode"
@@ -195,7 +236,9 @@ onMounted(() => {
                 <!-- Address -->
                 <div class="form-control w-full">
                   <label class="label">
-                    <span class="label-text font-semibold text-base">Address <span class="text-error">*</span></span>
+                    <span class="label-text font-semibold text-base"
+                      >Address <span class="text-error">*</span></span
+                    >
                   </label>
                   <input
                     v-model="formData.address"
@@ -210,7 +253,9 @@ onMounted(() => {
                   <!-- City -->
                   <div class="form-control w-full">
                     <label class="label">
-                      <span class="label-text font-semibold text-base">City <span class="text-error">*</span></span>
+                      <span class="label-text font-semibold text-base"
+                        >City <span class="text-error">*</span></span
+                      >
                     </label>
                     <input
                       v-model="formData.city"
@@ -282,7 +327,8 @@ onMounted(() => {
                   ></textarea>
                   <label class="label">
                     <span class="label-text-alt text-base-content/50">
-                      Share your expertise, years in business, unique services, and what sets you apart
+                      Share your expertise, years in business, unique services, and what sets you
+                      apart
                     </span>
                   </label>
                 </div>
@@ -303,7 +349,11 @@ onMounted(() => {
                   type="button"
                   @click="toggleSpecialization(spec.id)"
                   class="card bg-base-100 border-2 transition-all hover:shadow-lg cursor-pointer hover:scale-105"
-                  :class="selectedSpecializations.includes(spec.id) ? 'border-primary bg-primary/5 shadow-md' : 'border-base-300 hover:border-primary/50'"
+                  :class="
+                    selectedSpecializations.includes(spec.id)
+                      ? 'border-primary bg-primary/5 shadow-md'
+                      : 'border-base-300 hover:border-primary/50'
+                  "
                 >
                   <div class="card-body items-center text-center p-5">
                     <div class="flex items-center gap-3">
@@ -320,9 +370,22 @@ onMounted(() => {
                 </button>
               </div>
 
-              <div v-if="selectedSpecializations.length === 0" class="alert alert-warning mt-6 shadow-md">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              <div
+                v-if="selectedSpecializations.length === 0"
+                class="alert alert-warning mt-6 shadow-md"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6 shrink-0 stroke-current"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                  />
                 </svg>
                 <span class="font-medium">Please select at least one specialization</span>
               </div>
@@ -331,11 +394,7 @@ onMounted(() => {
 
           <!-- Actions -->
           <div class="flex flex-col sm:flex-row justify-end gap-3 pt-4">
-            <button
-              type="button"
-              @click="router.back()"
-              class="btn btn-ghost btn-lg"
-            >
+            <button type="button" @click="router.back()" class="btn btn-ghost btn-lg">
               Cancel
             </button>
             <button

@@ -31,7 +31,9 @@ const formErrors = ref({
 });
 
 const hasExistingOffer = computed(() => myOffers.value.length > 0);
-const canSubmitOffer = computed(() => jobRequest.value?.status === 'open' && !hasExistingOffer.value);
+const canSubmitOffer = computed(
+  () => jobRequest.value?.status === 'open' && !hasExistingOffer.value
+);
 
 const loadJobRequest = async () => {
   loading.value = true;
@@ -124,8 +126,19 @@ onMounted(() => {
         @click="router.push('/dashboard/company/job-requests')"
         class="btn btn-ghost btn-sm mb-6"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M15 19l-7-7 7-7"
+          />
         </svg>
         Back to Job Requests
       </button>
@@ -137,8 +150,18 @@ onMounted(() => {
 
       <!-- Error State -->
       <div v-else-if="error && !jobRequest" class="alert alert-error">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6 shrink-0 stroke-current"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
         </svg>
         <span>{{ error }}</span>
       </div>
@@ -155,14 +178,32 @@ onMounted(() => {
                   <h1 class="text-3xl font-bold mb-2">{{ jobRequest.title }}</h1>
                   <div class="flex items-center gap-4 text-sm text-base-content/70">
                     <div class="flex items-center gap-1">
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-4 w-4"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                          clip-rule="evenodd"
+                        />
                       </svg>
                       <span>{{ jobRequest.location }}</span>
                     </div>
                     <div class="flex items-center gap-1">
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-4 w-4"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                          clip-rule="evenodd"
+                        />
                       </svg>
                       <span>Posted {{ formatDate(jobRequest.createdAt) }}</span>
                     </div>
@@ -205,10 +246,16 @@ onMounted(() => {
           <div v-if="hasExistingOffer" class="card bg-base-100 shadow">
             <div class="card-body">
               <h2 class="card-title text-2xl mb-4">Your Offer</h2>
-              <div v-for="offer in myOffers" :key="offer.id" class="border border-base-300 rounded-lg p-4">
+              <div
+                v-for="offer in myOffers"
+                :key="offer.id"
+                class="border border-base-300 rounded-lg p-4"
+              >
                 <div class="flex items-start justify-between mb-3">
                   <div>
-                    <p class="text-2xl font-bold text-primary">${{ offer.price?.toLocaleString() }}</p>
+                    <p class="text-2xl font-bold text-primary">
+                      ${{ offer.price?.toLocaleString() }}
+                    </p>
                     <p class="text-sm text-base-content/70">Timeline: {{ offer.timeline }}</p>
                   </div>
                   <StatusBadge :status="offer.status" />
@@ -231,8 +278,18 @@ onMounted(() => {
 
               <!-- Error Alert -->
               <div v-if="error" class="alert alert-error mb-6">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6 shrink-0 stroke-current"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
                 </svg>
                 <span>{{ error }}</span>
               </div>
@@ -241,7 +298,9 @@ onMounted(() => {
                 <!-- Price -->
                 <div class="form-control w-full">
                   <label class="label">
-                    <span class="label-text font-medium">Your Price (USD) <span class="text-error">*</span></span>
+                    <span class="label-text font-medium"
+                      >Your Price (USD) <span class="text-error">*</span></span
+                    >
                   </label>
                   <div class="join w-full">
                     <span class="join-item btn btn-disabled">$</span>
@@ -263,7 +322,9 @@ onMounted(() => {
                 <!-- Timeline -->
                 <div class="form-control w-full">
                   <label class="label">
-                    <span class="label-text font-medium">Timeline <span class="text-error">*</span></span>
+                    <span class="label-text font-medium"
+                      >Timeline <span class="text-error">*</span></span
+                    >
                   </label>
                   <input
                     v-model="offerForm.timeline"
@@ -280,7 +341,9 @@ onMounted(() => {
                 <!-- Message -->
                 <div class="form-control w-full">
                   <label class="label">
-                    <span class="label-text font-medium">Message to Customer <span class="text-error">*</span></span>
+                    <span class="label-text font-medium"
+                      >Message to Customer <span class="text-error">*</span></span
+                    >
                   </label>
                   <textarea
                     v-model="offerForm.message"
@@ -289,8 +352,12 @@ onMounted(() => {
                     placeholder="Introduce yourself and explain why you're the best choice for this project..."
                   ></textarea>
                   <label class="label">
-                    <span class="label-text-alt text-base-content/60">{{ offerForm.message.length }} characters (minimum 20)</span>
-                    <span v-if="formErrors.message" class="label-text-alt text-error">{{ formErrors.message }}</span>
+                    <span class="label-text-alt text-base-content/60"
+                      >{{ offerForm.message.length }} characters (minimum 20)</span
+                    >
+                    <span v-if="formErrors.message" class="label-text-alt text-error">{{
+                      formErrors.message
+                    }}</span>
                   </label>
                 </div>
 
@@ -311,15 +378,35 @@ onMounted(() => {
 
           <!-- Cannot Submit Notice -->
           <div v-else-if="!canSubmitOffer && jobRequest.status === 'open'" class="alert alert-info">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6 shrink-0 stroke-current"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
             </svg>
             <span>You have already submitted an offer for this job request.</span>
           </div>
 
           <div v-else-if="jobRequest.status !== 'open'" class="alert alert-warning">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6 shrink-0 stroke-current"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+              />
             </svg>
             <span>This job request is no longer accepting offers.</span>
           </div>

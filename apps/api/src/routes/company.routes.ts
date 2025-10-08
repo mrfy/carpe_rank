@@ -3,9 +3,14 @@ import { companyService } from '../services/company.service.js';
 import {
   updateCompanyProfileSchema,
   companySearchSchema,
-  addSpecializationSchema
+  addSpecializationSchema,
 } from '@carpenters-ranking/shared';
-import { authenticate, requireCompany, optionalAuth, type AuthenticatedRequest } from '../middleware/auth.middleware.js';
+import {
+  authenticate,
+  requireCompany,
+  optionalAuth,
+  type AuthenticatedRequest,
+} from '../middleware/auth.middleware.js';
 
 export async function companyRoutes(fastify: FastifyInstance) {
   /**

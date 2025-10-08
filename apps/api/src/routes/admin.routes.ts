@@ -1,5 +1,9 @@
 import type { FastifyPluginAsync } from 'fastify';
-import { authenticate, requireAdmin, type AuthenticatedRequest } from '../middleware/auth.middleware.js';
+import {
+  authenticate,
+  requireAdmin,
+  type AuthenticatedRequest,
+} from '../middleware/auth.middleware.js';
 import { adminService } from '../services/admin.service.js';
 import { z } from 'zod';
 
@@ -7,7 +11,7 @@ const getUsersQuerySchema = z.object({
   role: z.enum(['customer', 'company', 'admin']).optional(),
 });
 
-export const adminRoutes: FastifyPluginAsync = async (fastify) => {
+export const adminRoutes: FastifyPluginAsync = async fastify => {
   // Get platform statistics
   fastify.get(
     '/stats',

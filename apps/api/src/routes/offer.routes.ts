@@ -1,8 +1,18 @@
 import type { FastifyInstance } from 'fastify';
 import { offerService } from '../services/offer.service.js';
 import { companyService } from '../services/company.service.js';
-import { createOfferSchema, updateOfferSchema, listOffersSchema, acceptOfferSchema } from '@carpenters-ranking/shared';
-import { authenticate, requireCustomer, requireCompany, type AuthenticatedRequest } from '../middleware/auth.middleware.js';
+import {
+  createOfferSchema,
+  updateOfferSchema,
+  listOffersSchema,
+  acceptOfferSchema,
+} from '@carpenters-ranking/shared';
+import {
+  authenticate,
+  requireCustomer,
+  requireCompany,
+  type AuthenticatedRequest,
+} from '../middleware/auth.middleware.js';
 import { customers } from '../db/schema.js';
 import { db } from '../db/index.js';
 import { eq } from 'drizzle-orm';
@@ -103,7 +113,9 @@ export async function offerRoutes(fastify: FastifyInstance) {
       });
 
       if (!customer) {
-        return reply.status(404).send({ code: 'CUSTOMER_NOT_FOUND', message: 'Customer profile not found' });
+        return reply
+          .status(404)
+          .send({ code: 'CUSTOMER_NOT_FOUND', message: 'Customer profile not found' });
       }
 
       const offer = await offerService.acceptOffer(id, customer.id);

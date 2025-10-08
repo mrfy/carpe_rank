@@ -93,16 +93,22 @@ export class CompanyService {
    * Search/list companies with filters
    */
   async searchCompanies(input: CompanySearchInput) {
-    const { page = 1, limit = 10, search, specialization, zipCode, rating, sort = 'best_match' } = input;
+    const {
+      page = 1,
+      limit = 10,
+      search,
+      specialization,
+      zipCode,
+      rating,
+      sort = 'best_match',
+    } = input;
     const offset = (page - 1) * limit;
 
     // Build where conditions
     const conditions = [];
 
     if (search) {
-      conditions.push(
-        ilike(companies.name, `%${search}%`)
-      );
+      conditions.push(ilike(companies.name, `%${search}%`));
     }
 
     if (zipCode) {
@@ -137,10 +143,13 @@ export class CompanyService {
     if (specialization) {
       query = query
         .innerJoin(companySpecializations, eq(companies.id, companySpecializations.companyId))
-        .innerJoin(specializations, and(
-          eq(companySpecializations.specializationId, specializations.id),
-          eq(specializations.slug, specialization)
-        )) as typeof query;
+        .innerJoin(
+          specializations,
+          and(
+            eq(companySpecializations.specializationId, specializations.id),
+            eq(specializations.slug, specialization)
+          )
+        ) as typeof query;
     }
 
     // Apply sorting
@@ -154,7 +163,11 @@ export class CompanyService {
       case 'best_match':
       default:
         // Best match: combination of rating and review count
-        query = query.orderBy(desc(sql`(COALESCE(AVG(${reviews.rating}), 0) * 0.7 + LEAST(COUNT(${reviews.id}), 50) * 0.01)`)) as typeof query;
+        query = query.orderBy(
+          desc(
+            sql`(COALESCE(AVG(${reviews.rating}), 0) * 0.7 + LEAST(COUNT(${reviews.id}), 50) * 0.01)`
+          )
+        ) as typeof query;
         break;
     }
 
@@ -176,10 +189,13 @@ export class CompanyService {
     if (specialization) {
       countQuery
         .innerJoin(companySpecializations, eq(companies.id, companySpecializations.companyId))
-        .innerJoin(specializations, and(
-          eq(companySpecializations.specializationId, specializations.id),
-          eq(specializations.slug, specialization)
-        ));
+        .innerJoin(
+          specializations,
+          and(
+            eq(companySpecializations.specializationId, specializations.id),
+            eq(specializations.slug, specialization)
+          )
+        );
     }
 
     if (conditions.length > 0) {

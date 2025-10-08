@@ -3,7 +3,11 @@ import { ref, reactive, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import DefaultLayout from '../../layouts/DefaultLayout.vue';
 import CompanyCard from '../../components/CompanyCard.vue';
-import { companyApi, type CompanyWithSpecializations, type Specialization } from '../../api/company.api';
+import {
+  companyApi,
+  type CompanyWithSpecializations,
+  type Specialization,
+} from '../../api/company.api';
 
 const route = useRoute();
 const router = useRouter();
@@ -90,7 +94,7 @@ const goToPage = (page: number) => {
 // Watch route query changes
 watch(
   () => route.query,
-  (newQuery) => {
+  newQuery => {
     if (newQuery.search !== filters.search || newQuery.zipCode !== filters.zipCode) {
       filters.search = (newQuery.search as string) || '';
       filters.zipCode = (newQuery.zipCode as string) || '';
@@ -204,16 +208,37 @@ onMounted(() => {
 
       <!-- Error State -->
       <div v-else-if="error" class="alert alert-error">
-        <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="stroke-current shrink-0 h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
         </svg>
         <span>{{ error }}</span>
       </div>
 
       <!-- Empty State -->
       <div v-else-if="companies.length === 0" class="text-center py-12">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto text-base-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-16 w-16 mx-auto text-base-300 mb-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
         </svg>
         <p class="text-xl text-base-content/70 mb-4">No companies found</p>
         <p class="text-base-content/60">Try adjusting your filters or search criteria</p>

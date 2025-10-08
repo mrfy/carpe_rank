@@ -62,11 +62,7 @@ const formattedDate = computed(() => {
             {{ offer.company.name }}
           </RouterLink>
           <div class="mt-1">
-            <RatingStars
-              :rating="offer.company.avgRating"
-              :show-number="true"
-              size="sm"
-            />
+            <RatingStars :rating="offer.company.avgRating" :show-number="true" size="sm" />
             <span class="text-xs text-base-content/60 ml-1">
               ({{ offer.company.totalReviews }} reviews)
             </span>
@@ -96,19 +92,13 @@ const formattedDate = computed(() => {
       </div>
 
       <!-- Date -->
-      <div class="text-xs text-base-content/60 mt-4">
-        Submitted on {{ formattedDate }}
-      </div>
+      <div class="text-xs text-base-content/60 mt-4">Submitted on {{ formattedDate }}</div>
 
       <!-- Actions -->
       <div v-if="offer.status === 'pending'" class="card-actions justify-end mt-4">
         <slot name="actions">
-          <button class="btn btn-outline btn-sm" @click="emit('decline')">
-            Decline
-          </button>
-          <button class="btn btn-success btn-sm" @click="emit('accept')">
-            Accept Offer
-          </button>
+          <button class="btn btn-outline btn-sm" @click="emit('decline')">Decline</button>
+          <button class="btn btn-success btn-sm" @click="emit('accept')">Accept Offer</button>
         </slot>
       </div>
 

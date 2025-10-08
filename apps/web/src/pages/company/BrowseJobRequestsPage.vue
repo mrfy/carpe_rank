@@ -72,10 +72,12 @@ const clearFilters = () => {
 };
 
 const hasActiveFilters = computed(() => {
-  return filters.value.search !== '' ||
-         filters.value.zipCode !== '' ||
-         filters.value.minBudget !== null ||
-         filters.value.maxBudget !== null;
+  return (
+    filters.value.search !== '' ||
+    filters.value.zipCode !== '' ||
+    filters.value.minBudget !== null ||
+    filters.value.maxBudget !== null
+  );
 });
 
 onMounted(() => {
@@ -164,21 +166,39 @@ onMounted(() => {
 
           <!-- Action Buttons -->
           <div class="flex justify-between items-center mt-4">
-            <button
-              v-if="hasActiveFilters"
-              @click="clearFilters"
-              class="btn btn-ghost btn-sm"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            <button v-if="hasActiveFilters" @click="clearFilters" class="btn btn-ghost btn-sm">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4 mr-1"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
               </svg>
               Clear Filters
             </button>
             <div v-else></div>
 
             <button @click="handleSearch" class="btn btn-primary">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 mr-2"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
               </svg>
               Search
             </button>
@@ -191,7 +211,10 @@ onMounted(() => {
         <p class="text-base-content/70">
           <span v-if="loading">Searching...</span>
           <span v-else-if="jobRequests.length > 0">
-            Showing {{ (pagination.page - 1) * pagination.limit + 1 }}-{{ Math.min(pagination.page * pagination.limit, pagination.total) }} of {{ pagination.total }} job requests
+            Showing {{ (pagination.page - 1) * pagination.limit + 1 }}-{{
+              Math.min(pagination.page * pagination.limit, pagination.total)
+            }}
+            of {{ pagination.total }} job requests
           </span>
           <span v-else>No job requests found</span>
         </p>
@@ -212,8 +235,18 @@ onMounted(() => {
 
       <!-- Error State -->
       <div v-else-if="error" class="alert alert-error">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6 shrink-0 stroke-current"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
         </svg>
         <span>{{ error }}</span>
       </div>
@@ -221,8 +254,19 @@ onMounted(() => {
       <!-- Empty State -->
       <div v-else-if="jobRequests.length === 0" class="card bg-base-100 shadow">
         <div class="card-body text-center py-16">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 mx-auto text-base-content/30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-24 w-24 mx-auto text-base-content/30"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            />
           </svg>
           <h3 class="text-xl font-semibold mt-4">No job requests found</h3>
           <p class="text-base-content/70 mt-2">Try adjusting your filters or check back later</p>

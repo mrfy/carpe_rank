@@ -1,5 +1,9 @@
 import type { FastifyPluginAsync } from 'fastify';
-import { authenticate, requireCustomer, type AuthenticatedRequest } from '../middleware/auth.middleware.js';
+import {
+  authenticate,
+  requireCustomer,
+  type AuthenticatedRequest,
+} from '../middleware/auth.middleware.js';
 import { favoriteService } from '../services/favorite.service.js';
 import { z } from 'zod';
 
@@ -7,7 +11,7 @@ const addFavoriteSchema = z.object({
   companyId: z.string().uuid(),
 });
 
-export const favoriteRoutes: FastifyPluginAsync = async (fastify) => {
+export const favoriteRoutes: FastifyPluginAsync = async fastify => {
   // Get all favorites for logged-in customer
   fastify.get(
     '/',

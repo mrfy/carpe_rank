@@ -1,7 +1,11 @@
 import { db } from '../db/index.js';
 import { jobRequests } from '../db/schema.js';
 import { eq, and, desc, sql } from 'drizzle-orm';
-import type { CreateJobRequest, UpdateJobRequest, ListJobRequestsInput } from '@carpenters-ranking/shared';
+import type {
+  CreateJobRequest,
+  UpdateJobRequest,
+  ListJobRequestsInput,
+} from '@carpenters-ranking/shared';
 
 export class JobRequestService {
   /**

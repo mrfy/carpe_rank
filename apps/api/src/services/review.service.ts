@@ -35,10 +35,7 @@ export class ReviewService {
 
       // Check if already reviewed
       const existing = await db.query.reviews.findFirst({
-        where: and(
-          eq(reviews.offerId, data.offerId),
-          eq(reviews.customerId, customerId)
-        ),
+        where: and(eq(reviews.offerId, data.offerId), eq(reviews.customerId, customerId)),
       });
 
       if (existing) {

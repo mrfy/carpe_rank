@@ -72,7 +72,19 @@ export class AuthService {
    * Register new user
    */
   async register(input: RegisterInput) {
-    const { email, password, role, firstName, lastName, companyName, address, city, zipCode, phone, description } = input;
+    const {
+      email,
+      password,
+      role,
+      firstName,
+      lastName,
+      companyName,
+      address,
+      city,
+      zipCode,
+      phone,
+      description,
+    } = input;
 
     // Check if user already exists
     const existingUser = await db.query.users.findFirst({
@@ -87,7 +99,7 @@ export class AuthService {
     const passwordHash = await this.hashPassword(password);
 
     // Create user in transaction
-    const result = await db.transaction(async (tx) => {
+    const result = await db.transaction(async tx => {
       // Insert user
       const [user] = await tx
         .insert(users)

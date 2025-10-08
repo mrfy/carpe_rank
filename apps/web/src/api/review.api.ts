@@ -1,8 +1,4 @@
-import type {
-  CreateReview,
-  ReviewResponse,
-  ReviewStats,
-} from '@carpenters-ranking/shared';
+import type { CreateReview, ReviewResponse, ReviewStats } from '@carpenters-ranking/shared';
 import { apiClient } from './client';
 
 // Extended type for frontend display (with serialized dates)
@@ -26,7 +22,10 @@ export const reviewApi = {
   },
 
   // Get reviews for company
-  getByCompanyId(companyId: string, params?: { page?: number; limit?: number; sort?: 'recent' | 'highest_rated' | 'lowest_rated' }) {
+  getByCompanyId(
+    companyId: string,
+    params?: { page?: number; limit?: number; sort?: 'recent' | 'highest_rated' | 'lowest_rated' }
+  ) {
     return apiClient.get<{
       data: ReviewWithCustomer[];
       pagination: { page: number; limit: number; total: number; totalPages: number };

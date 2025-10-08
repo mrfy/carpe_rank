@@ -39,11 +39,10 @@ const navigateToCategory = (slug: string) => {
     <section class="bg-gradient-to-r from-primary-500 to-primary-600 text-white">
       <div class="container mx-auto px-4 py-20">
         <div class="max-w-4xl mx-auto text-center">
-          <h1 class="text-5xl font-bold mb-6">
-            Find the Perfect Carpenter for Your Project
-          </h1>
+          <h1 class="text-5xl font-bold mb-6">Find the Perfect Carpenter for Your Project</h1>
           <p class="text-xl mb-8 text-primary-50">
-            Connect with skilled carpenters in your area. Compare quotes, read reviews, and hire with confidence.
+            Connect with skilled carpenters in your area. Compare quotes, read reviews, and hire
+            with confidence.
           </p>
 
           <!-- Search Bar -->
@@ -63,9 +62,7 @@ const navigateToCategory = (slug: string) => {
                 class="input input-bordered w-full md:w-32"
                 @keyup.enter="handleSearch"
               />
-              <button class="btn btn-accent" @click="handleSearch">
-                Search Carpenters
-              </button>
+              <button class="btn btn-accent" @click="handleSearch">Search Carpenters</button>
             </div>
           </div>
         </div>
@@ -76,7 +73,13 @@ const navigateToCategory = (slug: string) => {
     <section class="relative py-16 bg-base-100 overflow-hidden">
       <!-- Subtle background pattern -->
       <div class="absolute inset-0 opacity-5">
-        <div class="absolute inset-0" style="background-image: radial-gradient(circle, #0D9488 1px, transparent 1px); background-size: 40px 40px;"></div>
+        <div
+          class="absolute inset-0"
+          style="
+            background-image: radial-gradient(circle, #0d9488 1px, transparent 1px);
+            background-size: 40px 40px;
+          "
+        ></div>
       </div>
 
       <div class="container mx-auto px-4 relative z-10">
@@ -101,7 +104,18 @@ const navigateToCategory = (slug: string) => {
       <!-- Decorative elements -->
       <div class="absolute inset-0 opacity-5">
         <!-- Diagonal lines resembling wood planks -->
-        <div class="absolute top-0 left-0 w-full h-full" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 35px, #0D9488 35px, #0D9488 36px);"></div>
+        <div
+          class="absolute top-0 left-0 w-full h-full"
+          style="
+            background-image: repeating-linear-gradient(
+              45deg,
+              transparent,
+              transparent 35px,
+              #0d9488 35px,
+              #0d9488 36px
+            );
+          "
+        ></div>
       </div>
 
       <div class="container mx-auto px-4 relative z-10">
@@ -109,7 +123,9 @@ const navigateToCategory = (slug: string) => {
 
         <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           <div class="text-center">
-            <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+            <div
+              class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4"
+            >
               1
             </div>
             <h3 class="text-xl font-semibold mb-2">Post Your Project</h3>
@@ -119,7 +135,9 @@ const navigateToCategory = (slug: string) => {
           </div>
 
           <div class="text-center">
-            <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+            <div
+              class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4"
+            >
               2
             </div>
             <h3 class="text-xl font-semibold mb-2">Receive Offers</h3>
@@ -129,7 +147,9 @@ const navigateToCategory = (slug: string) => {
           </div>
 
           <div class="text-center">
-            <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+            <div
+              class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4"
+            >
               3
             </div>
             <h3 class="text-xl font-semibold mb-2">Hire & Review</h3>
@@ -140,9 +160,7 @@ const navigateToCategory = (slug: string) => {
         </div>
 
         <div class="text-center mt-12">
-          <RouterLink to="/register" class="btn btn-primary btn-lg">
-            Get Started Today
-          </RouterLink>
+          <RouterLink to="/register" class="btn btn-primary btn-lg"> Get Started Today </RouterLink>
         </div>
       </div>
     </section>

@@ -55,7 +55,10 @@ export const favoriteService = {
             slug: specializations.slug,
           })
           .from(companySpecializations)
-          .innerJoin(specializations, eq(companySpecializations.specializationId, specializations.id))
+          .innerJoin(
+            specializations,
+            eq(companySpecializations.specializationId, specializations.id)
+          )
           .where(eq(companySpecializations.companyId, company.id));
 
         return {

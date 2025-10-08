@@ -1,5 +1,13 @@
 import { db } from '../db/index.js';
-import { users, customers, companies, jobRequests, reviews, offers, projects } from '../db/schema.js';
+import {
+  users,
+  customers,
+  companies,
+  jobRequests,
+  reviews,
+  offers,
+  projects,
+} from '../db/schema.js';
 import { eq, sql, count, desc } from 'drizzle-orm';
 
 export interface PlatformStats {
@@ -76,7 +84,9 @@ export const adminService = {
   /**
    * Get all users with details
    */
-  async getAllUsers(filters?: { role?: 'customer' | 'company' | 'admin' }): Promise<UserWithDetails[]> {
+  async getAllUsers(filters?: {
+    role?: 'customer' | 'company' | 'admin';
+  }): Promise<UserWithDetails[]> {
     let query = db
       .select({
         user: users,
@@ -94,7 +104,7 @@ export const adminService = {
 
     const results = await query;
 
-    return results.map((result) => ({
+    return results.map(result => ({
       id: result.user.id,
       email: result.user.email,
       role: result.user.role,

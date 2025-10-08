@@ -1,8 +1,4 @@
-import type {
-  CreateProject,
-  UpdateProject,
-  ProjectResponse,
-} from '@carpenters-ranking/shared';
+import type { CreateProject, UpdateProject, ProjectResponse } from '@carpenters-ranking/shared';
 import { apiClient } from './client';
 
 // Extended type for frontend display (with serialized dates)
@@ -40,7 +36,7 @@ export const projectApi = {
   // Upload project images
   uploadImages(files: File[]) {
     const formData = new FormData();
-    files.forEach((file) => {
+    files.forEach(file => {
       formData.append('files', file);
     });
 

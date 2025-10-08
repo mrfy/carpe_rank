@@ -2,7 +2,11 @@
 import { ref, computed, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import DefaultLayout from '../../layouts/DefaultLayout.vue';
-import { jobRequestApi, type UpdateJobRequestData, type JobRequest } from '../../api/jobRequest.api';
+import {
+  jobRequestApi,
+  type UpdateJobRequestData,
+  type JobRequest,
+} from '../../api/jobRequest.api';
 import { useAuthStore } from '../../stores/auth.store';
 
 const route = useRoute();
@@ -61,9 +65,11 @@ const loadJobRequest = async () => {
 
 // Validation
 const isValid = computed(() => {
-  return formData.value.title.trim().length > 0 &&
-         formData.value.description.trim().length > 0 &&
-         formData.value.zipCode.trim().length >= 5;
+  return (
+    formData.value.title.trim().length > 0 &&
+    formData.value.description.trim().length > 0 &&
+    formData.value.zipCode.trim().length >= 5
+  );
 });
 
 // File handling
@@ -77,7 +83,7 @@ const handleFileSelect = (event: Event) => {
   // Create preview URLs
   files.forEach(file => {
     const reader = new FileReader();
-    reader.onload = (e) => {
+    reader.onload = e => {
       if (e.target?.result) {
         imagePreviewUrls.value.push(e.target.result as string);
       }
@@ -151,8 +157,19 @@ onMounted(() => {
         <div class="mb-8">
           <div class="flex items-center gap-4 mb-4">
             <button @click="cancelEdit" class="btn btn-ghost btn-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 19l-7-7 7-7"
+                />
               </svg>
               Back
             </button>
@@ -163,8 +180,18 @@ onMounted(() => {
 
         <!-- Error Alert -->
         <div v-if="error" class="alert alert-error mb-6">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6 shrink-0 stroke-current"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
           </svg>
           <span>{{ error }}</span>
         </div>
@@ -176,7 +203,9 @@ onMounted(() => {
               <!-- Title -->
               <div class="form-control w-full">
                 <label class="label">
-                  <span class="label-text font-medium">Project Title <span class="text-error">*</span></span>
+                  <span class="label-text font-medium"
+                    >Project Title <span class="text-error">*</span></span
+                  >
                 </label>
                 <input
                   v-model="formData.title"
@@ -186,14 +215,18 @@ onMounted(() => {
                   maxlength="200"
                 />
                 <label class="label">
-                  <span class="label-text-alt text-base-content/60">{{ formData.title.length }}/200 characters</span>
+                  <span class="label-text-alt text-base-content/60"
+                    >{{ formData.title.length }}/200 characters</span
+                  >
                 </label>
               </div>
 
               <!-- Description -->
               <div class="form-control w-full">
                 <label class="label">
-                  <span class="label-text font-medium">Description <span class="text-error">*</span></span>
+                  <span class="label-text font-medium"
+                    >Description <span class="text-error">*</span></span
+                  >
                 </label>
                 <textarea
                   v-model="formData.description"
@@ -202,7 +235,9 @@ onMounted(() => {
                   maxlength="2000"
                 ></textarea>
                 <label class="label">
-                  <span class="label-text-alt text-base-content/60">{{ formData.description.length }}/2000 characters</span>
+                  <span class="label-text-alt text-base-content/60"
+                    >{{ formData.description.length }}/2000 characters</span
+                  >
                 </label>
               </div>
 
@@ -222,7 +257,9 @@ onMounted(() => {
 
                 <div class="form-control">
                   <label class="label">
-                    <span class="label-text font-medium">Zip Code <span class="text-error">*</span></span>
+                    <span class="label-text font-medium"
+                      >Zip Code <span class="text-error">*</span></span
+                    >
                   </label>
                   <input
                     v-model="formData.zipCode"
@@ -251,7 +288,9 @@ onMounted(() => {
                   />
                 </div>
                 <label class="label">
-                  <span class="label-text-alt text-base-content/60">This helps carpenters provide accurate quotes</span>
+                  <span class="label-text-alt text-base-content/60"
+                    >This helps carpenters provide accurate quotes</span
+                  >
                 </label>
               </div>
 
@@ -261,10 +300,23 @@ onMounted(() => {
 
                 <!-- File Upload -->
                 <div class="form-control">
-                  <label class="label cursor-pointer border-2 border-dashed border-base-300 rounded-lg p-8 hover:border-primary transition-colors">
+                  <label
+                    class="label cursor-pointer border-2 border-dashed border-base-300 rounded-lg p-8 hover:border-primary transition-colors"
+                  >
                     <div class="text-center w-full">
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto text-base-content/30 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-16 w-16 mx-auto text-base-content/30 mb-4"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                        />
                       </svg>
                       <p class="font-medium mb-2">Click to upload or drag and drop</p>
                       <p class="text-sm text-base-content/60">PNG, JPG, WEBP up to 10MB each</p>
@@ -280,12 +332,11 @@ onMounted(() => {
                 </div>
 
                 <!-- Image Previews -->
-                <div v-if="imagePreviewUrls.length > 0" class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
-                  <div
-                    v-for="(url, index) in imagePreviewUrls"
-                    :key="index"
-                    class="relative group"
-                  >
+                <div
+                  v-if="imagePreviewUrls.length > 0"
+                  class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6"
+                >
+                  <div v-for="(url, index) in imagePreviewUrls" :key="index" class="relative group">
                     <img
                       :src="url"
                       :alt="`Preview ${index + 1}`"
@@ -306,12 +357,7 @@ onMounted(() => {
 
         <!-- Action Buttons -->
         <div class="flex justify-between items-center mt-8">
-          <button
-            @click="cancelEdit"
-            class="btn btn-ghost"
-          >
-            Cancel
-          </button>
+          <button @click="cancelEdit" class="btn btn-ghost">Cancel</button>
 
           <button
             @click="updateJobRequest"

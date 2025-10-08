@@ -2,7 +2,15 @@
 import { computed } from 'vue';
 
 interface Props {
-  status: 'open' | 'in_progress' | 'completed' | 'cancelled' | 'pending' | 'accepted' | 'declined' | 'withdrawn';
+  status:
+    | 'open'
+    | 'in_progress'
+    | 'completed'
+    | 'cancelled'
+    | 'pending'
+    | 'accepted'
+    | 'declined'
+    | 'withdrawn';
   size?: 'sm' | 'md' | 'lg';
 }
 
@@ -28,10 +36,7 @@ const badgeConfig = computed(() => {
 <template>
   <span
     class="badge"
-    :class="[
-      badgeConfig.class,
-      { 'badge-sm': size === 'sm', 'badge-lg': size === 'lg' },
-    ]"
+    :class="[badgeConfig.class, { 'badge-sm': size === 'sm', 'badge-lg': size === 'lg' }]"
   >
     {{ badgeConfig.label }}
   </span>

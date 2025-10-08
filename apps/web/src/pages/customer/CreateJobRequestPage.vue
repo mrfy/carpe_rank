@@ -42,10 +42,12 @@ const selectedCategory = ref<string | null>(null);
 // Validation
 const canProceedStep1 = computed(() => selectedCategory.value !== null);
 const canProceedStep2 = computed(() => {
-  return formData.value.title.trim().length > 0 &&
-         formData.value.description.trim().length > 0 &&
-         formData.value.location.trim().length > 0 &&
-         formData.value.zipCode.trim().length >= 5;
+  return (
+    formData.value.title.trim().length > 0 &&
+    formData.value.description.trim().length > 0 &&
+    formData.value.location.trim().length > 0 &&
+    formData.value.zipCode.trim().length >= 5
+  );
 });
 
 // Step navigation
@@ -87,7 +89,7 @@ const handleFileSelect = (event: Event) => {
   // Create preview URLs
   files.forEach(file => {
     const reader = new FileReader();
-    reader.onload = (e) => {
+    reader.onload = e => {
       if (e.target?.result) {
         imagePreviewUrls.value.push(e.target.result as string);
       }
@@ -146,7 +148,9 @@ const submitJobRequest = async () => {
           >
             <div
               class="w-12 h-12 rounded-full flex items-center justify-center font-bold transition-colors mb-2"
-              :class="currentStep >= step ? 'bg-primary text-white' : 'bg-base-300 text-base-content/50'"
+              :class="
+                currentStep >= step ? 'bg-primary text-white' : 'bg-base-300 text-base-content/50'
+              "
             >
               {{ step }}
             </div>
@@ -170,8 +174,18 @@ const submitJobRequest = async () => {
 
       <!-- Error Alert -->
       <div v-if="error" class="alert alert-error mb-6">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6 shrink-0 stroke-current"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
         </svg>
         <span>{{ error }}</span>
       </div>
@@ -188,7 +202,11 @@ const submitJobRequest = async () => {
                 :key="category.id"
                 @click="selectCategory(category.id)"
                 class="card bg-base-100 border-2 transition-all hover:shadow-md"
-                :class="selectedCategory === category.id ? 'border-primary shadow-md' : 'border-base-300 hover:border-primary/50'"
+                :class="
+                  selectedCategory === category.id
+                    ? 'border-primary shadow-md'
+                    : 'border-base-300 hover:border-primary/50'
+                "
               >
                 <div class="card-body items-center text-center p-6">
                   <div class="text-5xl mb-3">{{ category.icon }}</div>
@@ -205,7 +223,9 @@ const submitJobRequest = async () => {
               <!-- Title -->
               <div class="form-control">
                 <label class="label">
-                  <span class="label-text font-medium">Project Title <span class="text-error">*</span></span>
+                  <span class="label-text font-medium"
+                    >Project Title <span class="text-error">*</span></span
+                  >
                 </label>
                 <input
                   v-model="formData.title"
@@ -215,14 +235,18 @@ const submitJobRequest = async () => {
                   maxlength="200"
                 />
                 <label class="label">
-                  <span class="label-text-alt text-base-content/60">{{ formData.title.length }}/200 characters</span>
+                  <span class="label-text-alt text-base-content/60"
+                    >{{ formData.title.length }}/200 characters</span
+                  >
                 </label>
               </div>
 
               <!-- Description -->
               <div class="form-control w-full">
                 <label class="label">
-                  <span class="label-text font-medium">Description <span class="text-error">*</span></span>
+                  <span class="label-text font-medium"
+                    >Description <span class="text-error">*</span></span
+                  >
                 </label>
                 <textarea
                   v-model="formData.description"
@@ -231,7 +255,9 @@ const submitJobRequest = async () => {
                   maxlength="2000"
                 ></textarea>
                 <label class="label">
-                  <span class="label-text-alt text-base-content/60">{{ formData.description.length }}/2000 characters</span>
+                  <span class="label-text-alt text-base-content/60"
+                    >{{ formData.description.length }}/2000 characters</span
+                  >
                 </label>
               </div>
 
@@ -239,7 +265,9 @@ const submitJobRequest = async () => {
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="form-control">
                   <label class="label">
-                    <span class="label-text font-medium">Location <span class="text-error">*</span></span>
+                    <span class="label-text font-medium"
+                      >Location <span class="text-error">*</span></span
+                    >
                   </label>
                   <input
                     v-model="formData.location"
@@ -251,7 +279,9 @@ const submitJobRequest = async () => {
 
                 <div class="form-control">
                   <label class="label">
-                    <span class="label-text font-medium">Zip Code <span class="text-error">*</span></span>
+                    <span class="label-text font-medium"
+                      >Zip Code <span class="text-error">*</span></span
+                    >
                   </label>
                   <input
                     v-model="formData.zipCode"
@@ -280,7 +310,9 @@ const submitJobRequest = async () => {
                   />
                 </div>
                 <label class="label">
-                  <span class="label-text-alt text-base-content/60">This helps carpenters provide accurate quotes</span>
+                  <span class="label-text-alt text-base-content/60"
+                    >This helps carpenters provide accurate quotes</span
+                  >
                 </label>
               </div>
             </div>
@@ -293,10 +325,23 @@ const submitJobRequest = async () => {
 
             <!-- File Upload -->
             <div class="form-control">
-              <label class="label cursor-pointer border-2 border-dashed border-base-300 rounded-lg p-8 hover:border-primary transition-colors">
+              <label
+                class="label cursor-pointer border-2 border-dashed border-base-300 rounded-lg p-8 hover:border-primary transition-colors"
+              >
                 <div class="text-center w-full">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto text-base-content/30 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-16 w-16 mx-auto text-base-content/30 mb-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    />
                   </svg>
                   <p class="font-medium mb-2">Click to upload or drag and drop</p>
                   <p class="text-sm text-base-content/60">PNG, JPG, WEBP up to 10MB each</p>
@@ -312,12 +357,11 @@ const submitJobRequest = async () => {
             </div>
 
             <!-- Image Previews -->
-            <div v-if="imagePreviewUrls.length > 0" class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
-              <div
-                v-for="(url, index) in imagePreviewUrls"
-                :key="index"
-                class="relative group"
-              >
+            <div
+              v-if="imagePreviewUrls.length > 0"
+              class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6"
+            >
+              <div v-for="(url, index) in imagePreviewUrls" :key="index" class="relative group">
                 <img
                   :src="url"
                   :alt="`Preview ${index + 1}`"
@@ -338,13 +382,20 @@ const submitJobRequest = async () => {
       <!-- Navigation Buttons -->
       <div class="flex justify-between items-center mt-8">
         <!-- Back Button -->
-        <button
-          v-if="currentStep > 1"
-          @click="prevStep"
-          class="btn btn-ghost"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        <button v-if="currentStep > 1" @click="prevStep" class="btn btn-ghost">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 mr-2"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 19l-7-7 7-7"
+            />
           </svg>
           Back
         </button>
@@ -358,8 +409,19 @@ const submitJobRequest = async () => {
           :disabled="currentStep === 1 ? !canProceedStep1 : !canProceedStep2"
         >
           Next
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 ml-2"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5l7 7-7 7"
+            />
           </svg>
         </button>
         <button

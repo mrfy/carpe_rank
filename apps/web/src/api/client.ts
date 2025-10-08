@@ -12,8 +12,8 @@ export const apiClient = axios.create({
 
 // Response interceptor for error handling
 apiClient.interceptors.response.use(
-  (response) => response,
-  async (error) => {
+  response => response,
+  async error => {
     const originalRequest = error.config;
 
     // Don't retry if:

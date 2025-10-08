@@ -12,10 +12,7 @@ export interface AuthenticatedRequest extends FastifyRequest {
 /**
  * Middleware to verify JWT access token from cookies
  */
-export async function authenticate(
-  request: AuthenticatedRequest,
-  reply: FastifyReply
-) {
+export async function authenticate(request: AuthenticatedRequest, reply: FastifyReply) {
   try {
     // Get token from cookie
     const token = request.cookies.access_token;
@@ -68,40 +65,28 @@ export function requireRole(...roles: Array<'customer' | 'company' | 'admin'>) {
 /**
  * Middleware to check if user is a customer
  */
-export async function requireCustomer(
-  request: AuthenticatedRequest,
-  reply: FastifyReply
-) {
+export async function requireCustomer(request: AuthenticatedRequest, reply: FastifyReply) {
   return requireRole('customer')(request, reply);
 }
 
 /**
  * Middleware to check if user is a company
  */
-export async function requireCompany(
-  request: AuthenticatedRequest,
-  reply: FastifyReply
-) {
+export async function requireCompany(request: AuthenticatedRequest, reply: FastifyReply) {
   return requireRole('company')(request, reply);
 }
 
 /**
  * Middleware to check if user is an admin
  */
-export async function requireAdmin(
-  request: AuthenticatedRequest,
-  reply: FastifyReply
-) {
+export async function requireAdmin(request: AuthenticatedRequest, reply: FastifyReply) {
   return requireRole('admin')(request, reply);
 }
 
 /**
  * Optional authentication - doesn't fail if no token
  */
-export async function optionalAuth(
-  request: AuthenticatedRequest,
-  reply: FastifyReply
-) {
+export async function optionalAuth(request: AuthenticatedRequest, reply: FastifyReply) {
   try {
     const token = request.cookies.access_token;
 

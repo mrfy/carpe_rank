@@ -126,7 +126,7 @@ const handleImageUpload = async (event: Event) => {
 
       // Convert to base64 for preview (in production, you'd upload to server)
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = e => {
         const result = e.target?.result as string;
         images.value.push(result);
       };
@@ -173,8 +173,18 @@ onMounted(() => {
 
       <!-- Error State -->
       <div v-else-if="error" class="alert alert-error">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6 shrink-0 stroke-current"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
         </svg>
         <span>{{ error }}</span>
       </div>
@@ -221,7 +231,11 @@ onMounted(() => {
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     class="h-12 w-12"
-                    :class="star <= (hoverRating || rating) ? 'text-warning fill-warning' : 'text-base-300'"
+                    :class="
+                      star <= (hoverRating || rating)
+                        ? 'text-warning fill-warning'
+                        : 'text-base-300'
+                    "
                     viewBox="0 0 24 24"
                     stroke="currentColor"
                   >
@@ -253,7 +267,9 @@ onMounted(() => {
             ></textarea>
             <div class="flex justify-between text-sm text-base-content/70 mt-2">
               <span>{{ comment.length }}/1000 characters</span>
-              <span v-if="comment.length < 10" class="text-error">Minimum 10 characters required</span>
+              <span v-if="comment.length < 10" class="text-error"
+                >Minimum 10 characters required</span
+              >
             </div>
           </div>
         </div>
@@ -262,7 +278,9 @@ onMounted(() => {
         <div class="card bg-base-100 shadow">
           <div class="card-body">
             <h3 class="card-title mb-4">Photos (Optional)</h3>
-            <p class="text-sm text-base-content/70 mb-4">Add up to 5 photos to showcase the completed work</p>
+            <p class="text-sm text-base-content/70 mb-4">
+              Add up to 5 photos to showcase the completed work
+            </p>
 
             <!-- Image Preview -->
             <div v-if="images.length > 0" class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4">
@@ -281,8 +299,19 @@ onMounted(() => {
             <!-- Upload Button -->
             <div v-if="images.length < 5">
               <label class="btn btn-outline btn-primary">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5 mr-2"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  />
                 </svg>
                 <span v-if="uploadingImage">Uploading...</span>
                 <span v-else>Add Photos</span>
@@ -295,19 +324,16 @@ onMounted(() => {
                   :disabled="uploadingImage || images.length >= 5"
                 />
               </label>
-              <p class="text-xs text-base-content/70 mt-2">{{ 5 - images.length }} photos remaining</p>
+              <p class="text-xs text-base-content/70 mt-2">
+                {{ 5 - images.length }} photos remaining
+              </p>
             </div>
           </div>
         </div>
 
         <!-- Action Buttons -->
         <div class="flex gap-4 justify-end">
-          <button
-            type="button"
-            @click="router.back()"
-            class="btn btn-ghost"
-            :disabled="submitting"
-          >
+          <button type="button" @click="router.back()" class="btn btn-ghost" :disabled="submitting">
             Cancel
           </button>
           <button

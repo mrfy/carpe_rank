@@ -46,8 +46,18 @@ onMounted(() => {
 
       <!-- Error State -->
       <div v-else-if="error" class="alert alert-error">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6 shrink-0 stroke-current"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
         </svg>
         <span>{{ error }}</span>
       </div>
@@ -58,24 +68,9 @@ onMounted(() => {
         <div class="mb-8">
           <h2 class="text-2xl font-bold mb-4">User Statistics</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <StatsCard
-              title="Total Users"
-              :value="stats.totalUsers"
-              icon="👥"
-              color="primary"
-            />
-            <StatsCard
-              title="Customers"
-              :value="stats.totalCustomers"
-              icon="🧑"
-              color="info"
-            />
-            <StatsCard
-              title="Companies"
-              :value="stats.totalCompanies"
-              icon="🏢"
-              color="success"
-            />
+            <StatsCard title="Total Users" :value="stats.totalUsers" icon="👥" color="primary" />
+            <StatsCard title="Customers" :value="stats.totalCustomers" icon="🧑" color="info" />
+            <StatsCard title="Companies" :value="stats.totalCompanies" icon="🏢" color="success" />
             <StatsCard
               title="Average Rating"
               :value="stats.averageRating.toFixed(1)"
@@ -101,12 +96,7 @@ onMounted(() => {
               icon="🔓"
               color="info"
             />
-            <StatsCard
-              title="Total Offers"
-              :value="stats.totalOffers"
-              icon="💼"
-              color="success"
-            />
+            <StatsCard title="Total Offers" :value="stats.totalOffers" icon="💼" color="success" />
             <StatsCard
               title="Total Reviews"
               :value="stats.totalReviews"
@@ -138,12 +128,20 @@ onMounted(() => {
               <p class="text-base-content/70 mb-4">
                 View, manage, and moderate all users on the platform
               </p>
-              <button
-                @click="router.push('/admin/users')"
-                class="btn btn-primary"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+              <button @click="router.push('/admin/users')" class="btn btn-primary">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+                  />
                 </svg>
                 Manage Users
               </button>
