@@ -73,7 +73,7 @@ const handleLogout = async () => {
               </div>
               <ul
                 tabindex="0"
-                class="dropdown-content menu menu-sm mt-3 z-[1] p-2 shadow-lg bg-base-100 rounded-box w-52 border border-base-200"
+                class="dropdown-content menu menu-sm mt-3 z-[1] p-2 shadow-lg bg-white rounded-box w-52 border border-base-200"
               >
                 <li class="menu-title px-4 py-2">
                   <span class="text-xs font-normal text-base-content/70">{{

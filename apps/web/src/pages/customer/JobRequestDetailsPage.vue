@@ -242,7 +242,7 @@ onMounted(() => {
         <!-- Main Content -->
         <div class="lg:col-span-2 space-y-6">
           <!-- Job Request Details Card -->
-          <div class="card bg-base-100 shadow">
+          <div class="card bg-white shadow">
             <div class="card-body">
               <h2 class="card-title text-2xl mb-4">Project Details</h2>
 
@@ -279,7 +279,7 @@ onMounted(() => {
           </div>
 
           <!-- Offers Section -->
-          <div class="card bg-base-100 shadow">
+          <div class="card bg-white shadow">
             <div class="card-body">
               <div class="flex items-center justify-between mb-6">
                 <h2 class="card-title text-2xl">
@@ -376,7 +376,7 @@ onMounted(() => {
         <!-- Sidebar -->
         <div class="space-y-6">
           <!-- Actions Card -->
-          <div class="card bg-base-100 shadow">
+          <div class="card bg-white shadow">
             <div class="card-body">
               <h3 class="card-title text-lg mb-4">Actions</h3>
               <div class="space-y-2">
@@ -448,7 +448,7 @@ onMounted(() => {
           </div>
 
           <!-- Summary Card -->
-          <div class="card bg-base-100 shadow">
+          <div class="card bg-white shadow">
             <div class="card-body">
               <h3 class="card-title text-lg mb-4">Summary</h3>
               <div class="space-y-4">

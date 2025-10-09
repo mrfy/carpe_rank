@@ -191,7 +191,7 @@ onMounted(() => {
         </div>
 
         <!-- Form Card -->
-        <div class="card bg-base-100 shadow-lg">
+        <div class="card bg-white shadow-lg">
           <div class="card-body">
             <div class="space-y-6">
               <!-- Title -->

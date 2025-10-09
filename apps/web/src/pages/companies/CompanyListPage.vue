@@ -117,7 +117,7 @@ onMounted(() => {
       </div>
 
       <!-- Search & Filters -->
-      <div class="card bg-base-100 shadow-md mb-8">
+      <div class="card bg-white shadow-md mb-8">
         <div class="card-body">
           <h2 class="card-title mb-4">Search & Filter</h2>
 

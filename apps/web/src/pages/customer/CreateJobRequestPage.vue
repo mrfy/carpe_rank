@@ -193,7 +193,7 @@ const submitJobRequest = async () => {
       </div>
 
       <!-- Step Content -->
-      <div class="card bg-base-100 shadow-lg">
+      <div class="card bg-white shadow-lg">
         <div class="card-body">
           <!-- Step 1: Category Selection -->
           <div v-if="currentStep === 1">
@@ -203,7 +203,7 @@ const submitJobRequest = async () => {
                 v-for="category in categories"
                 :key="category.id"
                 @click="selectCategory(category.id)"
-                class="card bg-base-100 border-2 transition-all hover:shadow-md"
+                class="card bg-white border-2 transition-all hover:shadow-md"
                 :class="
                   selectedCategory === category.id
                     ? 'border-primary shadow-md'

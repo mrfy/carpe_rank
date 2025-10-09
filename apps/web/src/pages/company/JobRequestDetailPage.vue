@@ -196,7 +196,7 @@ onMounted(() => {
         <!-- Main Content -->
         <div class="lg:col-span-2 space-y-6">
           <!-- Job Request Details -->
-          <div class="card bg-base-100 shadow">
+          <div class="card bg-white shadow">
             <div class="card-body">
               <div class="flex items-start justify-between mb-4">
                 <div>
@@ -268,7 +268,7 @@ onMounted(() => {
           </div>
 
           <!-- Existing Offers -->
-          <div v-if="hasExistingOffer" class="card bg-base-100 shadow">
+          <div v-if="hasExistingOffer" class="card bg-white shadow">
             <div class="card-body">
               <h2 class="card-title text-2xl mb-4">Your Offer</h2>
               <div
@@ -371,7 +371,7 @@ onMounted(() => {
           </div>
 
           <!-- Offer Submission Form -->
-          <div v-if="canSubmitOffer" class="card bg-base-100 shadow">
+          <div v-if="canSubmitOffer" class="card bg-white shadow">
             <div class="card-body">
               <h2 class="card-title text-2xl mb-6">Submit Your Offer</h2>
 
@@ -498,7 +498,7 @@ onMounted(() => {
         <!-- Sidebar -->
         <div class="space-y-6">
           <!-- Customer Info -->
-          <div class="card bg-base-100 shadow">
+          <div class="card bg-white shadow">
             <div class="card-body">
               <h3 class="card-title text-lg mb-3">Customer Information</h3>
               <div class="space-y-2">
@@ -524,7 +524,7 @@ onMounted(() => {
           </div>
 
           <!-- Job Details -->
-          <div class="card bg-base-100 shadow">
+          <div class="card bg-white shadow">
             <div class="card-body">
               <h3 class="card-title text-lg mb-3">Job Details</h3>
               <div class="space-y-3">

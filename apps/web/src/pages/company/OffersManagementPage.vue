@@ -86,7 +86,7 @@ onMounted(() => {
 
       <!-- Stats Cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div class="card bg-base-100 shadow">
+        <div class="card bg-white shadow">
           <div class="card-body">
             <div class="flex items-center justify-between">
               <div>
@@ -113,7 +113,7 @@ onMounted(() => {
           </div>
         </div>
 
-        <div class="card bg-base-100 shadow">
+        <div class="card bg-white shadow">
           <div class="card-body">
             <div class="flex items-center justify-between">
               <div>
@@ -140,7 +140,7 @@ onMounted(() => {
           </div>
         </div>
 
-        <div class="card bg-base-100 shadow">
+        <div class="card bg-white shadow">
           <div class="card-body">
             <div class="flex items-center justify-between">
               <div>
@@ -217,7 +217,7 @@ onMounted(() => {
       </div>
 
       <!-- Empty State -->
-      <div v-else-if="displayedOffers.length === 0" class="card bg-base-100 shadow">
+      <div v-else-if="displayedOffers.length === 0" class="card bg-white shadow">
         <div class="card-body text-center py-16">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -256,7 +256,7 @@ onMounted(() => {
         <div
           v-for="offer in displayedOffers"
           :key="offer.id"
-          class="card bg-base-100 shadow-xl hover:shadow-2xl transition-all duration-200 border border-base-200"
+          class="card bg-white shadow-xl hover:shadow-2xl transition-all duration-200 border border-base-200"
         >
           <div class="card-body p-6">
             <!-- Header -->

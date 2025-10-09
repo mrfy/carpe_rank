@@ -179,7 +179,7 @@ onMounted(() => {
 
         <form @submit.prevent="handleSubmit" class="space-y-8">
           <!-- Basic Information -->
-          <div class="card bg-base-100 shadow-xl border border-base-200">
+          <div class="card bg-white shadow-xl border border-base-200">
             <div class="card-body p-8">
               <h2 class="card-title text-2xl mb-6">Basic Information</h2>
 
@@ -337,7 +337,7 @@ onMounted(() => {
           </div>
 
           <!-- Specializations -->
-          <div class="card bg-base-100 shadow-xl border border-base-200">
+          <div class="card bg-white shadow-xl border border-base-200">
             <div class="card-body p-8">
               <h2 class="card-title text-2xl mb-2">Specializations</h2>
               <p class="text-base-content/70 mb-6">Select the services your company provides</p>
@@ -348,7 +348,7 @@ onMounted(() => {
                   :key="spec.id"
                   type="button"
                   @click="toggleSpecialization(spec.id)"
-                  class="card bg-base-100 border-2 transition-all hover:shadow-lg cursor-pointer hover:scale-105"
+                  class="card bg-white border-2 transition-all hover:shadow-lg cursor-pointer hover:scale-105"
                   :class="
                     selectedSpecializations.includes(spec.id)
                       ? 'border-primary bg-primary/5 shadow-md'

@@ -235,7 +235,7 @@ onMounted(() => {
 
       <!-- Loading State -->
       <div v-if="loading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div v-for="n in 6" :key="n" class="card bg-base-100 shadow">
+        <div v-for="n in 6" :key="n" class="card bg-white shadow">
           <div class="card-body">
             <div class="animate-pulse space-y-4">
               <div class="h-48 bg-base-300 rounded"></div>
@@ -247,7 +247,7 @@ onMounted(() => {
       </div>
 
       <!-- Empty State -->
-      <div v-else-if="projects.length === 0" class="card bg-base-100 shadow">
+      <div v-else-if="projects.length === 0" class="card bg-white shadow">
         <div class="card-body text-center py-16">
           <svg
             xmlns="http://www.w3.org/2000/svg"

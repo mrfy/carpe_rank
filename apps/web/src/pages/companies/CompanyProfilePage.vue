@@ -93,7 +93,7 @@ const loadCompany = async () => {
       companyApi.getStats(companyId.value),
     ]);
     company.value = companyResponse.data.company;
-    stats.value = statsResponse.data.stats;
+    stats.value = statsResponse;
   } catch (err: any) {
     error.value = err.response?.data?.message || 'Failed to load company';
   } finally {
@@ -123,7 +123,7 @@ const loadReviews = async (forceReload = false) => {
       reviewApi.getStats(companyId.value),
     ]);
     reviews.value = reviewsResponse.data.data;
-    reviewStats.value = statsResponse.data.data;
+    reviewStats.value = statsResponse;
   } catch (err: any) {
     console.error('Failed to load reviews:', err);
   } finally {
@@ -330,7 +330,7 @@ onMounted(() => {
       </div>
 
       <!-- Tabs Navigation -->
-      <div class="border-b border-base-200 bg-base-100 sticky top-16 z-10">
+      <div class="border-b border-base-200 bg-white sticky top-16 z-10">
         <div class="container mx-auto px-4">
           <div class="flex gap-8">
             <button
@@ -377,7 +377,7 @@ onMounted(() => {
           <!-- Main Content -->
           <div class="lg:col-span-2 space-y-6">
             <!-- About -->
-            <div class="card bg-base-100 shadow">
+            <div class="card bg-white shadow">
               <div class="card-body">
                 <h2 class="card-title text-2xl">About</h2>
                 <p class="text-base-content/80 whitespace-pre-line">
@@ -387,7 +387,7 @@ onMounted(() => {
             </div>
 
             <!-- Contact Information -->
-            <div class="card bg-base-100 shadow">
+            <div class="card bg-white shadow">
               <div class="card-body">
                 <h2 class="card-title text-2xl mb-4">Contact Information</h2>
                 <div class="space-y-3">
@@ -444,7 +444,7 @@ onMounted(() => {
           <!-- Sidebar -->
           <div class="space-y-6">
             <!-- Quick Stats -->
-            <div class="card bg-base-100 shadow">
+            <div class="card bg-white shadow">
               <div class="card-body">
                 <h3 class="card-title text-lg mb-4">Quick Stats</h3>
                 <div class="space-y-4">
@@ -486,7 +486,7 @@ onMounted(() => {
             </div>
 
             <!-- Specializations -->
-            <div class="card bg-base-100 shadow">
+            <div class="card bg-white shadow">
               <div class="card-body">
                 <h3 class="card-title text-lg mb-4">Specializations</h3>
                 <div class="flex flex-wrap gap-2">
@@ -595,7 +595,7 @@ onMounted(() => {
 
             <!-- Rating Breakdown Sidebar -->
             <div v-if="reviewStats && reviews.length > 0" class="space-y-6">
-              <div class="card bg-base-100 shadow">
+              <div class="card bg-white shadow">
                 <div class="card-body">
                   <h3 class="card-title text-lg mb-4">Rating Breakdown</h3>
 

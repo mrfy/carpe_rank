@@ -16,7 +16,7 @@ const loadStats = async () => {
   error.value = null;
   try {
     const response = await adminApi.getStats();
-    stats.value = response.data.data;
+    stats.value = response;
   } catch (err: any) {
     error.value = err.response?.data?.message || 'Failed to load statistics';
   } finally {
@@ -122,7 +122,7 @@ onMounted(() => {
         <!-- Quick Actions -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <!-- User Management -->
-          <div class="card bg-base-100 shadow-xl">
+          <div class="card bg-white shadow-xl">
             <div class="card-body">
               <h2 class="card-title text-2xl mb-4">User Management</h2>
               <p class="text-base-content/70 mb-4">

@@ -40,7 +40,7 @@ const formattedDate = computed(() => {
 </script>
 
 <template>
-  <div class="card bg-base-100 shadow-md hover:shadow-lg transition-shadow">
+  <div class="card bg-white shadow-md hover:shadow-lg transition-shadow">
     <div class="card-body">
       <!-- Title and Status -->
       <div class="flex items-start justify-between gap-4">

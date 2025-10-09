@@ -33,8 +33,8 @@ const loadDashboardData = async () => {
     // Load company stats
     if (authStore.user?.company?.id) {
       const statsResponse = await companyApi.getStats(authStore.user.company.id);
-      stats.value.avgRating = statsResponse.stats.avgRating || 0;
-      stats.value.totalReviews = statsResponse.stats.totalReviews || 0;
+      stats.value.avgRating = statsResponse.avgRating || 0;
+      stats.value.totalReviews = statsResponse.totalReviews || 0;
     }
 
     // Load offers
@@ -130,7 +130,7 @@ onMounted(() => {
           <!-- Main Content -->
           <div class="lg:col-span-2 space-y-6">
             <!-- Available Job Requests -->
-            <div class="card bg-base-100 shadow">
+            <div class="card bg-white shadow">
               <div class="card-body">
                 <div class="flex items-center justify-between mb-4">
                   <h2 class="card-title text-2xl">Available Opportunities</h2>
@@ -201,7 +201,7 @@ onMounted(() => {
             </div>
 
             <!-- Recent Offers -->
-            <div class="card bg-base-100 shadow">
+            <div class="card bg-white shadow">
               <div class="card-body">
                 <div class="flex items-center justify-between mb-4">
                   <h2 class="card-title text-2xl">Recent Offers</h2>
@@ -302,7 +302,7 @@ onMounted(() => {
           <!-- Sidebar -->
           <div class="space-y-6">
             <!-- Quick Actions -->
-            <div class="card bg-base-100 shadow">
+            <div class="card bg-white shadow">
               <div class="card-body">
                 <h3 class="card-title text-lg mb-4">Quick Actions</h3>
                 <div class="space-y-2">
@@ -371,7 +371,7 @@ onMounted(() => {
             </div>
 
             <!-- Offers Summary -->
-            <div class="card bg-base-100 shadow">
+            <div class="card bg-white shadow">
               <div class="card-body">
                 <h3 class="card-title text-lg mb-4">Offers Summary</h3>
                 <div class="space-y-3">

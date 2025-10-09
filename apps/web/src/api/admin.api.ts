@@ -34,8 +34,8 @@ export interface UserWithDetails {
 
 export const adminApi = {
   // Get platform statistics
-  getStats() {
-    return apiClient.get<{ data: PlatformStats }>('/admin/stats');
+  getStats(): Promise<PlatformStats> {
+    return apiClient.get<{ data: PlatformStats }>('/admin/stats').then(res => res.data.data);
   },
 
   // Get all users with optional role filter

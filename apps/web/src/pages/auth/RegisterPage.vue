@@ -38,7 +38,7 @@ const handleRegister = async () => {
   <DefaultLayout>
     <div class="min-h-screen bg-base-200 flex items-center justify-center px-4 py-16">
       <div class="w-full max-w-md">
-        <div class="card bg-base-100 shadow-2xl">
+        <div class="card bg-white shadow-2xl">
           <div class="card-body p-8">
             <h2 class="text-3xl font-bold text-center mb-8">Sign Up</h2>
 

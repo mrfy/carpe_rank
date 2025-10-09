@@ -16,7 +16,7 @@ const displayLocation = computed(() => props.company.city || 'Location not speci
 <template>
   <RouterLink
     :to="{ name: 'company-profile', params: { id: company.id } }"
-    class="card bg-base-100 shadow-md hover:shadow-xl transition-shadow cursor-pointer"
+    class="card bg-white shadow-md hover:shadow-xl transition-shadow cursor-pointer"
   >
     <div class="card-body">
       <!-- Company Name -->

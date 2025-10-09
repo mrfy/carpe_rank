@@ -21,7 +21,9 @@ export const reviewApi = {
   },
 
   // Get review stats for company
-  getStats(companyId: string) {
-    return apiClient.get<{ data: ReviewStats }>(`/reviews/companies/${companyId}/stats`);
+  getStats(companyId: string): Promise<ReviewStats> {
+    return apiClient
+      .get<{ data: ReviewStats }>(`/reviews/companies/${companyId}/stats`)
+      .then(res => res.data.data);
   },
 };

@@ -192,7 +192,7 @@ onMounted(() => {
       <!-- Review Form -->
       <div v-else-if="company" class="space-y-6">
         <!-- Company Info Card -->
-        <div class="card bg-base-100 shadow">
+        <div class="card bg-white shadow">
           <div class="card-body">
             <div class="flex items-center gap-4">
               <div v-if="company.logoUrl" class="avatar">
@@ -214,7 +214,7 @@ onMounted(() => {
         </div>
 
         <!-- Rating Section -->
-        <div class="card bg-base-100 shadow">
+        <div class="card bg-white shadow">
           <div class="card-body">
             <h3 class="card-title mb-4">Rating</h3>
             <div class="flex flex-col items-center gap-4">
@@ -256,7 +256,7 @@ onMounted(() => {
         </div>
 
         <!-- Comment Section -->
-        <div class="card bg-base-100 shadow">
+        <div class="card bg-white shadow">
           <div class="card-body">
             <h3 class="card-title mb-4">Your Review</h3>
             <textarea
@@ -275,7 +275,7 @@ onMounted(() => {
         </div>
 
         <!-- Photos Section -->
-        <div class="card bg-base-100 shadow">
+        <div class="card bg-white shadow">
           <div class="card-body">
             <h3 class="card-title mb-4">Photos (Optional)</h3>
             <p class="text-sm text-base-content/70 mb-4">

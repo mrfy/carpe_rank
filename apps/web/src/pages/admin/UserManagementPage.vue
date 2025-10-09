@@ -118,7 +118,7 @@ onMounted(() => {
       </div>
 
       <!-- Filters -->
-      <div class="card bg-base-100 shadow mb-6">
+      <div class="card bg-white shadow mb-6">
         <div class="card-body">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Role Filter -->
@@ -179,7 +179,7 @@ onMounted(() => {
       </div>
 
       <!-- Users Table -->
-      <div v-else class="card bg-base-100 shadow">
+      <div v-else class="card bg-white shadow">
         <div class="card-body p-0">
           <div class="overflow-x-auto">
             <table class="table table-zebra">

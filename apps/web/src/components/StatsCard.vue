@@ -13,7 +13,7 @@ defineProps<Props>();
 </script>
 
 <template>
-  <div class="stats shadow bg-base-100">
+  <div class="stats shadow bg-white">
     <div class="stat">
       <div v-if="icon" class="stat-figure text-primary">
         <div class="text-4xl">{{ icon }}</div>

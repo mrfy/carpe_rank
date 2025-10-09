@@ -16,7 +16,7 @@ const primaryImage = props.project.images?.[0] || '/placeholder-project.jpg';
 
 <template>
   <div
-    class="card bg-base-100 shadow-md hover:shadow-xl transition-all cursor-pointer group"
+    class="card bg-white shadow-md hover:shadow-xl transition-all cursor-pointer group"
     @click="emit('click')"
   >
     <!-- Project Image -->

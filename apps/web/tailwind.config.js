@@ -42,7 +42,10 @@ export default {
           secondary: "#0f766e", // Dark teal
           accent: "#f43f5e", // Coral
           neutral: "#2a323c", // Dark gray
-          "base-100": "#ffffff", // White background
+          "base-100": "#F2F4F7", // Light gray background
+          "base-200": "#E5E7EB", // Slightly darker gray for cards/sections
+          "base-300": "#D1D5DB", // Even darker gray for borders
+          "base-content": "#1F2937", // Dark text for readability on light background
           info: "#3abff8",
           success: "#36d399",
           warning: "#fbbd23",

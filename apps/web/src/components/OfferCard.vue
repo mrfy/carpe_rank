@@ -36,7 +36,7 @@ const formattedDate = computed(() => {
 </script>
 
 <template>
-  <div class="card bg-base-100 shadow-md border border-base-300">
+  <div class="card bg-white shadow-md border border-base-300">
     <div class="card-body">
       <!-- Header: Company Info and Status -->
       <div class="flex items-start justify-between gap-4">

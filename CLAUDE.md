@@ -26,7 +26,7 @@ tools to resolve library id and get library docs without me having to explicitly
 
 ## Project Structure
 
-**This is a pnpm workspace monorepo** with three main packages:
+**This is an npm workspace monorepo** with three main packages:
 
 ```
 CarpentersRanking/
@@ -36,7 +36,7 @@ CarpentersRanking/
 │   │   │   ├── config.ts          # Environment validation with Zod
 │   │   │   ├── index.ts           # Fastify server setup & plugin registration
 │   │   │   ├── db/
-│   │   │   │   ├── schema.ts      # Drizzle ORM schema (9 tables)
+│   │   │   │   ├── schema.ts      # Drizzle ORM schema (10 tables)
 │   │   │   │   ├── index.ts       # Database connection & health check
 │   │   │   │   └── migrations/    # Drizzle migrations
 │   │   │   ├── middleware/
@@ -58,7 +58,8 @@ CarpentersRanking/
 │       │   │   ├── auth/          # Login, Register
 │       │   │   ├── companies/     # Company listing, profile
 │       │   │   ├── customer/      # Customer dashboard, job requests
-│       │   │   └── company/       # Company dashboard, offers, projects
+│       │   │   ├── company/       # Company dashboard, offers, projects
+│       │   │   └── admin/         # Admin user management
 │       │   ├── router/            # Vue Router with navigation guards
 │       │   └── stores/            # Pinia stores (auth)
 │       ├── tailwind.config.js
@@ -138,11 +139,14 @@ npm run dev              # Start dev server with hot reload (tsx watch)
 npm run build            # Compile TypeScript to dist/
 npm start                # Run production build
 npm test                 # Run Vitest tests
+npm run format           # Format code with Prettier
+npm run format:check     # Check code formatting
 ```
 
 **Database commands:**
 
 ```bash
+npm run db:seed           # Seed database with initial data (specializations)
 npx drizzle-kit generate  # Generate migration from schema changes
 npx drizzle-kit migrate   # Apply migrations to database
 npx drizzle-kit push      # Push schema changes directly (dev only)
@@ -174,6 +178,8 @@ cd apps/web
 npm run dev              # Start Vite dev server (http://localhost:5173)
 npm run build            # Build for production
 npm run preview          # Preview production build
+npm run format           # Format code with Prettier
+npm run format:check     # Check code formatting
 ```
 
 **Environment Variables:**
@@ -218,7 +224,7 @@ import type { RegisterRequest, LoginResponse } from '@carpenters-ranking/shared'
 
 #### 2. Database Schema (Drizzle ORM)
 
-**Location:** `apps/api/src/db/schema.ts` (9 tables):
+**Location:** `apps/api/src/db/schema.ts` (10 tables):
 
 1. **users** - Base authentication (email, password hash, role: customer|company|admin)
 2. **customers** - Customer profiles (linked to users via userId)
@@ -229,6 +235,7 @@ import type { RegisterRequest, LoginResponse } from '@carpenters-ranking/shared'
 7. **job_requests** - Customer job postings (status: open|in_progress|completed|cancelled)
 8. **offers** - Company offers on job requests (status: pending|accepted|declined|withdrawn)
 9. **reviews** - Customer reviews of companies (1-5 stars + comment + images[])
+10. **favorites** - Customer saved/favorite companies (many-to-many join)
 
 **Key Relations:**
 - `users` → `customers` (1:1) or `users` → `companies` (1:1) based on role
@@ -237,6 +244,7 @@ import type { RegisterRequest, LoginResponse } from '@carpenters-ranking/shared'
 - `customers` → `job_requests` (1:many)
 - `job_requests` → `offers` (1:many) ← `companies`
 - `companies` → `reviews` (1:many) ← `customers`
+- `customers` → `favorites` ← `companies` (many-to-many through favorites)
 
 #### 3. Authentication & Authorization Pattern
 
@@ -248,6 +256,7 @@ authenticate()           // Verifies JWT from HTTP-only cookie, attaches user to
 requireRole('customer')  // RBAC check after authentication
 requireCustomer()        // Shorthand for requireRole('customer')
 requireCompany()         // Shorthand for requireRole('company')
+requireAdmin()           // Shorthand for requireRole('admin')
 optionalAuth()           // Tries to authenticate but doesn't fail if no token
 ```
 
@@ -330,6 +339,7 @@ export const someRoutes: FastifyPluginAsync = async (fastify) => {
 - `pages/companies/` - Public company listing and profiles
 - `pages/customer/` - Customer dashboard, job request CRUD
 - `pages/company/` - Company dashboard, offer management, project gallery
+- `pages/admin/` - Admin user management and platform statistics
 
 **API Client Services (`apps/web/src/api/`):**
 - `client.ts` - Configured Axios instance with interceptors
@@ -338,6 +348,7 @@ export const someRoutes: FastifyPluginAsync = async (fastify) => {
 - `offer.api.ts` - Offer submission, acceptance
 - `project.api.ts` - Project gallery CRUD
 - `review.api.ts` - Review creation and listing
+- `favorite.api.ts` - Save/favorite companies functionality
 
 ### API Security Configuration
 
@@ -424,5 +435,5 @@ export const someRoutes: FastifyPluginAsync = async (fastify) => {
 - **Code Quality:** Prefer robust, maintainable solutions over quick hacks
 - **Ask for Clarification:** If uncertain after 2 attempts, ask for help (per rules.md)
 - **UI/UX Pattern:** Follow TaskRabbit (teal #14b8a6) + Angi (coral #f43f5e) design pattern
-- **Workspace Architecture:** This is a pnpm workspace monorepo - changes to shared package require rebuild
+- **Workspace Architecture:** This is an npm workspace monorepo - changes to shared package require rebuild
 - **Type Safety:** Import types from `@carpenters-ranking/shared` for consistency across frontend/backend

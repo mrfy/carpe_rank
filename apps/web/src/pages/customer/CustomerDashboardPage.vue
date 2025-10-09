@@ -112,7 +112,7 @@ onMounted(() => {
             </div>
 
             <!-- Open Job Requests -->
-            <div v-if="groupedJobRequests.open.length > 0" class="card bg-base-100 shadow">
+            <div v-if="groupedJobRequests.open.length > 0" class="card bg-white shadow">
               <div class="card-body">
                 <h2 class="card-title text-2xl mb-4">
                   Open Requests
@@ -140,7 +140,7 @@ onMounted(() => {
             </div>
 
             <!-- In Progress -->
-            <div v-if="groupedJobRequests.inProgress.length > 0" class="card bg-base-100 shadow">
+            <div v-if="groupedJobRequests.inProgress.length > 0" class="card bg-white shadow">
               <div class="card-body">
                 <h2 class="card-title text-2xl mb-4">
                   In Progress
@@ -168,7 +168,7 @@ onMounted(() => {
             </div>
 
             <!-- Completed -->
-            <div v-if="groupedJobRequests.completed.length > 0" class="card bg-base-100 shadow">
+            <div v-if="groupedJobRequests.completed.length > 0" class="card bg-white shadow">
               <div class="card-body">
                 <h2 class="card-title text-2xl mb-4">
                   Completed
@@ -196,7 +196,7 @@ onMounted(() => {
             </div>
 
             <!-- Empty State -->
-            <div v-if="jobRequests.length === 0" class="card bg-base-100 shadow">
+            <div v-if="jobRequests.length === 0" class="card bg-white shadow">
               <div class="card-body text-center py-16">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -240,7 +240,7 @@ onMounted(() => {
           <!-- Sidebar -->
           <div class="space-y-6">
             <!-- Quick Actions -->
-            <div class="card bg-base-100 shadow">
+            <div class="card bg-white shadow">
               <div class="card-body">
                 <h3 class="card-title text-lg mb-4">Quick Actions</h3>
                 <div class="space-y-2">
@@ -306,7 +306,7 @@ onMounted(() => {
             </div>
 
             <!-- How It Works -->
-            <div class="card bg-base-100 shadow">
+            <div class="card bg-white shadow">
               <div class="card-body">
                 <h3 class="card-title text-lg mb-4">How It Works</h3>
                 <div class="space-y-4">
