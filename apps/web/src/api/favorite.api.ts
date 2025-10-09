@@ -1,10 +1,10 @@
+import type { CompanyResponse } from '@carpenters-ranking/shared';
 import { apiClient } from './client';
-import type { CompanyWithSpecializations } from './company.api';
 
 export const favoriteApi = {
   // Get all favorited companies
   getAll() {
-    return apiClient.get<{ data: CompanyWithSpecializations[] }>('/favorites');
+    return apiClient.get<{ data: CompanyResponse[] }>('/favorites');
   },
 
   // Add a company to favorites

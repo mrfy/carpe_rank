@@ -1,14 +1,8 @@
 <script setup lang="ts">
-interface Project {
-  id: string;
-  title: string;
-  description: string | null;
-  images: string[];
-  createdAt: string;
-}
+import type { ProjectResponse } from '@carpenters-ranking/shared';
 
 interface Props {
-  project: Project;
+  project: ProjectResponse;
 }
 
 const props = defineProps<Props>();

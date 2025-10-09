@@ -2,7 +2,6 @@
 import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import DefaultLayout from '../../layouts/DefaultLayout.vue';
-import PillBadge from '../../components/PillBadge.vue';
 import {
   companyApi,
   type UpdateCompanyProfileData,

@@ -2,23 +2,11 @@ import type { CreateReview, ReviewResponse, ReviewStats } from '@carpenters-rank
 import { apiClient } from './client';
 
 // Extended type for frontend display (with serialized dates)
-export interface Review extends Omit<ReviewResponse, 'createdAt' | 'updatedAt'> {
-  createdAt: string;
-  updatedAt: string;
-}
-
-export interface ReviewWithCustomer extends Review {
-  customer: {
-    id: string;
-    firstName: string | null;
-    lastName: string | null;
-  };
-}
 
 export const reviewApi = {
   // Create review for company
   create(companyId: string, data: CreateReview) {
-    return apiClient.post<{ data: Review }>(`/reviews/companies/${companyId}`, data);
+    return apiClient.post<{ data: ReviewResponse }>(`/reviews/companies/${companyId}`, data);
   },
 
   // Get reviews for company
@@ -27,7 +15,7 @@ export const reviewApi = {
     params?: { page?: number; limit?: number; sort?: 'recent' | 'highest_rated' | 'lowest_rated' }
   ) {
     return apiClient.get<{
-      data: ReviewWithCustomer[];
+      data: ReviewResponse[];
       pagination: { page: number; limit: number; total: number; totalPages: number };
     }>(`/reviews/companies/${companyId}`, { params });
   },

@@ -51,8 +51,8 @@ export const companyResponseSchema = z.object({
   teamSize: z.number().nullable(),
   avgRating: z.number().nullable(),
   totalReviews: z.number().nullable(),
-  createdAt: z.date(),
-  updatedAt: z.date(),
+  createdAt: z.coerce.date(),
+  updatedAt: z.coerce.date(),
   // Aggregated fields (from joins)
   specializations: z
     .array(
@@ -69,15 +69,15 @@ export type CompanyResponse = z.infer<typeof companyResponseSchema>;
 
 // Company stats
 export const companyStatsSchema = z.object({
-  avgRating: z.number().nullable(),
-  totalReviews: z.number(),
-  totalProjects: z.number(),
+  avgRating: z.coerce.number().nullable(),
+  totalReviews: z.coerce.number(),
+  totalProjects: z.coerce.number(),
   ratingDistribution: z.object({
-    1: z.number(),
-    2: z.number(),
-    3: z.number(),
-    4: z.number(),
-    5: z.number(),
+    1: z.coerce.number(),
+    2: z.coerce.number(),
+    3: z.coerce.number(),
+    4: z.coerce.number(),
+    5: z.coerce.number(),
   }),
 });
 

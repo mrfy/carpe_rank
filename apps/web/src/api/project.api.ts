@@ -1,31 +1,25 @@
 import type { CreateProject, UpdateProject, ProjectResponse } from '@carpenters-ranking/shared';
 import { apiClient } from './client';
 
-// Extended type for frontend display (with serialized dates)
-export interface Project extends Omit<ProjectResponse, 'createdAt' | 'updatedAt'> {
-  createdAt: string;
-  updatedAt: string;
-}
-
 export const projectApi = {
   // Create project
   create(data: CreateProject) {
-    return apiClient.post<{ data: Project }>('/projects', data);
+    return apiClient.post<{ data: ProjectResponse }>('/projects', data);
   },
 
   // Get projects by company ID
   getByCompanyId(companyId: string) {
-    return apiClient.get<{ projects: Project[] }>(`/projects/company/${companyId}`);
+    return apiClient.get<{ projects: ProjectResponse[] }>(`/projects/company/${companyId}`);
   },
 
   // Get project by ID
   getById(id: string) {
-    return apiClient.get<{ data: Project }>(`/projects/${id}`);
+    return apiClient.get<{ data: ProjectResponse }>(`/projects/${id}`);
   },
 
   // Update project
   update(id: string, data: UpdateProject) {
-    return apiClient.put<{ data: Project }>(`/projects/${id}`, data);
+    return apiClient.put<{ data: ProjectResponse }>(`/projects/${id}`, data);
   },
 
   // Delete project

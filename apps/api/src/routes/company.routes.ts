@@ -45,6 +45,7 @@ export async function companyRoutes(fastify: FastifyInstance) {
     const { id } = request.params as { id: string };
 
     const stats = await companyService.getCompanyStats(id);
+    console.log('⚡⚡ ~ companyRoutes ~ stats:', stats);
 
     return { stats };
   });

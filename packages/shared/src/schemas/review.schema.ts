@@ -1,10 +1,18 @@
-import { z } from 'zod';
-import { paginationSchema } from './common.schema.js';
+import { z } from "zod";
+import { paginationSchema } from "./common.schema.js";
 
 // Create review
 export const createReviewSchema = z.object({
-  rating: z.number().int().min(1, 'Rating must be at least 1').max(5, 'Rating must be at most 5'),
-  comment: z.string().min(10, 'Comment must be at least 10 characters').max(1000).optional(),
+  rating: z
+    .number()
+    .int()
+    .min(1, "Rating must be at least 1")
+    .max(5, "Rating must be at most 5"),
+  comment: z
+    .string()
+    .min(10, "Comment must be at least 10 characters")
+    .max(1000)
+    .optional(),
   images: z.array(z.string().url()).max(5).default([]),
   offerId: z.string().uuid().optional(),
 });
@@ -15,7 +23,7 @@ export type CreateReview = z.infer<typeof createReviewSchema>;
 export const listReviewsSchema = paginationSchema.extend({
   companyId: z.string().uuid().optional(),
   rating: z.coerce.number().int().min(1).max(5).optional(),
-  sort: z.enum(['recent', 'highest_rated', 'lowest_rated']).default('recent'),
+  sort: z.enum(["recent", "highest_rated", "lowest_rated"]).default("recent"),
 });
 
 export type ListReviewsInput = z.infer<typeof listReviewsSchema>;
@@ -29,14 +37,16 @@ export const reviewResponseSchema = z.object({
   rating: z.number().int(),
   comment: z.string().nullable(),
   images: z.array(z.string()),
-  createdAt: z.date(),
-  updatedAt: z.date(),
+  createdAt: z.coerce.date(),
+  updatedAt: z.coerce.date(),
   // Optional customer info
-  customer: z.object({
-    id: z.string().uuid(),
-    firstName: z.string().nullable(),
-    lastName: z.string().nullable(),
-  }).optional(),
+  customer: z
+    .object({
+      id: z.string().uuid(),
+      firstName: z.string().nullable(),
+      lastName: z.string().nullable(),
+    })
+    .optional(),
 });
 
 export type ReviewResponse = z.infer<typeof reviewResponseSchema>;

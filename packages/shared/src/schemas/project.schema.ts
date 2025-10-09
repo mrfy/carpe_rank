@@ -1,11 +1,15 @@
-import { z } from 'zod';
-import { paginationSchema } from './common.schema.js';
+import { z } from "zod";
+import { paginationSchema } from "./common.schema.js";
 
 // Create project
 export const createProjectSchema = z.object({
-  title: z.string().min(1, 'Title is required').max(255),
+  title: z.string().min(1, "Title is required").max(255),
   description: z.string().optional(),
-  images: z.array(z.string().url()).min(1, 'At least one image is required').max(10),
+  images: z
+    .array(z.string().url())
+    .max(10)
+    .optional()
+    .default([]),
 });
 
 export type CreateProject = z.infer<typeof createProjectSchema>;
@@ -33,14 +37,16 @@ export const projectResponseSchema = z.object({
   title: z.string(),
   description: z.string().nullable(),
   images: z.array(z.string()),
-  createdAt: z.date(),
-  updatedAt: z.date(),
+  createdAt: z.coerce.date(),
+  updatedAt: z.coerce.date(),
   // Optional company info
-  company: z.object({
-    id: z.string().uuid(),
-    name: z.string(),
-    logoUrl: z.string().nullable(),
-  }).optional(),
+  company: z
+    .object({
+      id: z.string().uuid(),
+      name: z.string(),
+      logoUrl: z.string().nullable(),
+    })
+    .optional(),
 });
 
 export type ProjectResponse = z.infer<typeof projectResponseSchema>;

@@ -53,8 +53,8 @@ export const jobRequestResponseSchema = z.object({
   budgetMax: z.string().nullable(),
   images: z.array(z.string()),
   status: z.enum(["open", "in_progress", "completed", "cancelled"]),
-  createdAt: z.date(),
-  updatedAt: z.date(),
+  createdAt: z.coerce.date(),
+  updatedAt: z.coerce.date(),
   // Optional customer info
   customer: z
     .object({

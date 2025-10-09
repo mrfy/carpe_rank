@@ -3,16 +3,17 @@ import { ref, onMounted, computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import DefaultLayout from '../../layouts/DefaultLayout.vue';
 import StatusBadge from '../../components/StatusBadge.vue';
-import { jobRequestApi, type JobRequest } from '../../api/jobRequest.api';
-import { offerApi, type Offer } from '../../api/offer.api';
+import { jobRequestApi } from '../../api/jobRequest.api';
+import { offerApi } from '../../api/offer.api';
 import { useAuthStore } from '../../stores/auth.store';
+import type { JobRequest, OfferResponse } from '@carpenters-ranking/shared';
 
 const route = useRoute();
 const router = useRouter();
 const authStore = useAuthStore();
 
 const jobRequest = ref<JobRequest | null>(null);
-const myOffers = ref<Offer[]>([]);
+const myOffers = ref<OfferResponse[]>([]);
 const loading = ref(true);
 const submitting = ref(false);
 const error = ref<string | null>(null);
@@ -44,10 +45,13 @@ const loadJobRequest = async () => {
     jobRequest.value = response.data.jobRequest;
 
     // Load existing offers from this company
-    if (authStore.user?.companyId) {
+    if (authStore.user?.company?.id) {
       const offersResponse = await offerApi.getAll({
-        companyId: authStore.user.companyId,
+        companyId: authStore.user.company.id,
         jobRequestId: requestId,
+        page: 1,
+        limit: 10,
+        sort: 'recent',
       });
       myOffers.value = offersResponse.data.data;
     }
@@ -211,7 +215,7 @@ onMounted(() => {
                           clip-rule="evenodd"
                         />
                       </svg>
-                      <span>{{ jobRequest.location }}</span>
+                      <span>{{ jobRequest.city }}</span>
                     </div>
                     <div class="flex items-center gap-1">
                       <svg
@@ -226,7 +230,7 @@ onMounted(() => {
                           clip-rule="evenodd"
                         />
                       </svg>
-                      <span>Posted {{ formatDate(jobRequest.createdAt) }}</span>
+                      <span>Posted {{ formatDate(jobRequest.createdAt.toISOString()) }}</span>
                     </div>
                   </div>
                 </div>
@@ -243,7 +247,7 @@ onMounted(() => {
               <div class="mb-6">
                 <h3 class="text-lg font-semibold mb-2">Budget</h3>
                 <p class="text-2xl font-bold text-primary">
-                  ${{ jobRequest.budget?.toLocaleString() || 'Not specified' }}
+                  ${{ jobRequest.budgetMax?.toLocaleString() || 'Not specified' }}
                 </p>
               </div>
 
@@ -294,7 +298,7 @@ onMounted(() => {
                 </div>
                 <div class="flex items-center justify-between">
                   <p class="text-xs text-base-content/60">
-                    Submitted on {{ formatDate(offer.createdAt) }}
+                    Submitted on {{ formatDate(offer.createdAt.toISOString()) }}
                   </p>
                   <button
                     v-if="offer.status === 'pending'"
@@ -309,10 +313,7 @@ onMounted(() => {
               </div>
 
               <!-- Info Message -->
-              <div
-                v-if="myOffers[0]?.status === 'pending'"
-                class="alert alert-info mt-4"
-              >
+              <div v-if="myOffers[0]?.status === 'pending'" class="alert alert-info mt-4">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   class="h-6 w-6 shrink-0 stroke-current"
@@ -327,13 +328,11 @@ onMounted(() => {
                   />
                 </svg>
                 <span
-                  >Your offer is pending review by the customer. You can withdraw it if needed.</span
+                  >Your offer is pending review by the customer. You can withdraw it if
+                  needed.</span
                 >
               </div>
-              <div
-                v-else-if="myOffers[0]?.status === 'accepted'"
-                class="alert alert-success mt-4"
-              >
+              <div v-else-if="myOffers[0]?.status === 'accepted'" class="alert alert-success mt-4">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   class="h-6 w-6 shrink-0 stroke-current"
@@ -352,10 +351,7 @@ onMounted(() => {
                   soon.</span
                 >
               </div>
-              <div
-                v-else-if="myOffers[0]?.status === 'declined'"
-                class="alert alert-warning mt-4"
-              >
+              <div v-else-if="myOffers[0]?.status === 'declined'" class="alert alert-warning mt-4">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   class="h-6 w-6 shrink-0 stroke-current"
@@ -508,11 +504,16 @@ onMounted(() => {
               <div class="space-y-2">
                 <div>
                   <p class="text-sm text-base-content/70">Name</p>
-                  <p class="font-medium">{{ jobRequest.customer?.name || 'Anonymous' }}</p>
+                  <p class="font-medium">
+                    {{
+                      jobRequest.customer?.firstName + ' ' + jobRequest.customer?.lastName ||
+                      'Anonymous'
+                    }}
+                  </p>
                 </div>
                 <div>
                   <p class="text-sm text-base-content/70">Location</p>
-                  <p class="font-medium">{{ jobRequest.location }}</p>
+                  <p class="font-medium">{{ jobRequest.city }}</p>
                 </div>
                 <div v-if="jobRequest.zipCode">
                   <p class="text-sm text-base-content/70">Zip Code</p>
@@ -534,12 +535,12 @@ onMounted(() => {
                 <div>
                   <p class="text-sm text-base-content/70">Budget</p>
                   <p class="font-bold text-primary text-xl">
-                    ${{ jobRequest.budget?.toLocaleString() || 'Not specified' }}
+                    ${{ jobRequest.budgetMax?.toLocaleString() || 'Not specified' }}
                   </p>
                 </div>
                 <div>
                   <p class="text-sm text-base-content/70">Posted</p>
-                  <p class="font-medium">{{ formatDate(jobRequest.createdAt) }}</p>
+                  <p class="font-medium">{{ formatDate(jobRequest.createdAt.toISOString()) }}</p>
                 </div>
               </div>
             </div>

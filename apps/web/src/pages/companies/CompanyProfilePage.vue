@@ -10,11 +10,16 @@ import { companyApi } from '../../api/company.api';
 import { projectApi } from '../../api/project.api';
 import { reviewApi } from '../../api/review.api';
 import { favoriteApi } from '../../api/favorite.api';
-import type { CompanyWithSpecializations, CompanyStats } from '../../api/company.api';
-import type { Project } from '../../api/project.api';
-import type { Review, ReviewStats } from '../../api/review.api';
+
 import { useAuthStore } from '../../stores/auth.store';
 import { useRouter } from 'vue-router';
+import type {
+  CompanyResponse,
+  CompanyStats,
+  ProjectResponse,
+  ReviewResponse,
+  ReviewStats,
+} from '@carpenters-ranking/shared';
 
 const route = useRoute();
 const router = useRouter();
@@ -25,10 +30,10 @@ const loading = ref(true);
 const error = ref<string | null>(null);
 const activeTab = ref<'overview' | 'projects' | 'reviews'>('overview');
 
-const company = ref<CompanyWithSpecializations | null>(null);
+const company = ref<CompanyResponse | null>(null);
 const stats = ref<CompanyStats | null>(null);
-const projects = ref<Project[]>([]);
-const reviews = ref<Review[]>([]);
+const projects = ref<ProjectResponse[]>([]);
+const reviews = ref<ReviewResponse[]>([]);
 const reviewStats = ref<ReviewStats | null>(null);
 
 const loadingProjects = ref(false);
@@ -154,16 +159,11 @@ const handleTabChange = (tab: 'overview' | 'projects' | 'reviews') => {
   }
 };
 
-const selectedProject = ref<Project | null>(null);
+const selectedProject = ref<ProjectResponse | null>(null);
 
-const openProjectModal = (project: Project) => {
+const openProjectModal = (project: ProjectResponse) => {
   selectedProject.value = project;
   (document.getElementById('project_modal') as HTMLDialogElement)?.showModal();
-};
-
-const closeProjectModal = () => {
-  selectedProject.value = null;
-  (document.getElementById('project_modal') as HTMLDialogElement)?.close();
 };
 
 onMounted(() => {
@@ -353,7 +353,7 @@ onMounted(() => {
                   : 'border-transparent text-base-content/70 hover:text-base-content'
               "
             >
-              Projects ({{ stats?.projectsCount || 0 }})
+              Projects ({{ stats?.totalProjects || 0 }})
             </button>
             <button
               @click="handleTabChange('reviews')"
@@ -465,7 +465,7 @@ onMounted(() => {
                   <div class="divider my-2"></div>
                   <div>
                     <p class="text-sm text-base-content/70">Projects Completed</p>
-                    <p class="text-2xl font-bold mt-1">{{ stats?.projectsCount || 0 }}</p>
+                    <p class="text-2xl font-bold mt-1">{{ stats?.totalProjects || 0 }}</p>
                   </div>
                   <template v-if="company.yearsOfExperience">
                     <div class="divider my-2"></div>
@@ -626,12 +626,14 @@ onMounted(() => {
                         <div
                           class="bg-primary h-full rounded-full transition-all"
                           :style="{
-                            width: `${reviewStats.totalReviews > 0 ? (reviewStats.ratingDistribution[star] / reviewStats.totalReviews) * 100 : 0}%`,
+                            width: `${reviewStats.totalReviews > 0 ? (reviewStats.ratingDistribution[star as keyof typeof reviewStats.ratingDistribution] / reviewStats.totalReviews) * 100 : 0}%`,
                           }"
                         ></div>
                       </div>
                       <span class="text-sm w-8 text-right text-base-content/70">{{
-                        reviewStats.ratingDistribution[star]
+                        reviewStats.ratingDistribution[
+                          star as keyof typeof reviewStats.ratingDistribution
+                        ]
                       }}</span>
                     </div>
                   </div>

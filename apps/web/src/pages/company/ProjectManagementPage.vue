@@ -1,26 +1,25 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
-import { useRouter } from 'vue-router';
 import DefaultLayout from '../../layouts/DefaultLayout.vue';
 import ProjectCard from '../../components/ProjectCard.vue';
-import { projectApi, type Project, type CreateProjectData } from '../../api/project.api';
+import { projectApi } from '../../api/project.api';
 import { useAuthStore } from '../../stores/auth.store';
+import type { CreateProject, ProjectResponse } from '@carpenters-ranking/shared';
 
-const router = useRouter();
 const authStore = useAuthStore();
 
 const loading = ref(true);
-const projects = ref<Project[]>([]);
+const projects = ref<ProjectResponse[]>([]);
 const error = ref<string | null>(null);
 
 // Modal state
 const showCreateModal = ref(false);
 const showEditModal = ref(false);
-const selectedProject = ref<Project | null>(null);
+const selectedProject = ref<ProjectResponse | null>(null);
 const submitting = ref(false);
 
 // Form data
-const formData = ref<CreateProjectData>({
+const formData = ref<CreateProject>({
   title: '',
   description: '',
   images: [],
@@ -33,12 +32,12 @@ const loadProjects = async () => {
   loading.value = true;
   error.value = null;
   try {
-    if (!authStore.user?.companyId) {
+    if (!authStore.user?.company?.id) {
       throw new Error('No company ID found');
     }
 
-    const response = await projectApi.getByCompanyId(authStore.user.companyId);
-    projects.value = response.data.data;
+    const response = await projectApi.getByCompanyId(authStore.user.company.id);
+    projects.value = response.data.projects;
   } catch (err: any) {
     error.value = err.response?.data?.message || 'Failed to load projects';
   } finally {
@@ -57,11 +56,11 @@ const openCreateModal = () => {
   showCreateModal.value = true;
 };
 
-const openEditModal = (project: Project) => {
+const openEditModal = (project: ProjectResponse) => {
   selectedProject.value = project;
   formData.value = {
     title: project.title,
-    description: project.description,
+    description: project.description || '',
     images: project.images || [],
   };
   imagePreviewUrls.value = project.images || [];
@@ -149,7 +148,8 @@ const handleUpdate = async () => {
     }
 
     // Keep existing images and add new ones
-    const existingImages = formData.value.images?.filter(img => typeof img === 'string') || [];
+    const existingImages =
+      formData.value.images?.filter((img: string) => typeof img === 'string') || [];
     const allImages = [...existingImages, ...newImageUrls];
 
     await projectApi.update(selectedProject.value.id, {

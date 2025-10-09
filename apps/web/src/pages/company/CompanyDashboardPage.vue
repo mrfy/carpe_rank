@@ -5,10 +5,11 @@ import DefaultLayout from '../../layouts/DefaultLayout.vue';
 import StatsCard from '../../components/StatsCard.vue';
 import JobRequestCard from '../../components/JobRequestCard.vue';
 import StatusBadge from '../../components/StatusBadge.vue';
-import { jobRequestApi, type JobRequest } from '../../api/jobRequest.api';
-import { offerApi, type Offer } from '../../api/offer.api';
+import { jobRequestApi } from '../../api/jobRequest.api';
+import { offerApi } from '../../api/offer.api';
 import { companyApi } from '../../api/company.api';
 import { useAuthStore } from '../../stores/auth.store';
+import type { JobRequest, OfferResponse } from '@carpenters-ranking/shared';
 
 const router = useRouter();
 const authStore = useAuthStore();
@@ -23,28 +24,34 @@ const stats = ref({
 });
 
 const availableJobRequests = ref<JobRequest[]>([]);
-const myOffers = ref<Offer[]>([]);
+const myOffers = ref<OfferResponse[]>([]);
 const loadingJobRequests = ref(false);
-const loadingOffers = ref(false);
 
 const loadDashboardData = async () => {
   loading.value = true;
   try {
     // Load company stats
-    if (authStore.user?.companyId) {
-      const statsResponse = await companyApi.getStats(authStore.user.companyId);
-      stats.value.avgRating = statsResponse.data.data.avgRating || 0;
-      stats.value.totalReviews = statsResponse.data.data.totalReviews || 0;
+    if (authStore.user?.company?.id) {
+      const statsResponse = await companyApi.getStats(authStore.user.company.id);
+      stats.value.avgRating = statsResponse.stats.avgRating || 0;
+      stats.value.totalReviews = statsResponse.stats.totalReviews || 0;
     }
 
     // Load offers
-    const offersResponse = await offerApi.getAll({ companyId: authStore.user?.companyId });
+    const offersResponse = await offerApi.getAll({
+      companyId: authStore.user?.company?.id,
+      page: 1,
+      limit: 10,
+      sort: 'recent',
+    });
     myOffers.value = offersResponse.data.data;
 
-    // Calculate offer stats
-    stats.value.activeOffers = myOffers.value.filter(o => o.status === 'pending').length;
-    stats.value.pendingOffers = myOffers.value.filter(o => o.status === 'pending').length;
-    stats.value.acceptedOffers = myOffers.value.filter(o => o.status === 'accepted').length;
+    if (authStore.user?.company?.id) {
+      // Calculate offer stats
+      stats.value.activeOffers = myOffers.value.filter(o => o.status === 'pending').length;
+      stats.value.pendingOffers = myOffers.value.filter(o => o.status === 'pending').length;
+      stats.value.acceptedOffers = myOffers.value.filter(o => o.status === 'accepted').length;
+    }
   } catch (err: any) {
     console.error('Failed to load dashboard data:', err);
   } finally {
@@ -55,7 +62,12 @@ const loadDashboardData = async () => {
 const loadAvailableJobRequests = async () => {
   loadingJobRequests.value = true;
   try {
-    const response = await jobRequestApi.getAll({ status: 'open', limit: 5 });
+    const response = await jobRequestApi.getAll({
+      status: 'open',
+      limit: 5,
+      page: 1,
+      sort: 'recent',
+    });
     availableJobRequests.value = response.data.data;
   } catch (err: any) {
     console.error('Failed to load job requests:', err);
@@ -64,7 +76,7 @@ const loadAvailableJobRequests = async () => {
   }
 };
 
-const recentOffers = computed(() => myOffers.value.slice(0, 5));
+// const recentOffers = computed(() => myOffers.value.slice(0, 5));
 
 const groupedOffers = computed(() => {
   return {
@@ -107,7 +119,7 @@ onMounted(() => {
           />
           <StatsCard
             title="Average Rating"
-            :value="stats.avgRating.toFixed(1)"
+            :value="(stats.avgRating ?? 0).toFixed(1)"
             icon="⭐"
             color="warning"
           />
@@ -254,11 +266,11 @@ onMounted(() => {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr v-for="offer in recentOffers" :key="offer.id">
+                      <tr v-for="offer in myOffers" :key="offer.id">
                         <td>
                           <div class="font-medium">{{ offer.jobRequest?.title || 'N/A' }}</div>
                           <div class="text-sm text-base-content/60">
-                            {{ offer.jobRequest?.location }}
+                            {{ offer.jobRequest?.zipCode }}
                           </div>
                         </td>
                         <td class="font-semibold text-primary">
@@ -271,7 +283,9 @@ onMounted(() => {
                         </td>
                         <td>
                           <button
-                            @click="router.push(`/dashboard/company/job-requests/${offer.jobRequestId}`)"
+                            @click="
+                              router.push(`/dashboard/company/job-requests/${offer.jobRequestId}`)
+                            "
                             class="btn btn-ghost btn-xs"
                           >
                             View

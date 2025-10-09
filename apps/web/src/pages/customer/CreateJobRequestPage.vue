@@ -47,7 +47,7 @@ const canProceedStep2 = computed(() => {
   return (
     formData.value.title.trim().length > 0 &&
     formData.value.description.trim().length > 0 &&
-    formData.value.location.trim().length > 0 &&
+    // formData.value.location.trim().length > 0 &&
     formData.value.zipCode.trim().length >= 5
   );
 });
@@ -272,7 +272,7 @@ const submitJobRequest = async () => {
                     >
                   </label>
                   <input
-                    v-model="formData.location"
+                    v-model="formData.city"
                     type="text"
                     placeholder="e.g., San Francisco, CA"
                     class="input input-bordered w-full"
@@ -303,7 +303,7 @@ const submitJobRequest = async () => {
                 <div class="join w-full">
                   <span class="join-item btn btn-disabled">$</span>
                   <input
-                    v-model.number="formData.budget"
+                    v-model.number="formData.budgetMax"
                     type="number"
                     placeholder="5000"
                     class="input input-bordered join-item flex-1"

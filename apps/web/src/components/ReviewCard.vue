@@ -1,22 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import RatingStars from './RatingStars.vue';
-
-interface Review {
-  id: string;
-  rating: number;
-  comment: string | null;
-  images: string[] | null;
-  createdAt: string;
-  customer?: {
-    id: string;
-    firstName: string | null;
-    lastName: string | null;
-  };
-}
+import type { ReviewResponse } from '@carpenters-ranking/shared';
 
 interface Props {
-  review: Review;
+  review: ReviewResponse;
 }
 
 const props = defineProps<Props>();

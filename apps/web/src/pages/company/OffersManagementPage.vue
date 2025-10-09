@@ -3,13 +3,14 @@ import { ref, computed, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import DefaultLayout from '../../layouts/DefaultLayout.vue';
 import StatusBadge from '../../components/StatusBadge.vue';
-import { offerApi, type Offer } from '../../api/offer.api';
+import { offerApi } from '../../api/offer.api';
 import { useAuthStore } from '../../stores/auth.store';
+import type { OfferResponse } from '@carpenters-ranking/shared';
 
 const router = useRouter();
 const authStore = useAuthStore();
 
-const offers = ref<Offer[]>([]);
+const offers = ref<OfferResponse[]>([]);
 const loading = ref(true);
 const error = ref<string | null>(null);
 const activeTab = ref<'pending' | 'accepted' | 'declined'>('pending');
@@ -30,7 +31,12 @@ const loadOffers = async () => {
       throw new Error('Company not found');
     }
 
-    const response = await offerApi.getAll({ companyId: authStore.user.company.id });
+    const response = await offerApi.getAll({
+      companyId: authStore.user.company.id,
+      page: 1,
+      limit: 10,
+      sort: 'recent',
+    });
     offers.value = response.data.data;
   } catch (err: any) {
     error.value = err.response?.data?.message || 'Failed to load offers';
@@ -275,7 +281,7 @@ onMounted(() => {
                         clip-rule="evenodd"
                       />
                     </svg>
-                    <span class="font-medium">{{ offer.jobRequest?.location }}</span>
+                    <span class="font-medium">{{ offer.jobRequest?.zipCode }}</span>
                   </div>
                   <div class="flex items-center gap-2 text-base-content/60">
                     <svg
@@ -290,7 +296,9 @@ onMounted(() => {
                         clip-rule="evenodd"
                       />
                     </svg>
-                    <span class="font-medium">Submitted {{ formatDate(offer.createdAt) }}</span>
+                    <span class="font-medium"
+                      >Submitted {{ formatDate(offer.createdAt.toISOString()) }}</span
+                    >
                   </div>
                 </div>
               </div>
@@ -360,7 +368,8 @@ onMounted(() => {
                   <div>
                     <p class="text-xs uppercase tracking-wider text-base-content/60 mb-1">Budget</p>
                     <p class="text-3xl font-bold">
-                      ${{ offer.jobRequest?.budget?.toLocaleString() || 'N/A' }}
+                      <!-- ${{ offer.jobRequest?.budgetMin?.toLocaleString() || 'N/A' }} -->
+                      TODO: Add budget min and max
                     </p>
                   </div>
                   <div class="divider my-2"></div>
@@ -368,7 +377,8 @@ onMounted(() => {
                     <p class="text-xs uppercase tracking-wider text-base-content/60 mb-1">
                       Job Status
                     </p>
-                    <StatusBadge :status="offer.jobRequest?.status || 'unknown'" />
+                    <!-- <StatusBadge :status="offer.jobRequest?.status || 'unknown'" /> -->
+                    TODO: Add job request status
                   </div>
                 </div>
               </div>

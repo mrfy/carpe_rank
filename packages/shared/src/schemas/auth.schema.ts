@@ -34,7 +34,7 @@ export type LoginInput = z.infer<typeof loginSchema>;
 export const userResponseSchema = z.object({
   id: z.string().uuid(),
   email: z.string().email(),
-  role: z.enum(["customer", "company", "admin"]),
+  role: z.enum([Role.CUSTOMER, Role.COMPANY, Role.ADMIN]),
   createdAt: z.date(),
 });
 

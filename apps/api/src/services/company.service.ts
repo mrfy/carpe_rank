@@ -224,8 +224,10 @@ export class CompanyService {
       .from(reviews)
       .where(eq(reviews.companyId, companyId));
 
+    console.log('⚡⚡ ~ CompanyService ~ getCompanyStats ~ stats:', stats);
+
     return {
-      avgRating: stats?.avgRating || null,
+      avgRating: Number(stats?.avgRating) || null,
       totalReviews: Number(stats?.totalReviews) || 0,
       ratingDistribution: {
         1: Number(stats?.rating1) || 0,

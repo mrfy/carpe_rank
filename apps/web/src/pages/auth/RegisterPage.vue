@@ -3,11 +3,12 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../../stores/auth.store';
 import DefaultLayout from '../../layouts/DefaultLayout.vue';
+import { Role } from '@carpenters-ranking/shared';
 
 const router = useRouter();
 const authStore = useAuthStore();
 
-const role = ref<'customer' | 'company'>('customer');
+const role = ref<Role.CUSTOMER | Role.COMPANY>(Role.CUSTOMER);
 const email = ref('');
 const password = ref('');
 const firstName = ref('');
@@ -21,9 +22,9 @@ const handleRegister = async () => {
       email: email.value,
       password: password.value,
       role: role.value,
-      firstName: role.value === 'customer' ? firstName.value : undefined,
-      lastName: role.value === 'customer' ? lastName.value : undefined,
-      companyName: role.value === 'company' ? companyName.value : undefined,
+      firstName: role.value === Role.CUSTOMER ? firstName.value : undefined,
+      lastName: role.value === Role.CUSTOMER ? lastName.value : undefined,
+      companyName: role.value === Role.COMPANY ? companyName.value : undefined,
       phone: phone.value || undefined,
     });
     router.push('/dashboard');

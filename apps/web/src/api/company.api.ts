@@ -29,7 +29,7 @@ export const companyApi = {
 
   // Get company stats
   getStats(id: string) {
-    return apiClient.get<{ stats: CompanyStats }>(`/companies/${id}/stats`);
+    return apiClient.get<{ stats: CompanyStats }>(`/companies/${id}/stats`).then(res => res.data);
   },
 
   // Update company profile (authenticated)

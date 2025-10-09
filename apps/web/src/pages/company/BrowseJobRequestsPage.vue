@@ -3,7 +3,8 @@ import { ref, computed, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import DefaultLayout from '../../layouts/DefaultLayout.vue';
 import JobRequestCard from '../../components/JobRequestCard.vue';
-import { jobRequestApi, type JobRequest } from '../../api/jobRequest.api';
+import { jobRequestApi } from '../../api/jobRequest.api';
+import type { JobRequest } from '@carpenters-ranking/shared';
 
 const router = useRouter();
 
