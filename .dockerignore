@@ -1,0 +1,65 @@
+# Node modules
+node_modules
+**/node_modules
+npm-debug.log
+yarn-error.log
+
+# Build output
+dist
+**/dist
+
+# Environment files
+.env
+.env.*
+!.env.example
+!.env.production.example
+**/.env
+**/.env.*
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Documentation
+*.md
+!DEPLOYMENT.md
+README.md
+docs/
+claude/
+
+# Testing
+coverage
+**/*.test.ts
+**/*.spec.ts
+**/tests/
+**/test/
+
+# CI/CD
+.github
+
+# Development scripts
+*.ps1
+start-dev.ps1
+stop-dev.ps1
+install.ps1
+
+# Uploads (will be mounted as volume)
+apps/api/uploads
+
+# Docker files
+docker-compose.yml
+docker-compose.*.yml
+Dockerfile
+**/Dockerfile

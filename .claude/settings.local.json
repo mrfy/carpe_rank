@@ -4,7 +4,15 @@
       "mcp__chrome-devtools__new_page",
       "mcp__chrome-devtools__take_snapshot",
       "mcp__chrome-devtools__take_screenshot",
-      "mcp__chrome-devtools__list_pages"
+      "mcp__chrome-devtools__list_pages",
+      "Bash(cat:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm run build:shared:*)",
+      "Bash(npm run build:api:*)",
+      "Bash(docker build:*)",
+      "Bash(for file in *.ts)",
+      "Bash(do sed -i 's/from \"\"\\.\\/\\([^\"\"]*\\)\\.js\"\"/from \"\".\\/\\1\"\"/g; s/from ''''\\.\\/\\([^'''']*\\)\\.js''''/from ''''.\\/\\1''''/g' \"$file\")",
+      "Bash(done)"
     ]
   },
   "enableAllProjectMcpServers": true,

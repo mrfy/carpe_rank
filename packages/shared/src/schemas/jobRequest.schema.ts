@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { paginationSchema } from "./common.schema.js";
+import { paginationSchema } from "./common.schema";
 
 // Create job request
 export const createJobRequestSchema = z.object({

@@ -1,0 +1,95 @@
+version: '3.8'
+
+services:
+  api:
+    # Replace with your registry URL and image name
+    # Example: docker.io/yourusername/carpenters-api:latest
+    # Example: ghcr.io/yourorg/carpenters-api:latest
+    image: ${DOCKER_REGISTRY:-your-registry}/carpenters-api:${IMAGE_TAG:-latest}
+    container_name: carpenters-api
+    restart: unless-stopped
+
+    ports:
+      - "3000:3000"
+
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOST: 0.0.0.0
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      JWT_ACCESS_EXPIRES_IN: ${JWT_ACCESS_EXPIRES_IN:-15m}
+      JWT_REFRESH_EXPIRES_IN: ${JWT_REFRESH_EXPIRES_IN:-7d}
+      UPLOAD_DIR: /app/apps/api/uploads
+      MAX_FILE_SIZE: ${MAX_FILE_SIZE:-10485760}
+
+    volumes:
+      # Persist uploaded files
+      - api-uploads:/app/apps/api/uploads
+
+    networks:
+      - carpenters-network
+
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/readyz', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+    # Resource limits (adjust based on your VPS)
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+
+  web:
+    # Replace with your registry URL and image name
+    image: ${DOCKER_REGISTRY:-your-registry}/carpenters-web:${IMAGE_TAG:-latest}
+    container_name: carpenters-web
+    restart: unless-stopped
+
+    ports:
+      - "80:8080"
+
+    environment:
+      # If you're using API proxy in nginx.conf, web needs to know API container name
+      API_HOST: api
+      API_PORT: 3000
+
+    depends_on:
+      api:
+        condition: service_healthy
+
+    networks:
+      - carpenters-network
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+    # Resource limits (adjust based on your VPS)
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 128M
+        reservations:
+          cpus: '0.25'
+          memory: 64M
+
+networks:
+  carpenters-network:
+    driver: bridge
+
+volumes:
+  api-uploads:
+    driver: local

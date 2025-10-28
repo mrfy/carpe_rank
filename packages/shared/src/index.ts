@@ -1,9 +1,9 @@
 // Re-export all schemas and types
-export * from "./schemas/common.schema.js";
-export * from "./schemas/auth.schema.js";
-export * from "./schemas/company.schema.js";
-export * from "./schemas/project.schema.js";
-export * from "./schemas/jobRequest.schema.js";
-export * from "./schemas/offer.schema.js";
-export * from "./schemas/review.schema.js";
-export * from "./types/index.js";
+export * from "./schemas/common.schema";
+export * from "./schemas/auth.schema";
+export * from "./schemas/company.schema";
+export * from "./schemas/project.schema";
+export * from "./schemas/jobRequest.schema";
+export * from "./schemas/offer.schema";
+export * from "./schemas/review.schema";
+export * from "./types/index";

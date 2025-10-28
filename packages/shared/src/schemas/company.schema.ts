@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { paginationSchema } from "./common.schema.js";
+import { paginationSchema } from "./common.schema";
 
 // Company profile update
 export const updateCompanyProfileSchema = z.object({
