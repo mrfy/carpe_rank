@@ -1,203 +1,108 @@
-# Carpenters Ranking
+# CarpentersRankingNx
 
-A dual-sided marketplace platform connecting customers with carpentry companies.
+<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
 
-## 🚀 Quick Start
+✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
 
-### Prerequisites
+[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/tutorials/npm-workspaces-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
 
-- Node.js (v18 or higher)
-- PostgreSQL (v14 or higher)
-- npm or yarn
+## Run tasks
 
-### Installation
+To run tasks with Nx use:
 
-1. **Install dependencies for both API and Web:**
-
-```powershell
-# Install API dependencies
-cd apps/api
-npm install
-
-# Install Web dependencies
-cd ../web
-npm install
+```sh
+npx nx <target> <project-name>
 ```
 
-2. **Setup environment variables:**
+For example:
 
-Create `.env` file in `apps/api/`:
-
-```env
-DATABASE_URL=postgresql://user:password@localhost:5432/carpenters_ranking
-JWT_ACCESS_SECRET=your-random-secret-key
-JWT_REFRESH_SECRET=your-random-refresh-secret
-JWT_ACCESS_EXPIRES_IN=15m
-JWT_REFRESH_EXPIRES_IN=7d
-NODE_ENV=development
-PORT=3000
-HOST=0.0.0.0
-UPLOAD_DIR=./uploads
-MAX_FILE_SIZE=10485760
+```sh
+npx nx build myproject
 ```
 
-Create `.env` file in `apps/web/`:
+These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
 
-```env
-VITE_API_BASE_URL=http://localhost:3000/api
-```
+[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
 
-3. **Setup database:**
+## Versioning and releasing
 
-```powershell
-cd apps/api
-
-# Push schema to database
-npx drizzle-kit push
-
-# Or run migrations
-npx drizzle-kit migrate
-```
-
-### Running the Application
-
-#### Option 1: Using PowerShell Scripts (Recommended)
-
-```powershell
-# Start both API and Web servers
-.\start-dev.ps1
-
-# Stop all servers
-.\stop-dev.ps1
-```
-
-#### Option 2: Manual Start
-
-**Terminal 1 - API Server:**
-```powershell
-cd apps/api
-npm run dev
-```
-
-**Terminal 2 - Web Server:**
-```powershell
-cd apps/web
-npm run dev
-```
-
-### Access the Application
-
-- **Web Application:** http://localhost:5173
-- **API Server:** http://localhost:3000
-- **API Health Check:** http://localhost:3000/healthz
-
-## 📁 Project Structure
+To version and release the library use
 
 ```
-carpe_rank/
-├── apps/
-│   ├── api/              # Backend Fastify API
-│   │   ├── src/
-│   │   │   ├── config.ts
-│   │   │   ├── index.ts
-│   │   │   ├── db/           # Database schema & migrations
-│   │   │   ├── middleware/   # Auth & error handling
-│   │   │   ├── routes/       # API routes
-│   │   │   ├── schemas/      # Zod validation schemas
-│   │   │   └── services/     # Business logic
-│   │   └── package.json
-│   └── web/              # Frontend Vue 3 SPA
-│       ├── src/
-│       │   ├── api/          # API client services
-│       │   ├── components/   # Reusable components
-│       │   ├── layouts/      # Layout components
-│       │   ├── pages/        # Page components
-│       │   ├── router/       # Vue Router
-│       │   ├── stores/       # Pinia stores
-│       │   └── main.ts
-│       └── package.json
-├── claude/               # Project documentation
-│   ├── PRD.md           # Product requirements
-│   ├── PLAN.md          # Development plan
-│   └── architecture.md  # Tech stack details
-├── start-dev.ps1        # Start development servers
-├── stop-dev.ps1         # Stop development servers
-└── README.md
+npx nx release
 ```
 
-## 🛠️ Tech Stack
+Pass `--dry-run` to see what would happen without actually releasing the library.
 
-### Backend
-- **Runtime:** Node.js + TypeScript
-- **Framework:** Fastify
-- **Database:** PostgreSQL
-- **ORM:** Drizzle ORM
-- **Validation:** Zod
-- **Authentication:** JWT with HTTP-only cookies, Argon2id
+[Learn more about Nx release &raquo;](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
 
-### Frontend
-- **Framework:** Vue 3 (Composition API)
-- **Build Tool:** Vite
-- **Language:** TypeScript
-- **Styling:** TailwindCSS + DaisyUI
-- **State Management:** Pinia
-- **Routing:** Vue Router
-- **HTTP Client:** Axios
-- **Form Validation:** vee-validate + Zod
+## Add new projects
 
-## 📚 Documentation
+While you could add new projects to your workspace manually, you might want to leverage [Nx plugins](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) and their [code generation](https://nx.dev/features/generate-code?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) feature.
 
-- **[PRD.md](claude/PRD.md)** - Product Requirements Document
-- **[PLAN.md](claude/PLAN.md)** - Development Plan & Progress
-- **[architecture.md](claude/architecture.md)** - Architecture & Tech Stack
-- **[CLAUDE.md](CLAUDE.md)** - AI Assistant Guidelines
-
-## 🧪 Available Scripts
-
-### API (apps/api)
-
-```powershell
-npm run dev              # Start dev server with hot reload
-npm run build            # Compile TypeScript
-npm start                # Run production build
-npm test                 # Run tests
-
-# Database
-npx drizzle-kit generate # Generate migration
-npx drizzle-kit migrate  # Apply migrations
-npx drizzle-kit push     # Push schema (dev only)
-npx drizzle-kit studio   # Open Drizzle Studio
+To install a new plugin you can use the `nx add` command. Here's an example of adding the React plugin:
+```sh
+npx nx add @nx/react
 ```
 
-### Web (apps/web)
+Use the plugin's generator to create new projects. For example, to create a new React app or library:
 
-```powershell
-npm run dev              # Start Vite dev server
-npm run build            # Build for production
-npm run preview          # Preview production build
+```sh
+# Generate an app
+npx nx g @nx/react:app demo
+
+# Generate a library
+npx nx g @nx/react:lib some-lib
 ```
 
-## 🔐 Authentication
+You can use `npx nx list` to get a list of installed plugins. Then, run `npx nx list <plugin-name>` to learn about more specific capabilities of a particular plugin. Alternatively, [install Nx Console](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) to browse plugins and generators in your IDE.
 
-The application uses JWT-based authentication with HTTP-only cookies:
+[Learn more about Nx plugins &raquo;](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) | [Browse the plugin registry &raquo;](https://nx.dev/plugin-registry?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
 
-- **Access Token:** 15 minutes (stored in HTTP-only cookie)
-- **Refresh Token:** 7 days (stored in HTTP-only cookie)
-- **Password Hashing:** Argon2id
+## Set up CI!
 
-## 🎨 UI/UX Design
+### Step 1
 
-The interface follows a **TaskRabbit + Angi** marketplace pattern:
+To connect to Nx Cloud, run the following command:
 
-- **Primary Color:** Teal (#14b8a6) - TaskRabbit inspired
-- **Accent Color:** Coral (#f43f5e) - Angi inspired
-- **Component Library:** DaisyUI with custom theme
-- **Responsive:** Mobile-first design
+```sh
+npx nx connect
+```
 
-## 📝 License
+Connecting to Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
 
-This project is private and proprietary.
+- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
 
-## 🤝 Contributing
+### Step 2
 
-For development guidelines and collaboration rules, see [claude/rules.md](claude/rules.md).
+Use the following command to configure a CI workflow for your workspace:
+
+```sh
+npx nx g ci-workflow
+```
+
+[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+
+## Install Nx Console
+
+Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
+
+[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+
+## Useful links
+
+Learn more:
+
+- [Learn more about this workspace setup](https://nx.dev/getting-started/tutorials/npm-workspaces-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects)
+- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+
+And join the Nx community:
+- [Discord](https://go.nx.dev/community)
+- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
+- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
+- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)

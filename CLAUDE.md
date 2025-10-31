@@ -16,17 +16,18 @@ tools to resolve library id and get library docs without me having to explicitly
 
 **Tech Stack:**
 
+- **Monorepo:** Nx workspace with npm workspaces
 - **Backend:** Node.js + TypeScript + Fastify + Drizzle ORM + PostgreSQL
 - **Frontend:** Vue 3 (Composition API) + Vite + TypeScript + TailwindCSS + DaisyUI
-- **Shared:** Workspace package with Zod schemas shared between frontend/backend
+- **Shared:** Workspace library with Zod schemas shared between frontend/backend
 - **Auth:** HTTP-only cookies with JWT (access + refresh tokens), Argon2id password hashing
-- **Validation:** Zod schemas from `@carpenters-ranking/shared` package
+- **Validation:** Zod schemas from `@carpenters-ranking/shared` library
 
 ---
 
 ## Project Structure
 
-**This is an npm workspace monorepo** with three main packages:
+**This is an Nx monorepo** with integrated npm workspaces:
 
 ```
 CarpentersRanking/
@@ -44,6 +45,7 @@ CarpentersRanking/
 │   │   │   │   └── errorHandler.middleware.ts
 │   │   │   ├── routes/            # Route handlers (auth, company, project, etc.)
 │   │   │   └── services/          # Business logic layer
+│   │   ├── project.json           # Nx project configuration
 │   │   ├── drizzle.config.ts      # Drizzle Kit configuration
 │   │   ├── package.json
 │   │   └── tsconfig.json
@@ -62,22 +64,27 @@ CarpentersRanking/
 │       │   │   └── admin/         # Admin user management
 │       │   ├── router/            # Vue Router with navigation guards
 │       │   └── stores/            # Pinia stores (auth)
+│       ├── project.json           # Nx project configuration
 │       ├── tailwind.config.js
 │       ├── postcss.config.js
 │       ├── package.json
 │       └── tsconfig.json
-├── packages/
-│   └── shared/           # SHARED WORKSPACE PACKAGE - CRITICAL!
+├── libs/
+│   └── shared/           # SHARED WORKSPACE LIBRARY - CRITICAL!
 │       ├── src/
-│       │   └── schemas/  # Zod validation schemas (7 files)
-│       │       ├── auth.schema.ts
-│       │       ├── company.schema.ts
-│       │       ├── jobRequest.schema.ts
-│       │       ├── offer.schema.ts
-│       │       ├── project.schema.ts
-│       │       ├── review.schema.ts
-│       │       ├── common.schema.ts
-│       │       └── index.ts
+│       │   ├── index.ts
+│       │   ├── schemas/  # Zod validation schemas (7 files)
+│       │   │   ├── auth.schema.ts
+│       │   │   ├── company.schema.ts
+│       │   │   ├── jobRequest.schema.ts
+│       │   │   ├── offer.schema.ts
+│       │   │   ├── project.schema.ts
+│       │   │   ├── review.schema.ts
+│       │   │   ├── common.schema.ts
+│       │   │   └── index.ts
+│       │   └── types/    # TypeScript types and enums
+│       │       ├── index.ts
+│       │       └── role.enum.ts
 │       ├── dist/         # Compiled TypeScript output
 │       ├── package.json  # Exports as "@carpenters-ranking/shared"
 │       └── tsconfig.json
@@ -86,6 +93,8 @@ CarpentersRanking/
 │   ├── PLAN.md          # Development roadmap with progress checklist
 │   ├── architecture.md  # Tech stack & architecture decisions
 │   └── rules.md         # AI collaboration guidelines
+├── nx.json              # Nx workspace configuration
+├── tsconfig.base.json   # Base TypeScript config with path mappings
 ├── start-dev.ps1        # PowerShell script to start both servers
 ├── stop-dev.ps1         # PowerShell script to stop all servers
 └── package.json         # Root workspace configuration
@@ -100,57 +109,99 @@ CarpentersRanking/
 **Using PowerShell scripts from project root:**
 
 ```powershell
-.\start-dev.ps1          # Start both API (3000) and Web (5173) servers in new windows
+.\start-dev.ps1          # Build shared lib, start API (3000) and Web (5173) in new windows
 .\stop-dev.ps1           # Stop all running development servers
-.\install.ps1            # Install all workspace dependencies (api + web + shared)
 ```
 
-### Workspace-Level Commands
+### Nx Workspace Commands
 
 **From project root:**
 
 ```bash
-npm run dev              # Start all workspaces in watch mode (shared, api, web)
-npm run build            # Build all workspaces (shared → api → web)
-npm run build:shared     # Build only shared package
-npm run build:api        # Build only API
-npm run build:web        # Build only web
+# Development
+npm run dev              # Start both API and Web servers in parallel (via nx run-many)
+npx nx serve api         # Start API server only (port 3000)
+npx nx serve web         # Start Web server only (port 5173)
+
+# Building
+npm run build            # Build all projects (shared → api → web)
+npm run build:api        # Build API only (npx nx build @carpenters-ranking-nx/api)
+npm run build:web        # Build Web only (npx nx build @carpenters-ranking-nx/web)
+npm run build:shared     # Build shared library (npx nx build @carpenters-ranking/shared)
+npx nx build api         # Alternative: Build API using Nx directly
+npx nx build web         # Alternative: Build Web using Nx directly
+
+# Testing
+npm run test             # Run tests for all projects
+npx nx test api          # Run API tests only
+npx nx affected --target=test  # Test only affected projects (for CI/CD)
+
+# Nx Tools
+npx nx graph             # Visualize project dependency graph
+npx nx affected --target=build  # Build only affected projects
+npx nx list              # List installed Nx plugins
 ```
 
-### Shared Package
+**Nx Benefits:**
+- **Task Caching:** Nx caches task results, so repeated builds/tests are instant
+- **Affected Commands:** Only build/test projects affected by your changes
+- **Dependency Graph:** Visualize relationships between projects with `nx graph`
+- **Parallel Execution:** Run multiple tasks in parallel automatically
 
-**Navigate to `/packages/shared` for schema changes:**
+### Shared Library
+
+**Navigate to `/libs/shared` for schema changes:**
 
 ```bash
-cd packages/shared
-npm run dev              # Watch mode - auto-rebuild on schema changes
+cd libs/shared
 npm run build            # Compile TypeScript schemas to dist/
+# Note: No watch mode for shared lib - rebuild after changes
 ```
 
-**CRITICAL:** When modifying Zod schemas in `packages/shared/src/schemas/`, you MUST rebuild the shared package before API/Web can use the changes. The dev script runs tsc in watch mode for continuous rebuilds.
+**CRITICAL:** When modifying Zod schemas in `libs/shared/src/schemas/`, you MUST rebuild the shared library before API/Web can use the changes. Nx will handle dependencies automatically when using `nx serve` or `nx build`.
+
+**Path Mapping:** The shared library is imported as `@carpenters-ranking/shared` throughout the codebase. This is configured in `tsconfig.base.json`:
+
+```json
+{
+  "paths": {
+    "@carpenters-ranking/shared": ["libs/shared/src/index.ts"]
+  }
+}
+```
 
 ### Backend (API)
 
-**Navigate to `/apps/api`:**
+**From project root (recommended):**
+
+```bash
+npx nx serve api         # Start dev server with hot reload (tsx watch)
+npx nx build api         # Compile TypeScript to dist/
+npx nx test api          # Run Vitest tests
+```
+
+**Or navigate to `/apps/api`:**
 
 ```bash
 cd apps/api
-npm run dev              # Start dev server with hot reload (tsx watch)
+npm run dev              # Start dev server (tsx watch src/index.ts)
 npm run build            # Compile TypeScript to dist/
 npm start                # Run production build
 npm test                 # Run Vitest tests
-npm run format           # Format code with Prettier
-npm run format:check     # Check code formatting
 ```
 
-**Database commands:**
+**Database commands (from project root):**
 
 ```bash
-npm run db:seed           # Seed database with initial data (specializations)
+npx nx db:seed api       # Seed database with initial data (specializations)
+npx nx db:studio api     # Open Drizzle Studio GUI (visual DB browser)
+
+# Or from apps/api directory:
+cd apps/api
 npx drizzle-kit generate  # Generate migration from schema changes
 npx drizzle-kit migrate   # Apply migrations to database
 npx drizzle-kit push      # Push schema changes directly (dev only)
-npx drizzle-kit studio    # Open Drizzle Studio GUI (visual DB browser)
+npx drizzle-kit studio    # Open Drizzle Studio GUI
 ```
 
 **Environment Variables Required:**
@@ -171,15 +222,22 @@ MAX_FILE_SIZE=10485760
 
 ### Frontend (Web)
 
-**Navigate to `/apps/web`:**
+**From project root (recommended):**
+
+```bash
+npx nx serve web         # Start Vite dev server (http://localhost:5173)
+npx nx build web         # Build for production
+npx nx preview web       # Preview production build
+npx nx typecheck web     # Run Vue TypeScript type checking
+```
+
+**Or navigate to `/apps/web`:**
 
 ```bash
 cd apps/web
-npm run dev              # Start Vite dev server (http://localhost:5173)
+npm run dev              # Start Vite dev server
 npm run build            # Build for production
 npm run preview          # Preview production build
-npm run format           # Format code with Prettier
-npm run format:check     # Check code formatting
 ```
 
 **Environment Variables:**
@@ -197,11 +255,11 @@ For detailed architecture decisions, see **@claude/architecture.md**.
 
 ### Critical Architectural Patterns
 
-#### 1. Shared Schema Package (`@carpenters-ranking/shared`)
+#### 1. Shared Schema Library (`@carpenters-ranking/shared`)
 
-**Location:** `packages/shared/src/schemas/`
+**Location:** `libs/shared/src/schemas/`
 
-All Zod validation schemas are centralized in the shared package and imported by both API and Web:
+All Zod validation schemas are centralized in the shared library and imported by both API and Web:
 
 - **auth.schema.ts** - Register, login, password reset validation
 - **company.schema.ts** - Company profile, search, and stats
@@ -220,7 +278,7 @@ import { registerSchema, loginSchema } from '@carpenters-ranking/shared';
 import type { RegisterRequest, LoginResponse } from '@carpenters-ranking/shared';
 ```
 
-**IMPORTANT:** The shared package MUST be built before API/Web can use it. Run `npm run dev` in `packages/shared` for watch mode, or use the root-level `npm run dev` to start all workspaces.
+**IMPORTANT:** The shared library MUST be built before API/Web can use it. When using Nx commands (`npx nx serve api`), dependencies are tracked automatically via `project.json` and `dependsOn` configuration.
 
 #### 2. Database Schema (Drizzle ORM)
 
@@ -379,8 +437,8 @@ export const someRoutes: FastifyPluginAsync = async (fastify) => {
 
 1. **Read PLAN.md** - Always check current progress and identify next tasks
 2. **Schema Changes** - When adding new features:
-   - Update Zod schemas in `packages/shared/src/schemas/` (if new types needed)
-   - Rebuild shared package: `cd packages/shared && npm run build`
+   - Update Zod schemas in `libs/shared/src/schemas/` (if new types needed)
+   - Rebuild shared library: `npx nx build @carpenters-ranking/shared`
    - Update database schema in `apps/api/src/db/schema.ts`
    - Generate and apply migration: `cd apps/api && npx drizzle-kit push`
 3. **Backend Implementation** - Create/update in this order:
@@ -398,7 +456,7 @@ export const someRoutes: FastifyPluginAsync = async (fastify) => {
 ### Common Development Tasks
 
 **Adding a new API endpoint:**
-1. Update/create Zod schema in `packages/shared/src/schemas/` and rebuild
+1. Update/create Zod schema in `libs/shared/src/schemas/` and rebuild: `npx nx build @carpenters-ranking/shared`
 2. Create service method in `apps/api/src/services/*.service.ts`
 3. Create route handler in `apps/api/src/routes/*.routes.ts` with auth middleware
 4. Register route in `apps/api/src/index.ts` if new file
@@ -408,7 +466,7 @@ export const someRoutes: FastifyPluginAsync = async (fastify) => {
 **Adding a new database table:**
 1. Add table definition to `apps/api/src/db/schema.ts` with relations
 2. Run `cd apps/api && npx drizzle-kit push` (dev) or `npx drizzle-kit generate && npx drizzle-kit migrate` (prod)
-3. Create Zod schema in `packages/shared/src/schemas/` for API requests/responses
+3. Create Zod schema in `libs/shared/src/schemas/` for API requests/responses
 4. Follow "Adding a new API endpoint" steps above
 
 **Adding a new page:**
@@ -417,12 +475,23 @@ export const someRoutes: FastifyPluginAsync = async (fastify) => {
 3. Add navigation link in `apps/web/src/layouts/AppHeader.vue` or relevant component
 4. Create any necessary API client methods in `apps/web/src/api/`
 
+**Adding a new Nx project:**
+```bash
+# Generate a new library
+npx nx g @nx/js:library my-lib --directory=libs/my-lib
+
+# Generate a new application
+npx nx g @nx/node:application my-app --directory=apps/my-app
+```
+
 ### Key Files to Review
 
 - **@claude/PRD.md** - User stories and feature requirements
 - **@claude/PLAN.md** - Development roadmap with progress checklist (CHECK THIS FIRST!)
 - **@claude/architecture.md** - Tech stack rationale and patterns
 - **@claude/rules.md** - Collaboration principles (MUST follow strictly)
+- **nx.json** - Nx workspace configuration, target defaults, caching
+- **tsconfig.base.json** - Shared TypeScript config with path mappings
 
 ---
 
@@ -435,5 +504,6 @@ export const someRoutes: FastifyPluginAsync = async (fastify) => {
 - **Code Quality:** Prefer robust, maintainable solutions over quick hacks
 - **Ask for Clarification:** If uncertain after 2 attempts, ask for help (per rules.md)
 - **UI/UX Pattern:** Follow TaskRabbit (teal #14b8a6) + Angi (coral #f43f5e) design pattern
-- **Workspace Architecture:** This is an npm workspace monorepo - changes to shared package require rebuild
+- **Monorepo Architecture:** This is an Nx monorepo - use `npx nx` commands for optimal performance
 - **Type Safety:** Import types from `@carpenters-ranking/shared` for consistency across frontend/backend
+- **Nx Caching:** Nx caches build/test results - use `npx nx reset` if you encounter stale cache issues

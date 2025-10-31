@@ -1,17 +1,8 @@
 {
-  "name": "api",
-  "version": "1.0.0",
+  "name": "@carpenters-ranking-nx/api",
+  "version": "0.0.1",
   "type": "module",
-  "scripts": {
-    "dev": "tsx watch src/index.ts",
-    "build": "tsc",
-    "start": "node dist/index.js",
-    "test": "vitest",
-    "db:seed": "tsx src/db/seed.ts",
-    "db:studio": "drizzle-kit studio",
-    "format": "prettier --write \"src/**/*.{ts,js,json}\"",
-    "format:check": "prettier --check \"src/**/*.{ts,js,json}\""
-  },
+  "private": true,
   "dependencies": {
     "@carpenters-ranking/shared": "*",
     "@fastify/cookie": "^10.0.1",

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/gf/Documents/repos/carpe_rank/**)",
+      "Bash(git checkout:*)",
+      "Bash(npx create-nx-workspace@latest carpenters-ranking-nx --preset=npm --packageManager=npm --nxCloud=skip)",
+      "Bash(npx:*)",
+      "Bash(npm install:*)",
+      "Read(//c/Users/gf/Documents/repos/**)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
