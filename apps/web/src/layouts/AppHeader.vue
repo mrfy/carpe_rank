@@ -14,11 +14,11 @@ const handleLogout = async () => {
 <template>
   <header class="bg-white border-b border-base-200 sticky top-0 z-50 shadow-sm">
     <div class="navbar container mx-auto px-4">
-      <!-- Logo -->
+      <!-- Logo #1c1d33-->
       <div class="flex-1">
         <RouterLink to="/" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
-          <img src="/logo.svg" alt="Carpenters Ranking Logo" class="w-8 h-8" />
-          <span class="text-xl font-bold text-primary hidden sm:inline">Carpenters Ranking</span>
+          <img src="/logo3.svg" alt="Carpenters Ranking Logo" class="w-50 h-15" />
+
           <span class="text-xl font-bold text-primary sm:hidden">CR</span>
         </RouterLink>
       </div>

@@ -6,13 +6,13 @@ import StatusBadge from '../../components/StatusBadge.vue';
 import { jobRequestApi } from '../../api/jobRequest.api';
 import { offerApi } from '../../api/offer.api';
 import { useAuthStore } from '../../stores/auth.store';
-import type { JobRequest, OfferResponse } from '@carpenters-ranking/shared';
+import type { JobRequestResponseDto, OfferResponse } from '@carpenters-ranking/shared';
 
 const route = useRoute();
 const router = useRouter();
 const authStore = useAuthStore();
 
-const jobRequest = ref<JobRequest | null>(null);
+const jobRequest = ref<JobRequestResponseDto | null>(null);
 const myOffers = ref<OfferResponse[]>([]);
 const loading = ref(true);
 const submitting = ref(false);
@@ -42,7 +42,7 @@ const loadJobRequest = async () => {
   try {
     const requestId = route.params.id as string;
     const response = await jobRequestApi.getById(requestId);
-    jobRequest.value = response.data.jobRequest;
+    jobRequest.value = response;
 
     // Load existing offers from this company
     if (authStore.user?.company?.id) {
